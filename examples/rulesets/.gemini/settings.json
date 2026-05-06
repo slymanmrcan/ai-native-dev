@@ -1,0 +1,19 @@
+{
+  "general": {
+    "defaultApprovalMode": "default"
+  },
+  "model": {
+    "compressionThreshold": 0.5
+  },
+  "context": {
+    "fileName": ["AGENTS.md", "GEMINI.md"],
+    "fileFiltering": {
+      "respectGitIgnore": true,
+      "respectGeminiIgnore": true
+    }
+  },
+  "tools": {
+    "truncateToolOutputThreshold": 40000
+  }
+}
+

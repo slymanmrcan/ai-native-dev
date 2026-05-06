@@ -1,0 +1,26 @@
+services:
+  ai-native-dev:
+    image: nginxinc/nginx-unprivileged:1.29-alpine
+    container_name: ai-native-dev-docs
+    restart: unless-stopped
+    networks:
+      - infra_net
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+    expose:
+      - "8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev
+      - /var/cache/nginx:size=16m,noexec,nosuid,nodev
+      - /var/run:size=4m,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 128m
+
+networks:
+  infra_net:
+    external: true

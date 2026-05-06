@@ -1,0 +1,14 @@
+---
+description: Express API route, validation, error handling, and test conventions
+globs:
+  - "src/**/*.ts"
+  - "tests/**/*.ts"
+alwaysApply: false
+---
+
+- Keep route handlers thin; delegate business logic to the existing service layer.
+- Validate request params, query, and body at the boundary.
+- Preserve existing error response format and status codes.
+- Add behavior-focused tests for new or changed API behavior.
+- Do not introduce unrelated refactors.
+

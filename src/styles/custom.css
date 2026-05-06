@@ -1,0 +1,83 @@
+:root {
+  --sl-font: Aptos, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --sl-content-width: 56rem;
+  --sl-text-5xl: 2.55rem;
+  --sl-line-height: 1.72;
+}
+
+:root[data-theme='light'] {
+  --sl-color-white: #1e2522;
+  --sl-color-gray-1: #27302c;
+  --sl-color-gray-2: #3b4641;
+  --sl-color-gray-3: #68736e;
+  --sl-color-gray-4: #98a29d;
+  --sl-color-gray-5: #d7ddd8;
+  --sl-color-gray-6: #ecefeb;
+  --sl-color-gray-7: #f6f6f1;
+  --sl-color-black: #fffdf7;
+  --sl-color-accent-low: #d9f2ea;
+  --sl-color-accent: #14766f;
+  --sl-color-accent-high: #0b4a45;
+  --sl-color-text: #3b4641;
+  --sl-color-bg: #f6f6f1;
+  --sl-color-bg-nav: #fffdf7;
+  --sl-color-bg-sidebar: #fffdf7;
+  --sl-color-bg-inline-code: #ecefeb;
+  --sl-color-hairline: #e2e7e1;
+  --sl-color-hairline-light: #e8ece6;
+  --sl-color-hairline-shade: #d7ddd8;
+}
+
+:root[data-theme='dark'] {
+  --sl-color-white: #e6ece7;
+  --sl-color-gray-1: #d7dfd9;
+  --sl-color-gray-2: #bac5be;
+  --sl-color-gray-3: #87938d;
+  --sl-color-gray-4: #59665f;
+  --sl-color-gray-5: #303a35;
+  --sl-color-gray-6: #1e2723;
+  --sl-color-gray-7: #18201d;
+  --sl-color-black: #121714;
+  --sl-color-accent-low: #123531;
+  --sl-color-accent: #4fc3b4;
+  --sl-color-accent-high: #b6eee5;
+  --sl-color-text: #c5cec8;
+  --sl-color-text-accent: #b6eee5;
+  --sl-color-text-invert: #10211f;
+  --sl-color-bg: #141a17;
+  --sl-color-bg-nav: #18201d;
+  --sl-color-bg-sidebar: #18201d;
+  --sl-color-bg-inline-code: #222d28;
+  --sl-color-hairline: #242f2a;
+  --sl-color-hairline-light: #2d3833;
+  --sl-color-hairline-shade: #101411;
+  --sl-color-backdrop-overlay: rgba(10, 13, 12, 0.72);
+}
+
+html {
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-feature-settings: "kern";
+}
+
+a {
+  text-underline-offset: 0.18em;
+}
+
+.hero {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.hero h1 {
+  letter-spacing: 0;
+}
+
+.sl-markdown-content table {
+  font-size: 0.92rem;
+}
+
+.sl-markdown-content code {
+  font-size: 0.9em;
+}
