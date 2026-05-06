@@ -1,6 +1,9 @@
 services:
   ai-native-dev:
-    image: nginxinc/nginx-unprivileged:1.29-alpine
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai-native-dev-docs:latest
     container_name: ai-native-dev-docs
     restart: unless-stopped
     networks:
