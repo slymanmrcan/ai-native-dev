@@ -8,8 +8,6 @@ services:
     restart: unless-stopped
     networks:
       - infra_net
-    volumes:
-      - ./html:/usr/share/nginx/html:ro
     expose:
       - "8080"
     read_only: true
