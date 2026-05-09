@@ -1,20 +1,20 @@
 ---
-title: 09 - LLM Nasil Calisir ve Egitilir?
-description: Token, transformer, pretraining, post-training, inference, context, hallucination ve eval temelleri.
+title: "09 - LLM Nasıl Çalışır ve Eğitilir?"
+description: "Token, transformer, pretraining, post-training, inference, context, hallucination ve eval temelleri."
 ---
 
-Bu sayfa LLM'leri "sihirli cevap makinesi" gibi degil, egitilen ve cagrilirken belirli mekaniklerle calisan sistemler gibi anlamak icin.
+Bu sayfa LLM'leri "sihirli cevap makinesi" gibi değil, eğitilen ve cagrilirken belirli mekaniklerle çalışan sistemler gibi anlamak için.
 
-Context window, token maliyeti ve sohbetin sismemesi pratikleri icin ayrica [Context Hijyeni ve Maliyet](./19-context-hijyeni-maliyet/) sayfasina bak.
+Context window, token maliyeti ve sohbetin sismemesi pratikleri için ayrıca [Context Hijyeni ve Maliyet](./19-context-hijyeni-maliyet/) sayfasına bak.
 
 Iki seviye var:
 
 - Kavramsal seviye: Token, transformer, context, hallucination gibi terimler ne demek?
-- Muhendislik seviyesi: Model nasil egitilir, inference'da ne olur, niye test/eval gerekir?
+- Mühendislik seviyesi: Model nasıl eğitilir, inference'da ne olur, niye test/eval gerekir?
 
-## En kisa mental model
+## En kısa mental model
 
-LLM, verilen token dizisine bakip siradaki token icin olasilik dagilimi ureten buyuk bir sinir agidir.
+LLM, verilen token dizisine bakip sıradaki token için olasılık dağılımı üreten büyük bir sinir agidir.
 
 ```text
 metin
@@ -28,9 +28,9 @@ metin
   -> dongu devam eder
 ```
 
-Model bir cevabi tek seferde "dusunup yazmaz"; token token uretir. Erken yanlis varsayim sonraki cevabin tamamini etkileyebilir.
+Model bir cevabı tek seferde "dusunup yazmaz"; token token üretir. Erken yanlışış varsayim sonraki cevabin tamamini etkileyebilir.
 
-## Klasik programdan farki
+## Klasik programdan farkı
 
 Klasik program:
 
@@ -51,11 +51,11 @@ Decoding ile token secilir
 Output token token uretilir
 ```
 
-Klasik programda davranis explicit kodla verilir. LLM'de davranisin buyuk kismi egitimde ogrenilen agirliklarda saklidir. Bu yuzden LLM'e "program" demek teknik olarak yanlis degil ama davranis modeli farklidir: deterministik kural motoru degil, olasiliksal pattern modelidir.
+Klasik programda davranış explicit kodla verilir. LLM'de davranisin büyük kismi egitimde öğrenilen agirliklarda saklidir. Bu yüzden LLM'e "program" demek teknik olarak yanlışış değil ama davranış modeli farklidir: deterministik kural motoru değil, olasılıksal pattern modelidir.
 
 ## Model agirligi ne demek?
 
-LLM'in "ogrendigi sey" kod satirlari olarak saklanmaz. Milyarlarca veya trilyonlarca sayisal parametre/agırlık icinde saklanir.
+LLM'in "öğrendiği sey" kod satirlari olarak saklanmaz. Milyarlarca veya trilyonlarca sayısal parametre/ağırlık içinde saklanir.
 
 Basit sezgi:
 
@@ -69,30 +69,30 @@ Bu cumleyi tek satir bilgi olarak kaydetmek zorunda degil.
 agirliklarinda temsil etmeyi ogrenir.
 ```
 
-Bu yuzden model:
+Bu yüzden model:
 
 - Bazi bilgileri hatirlar gibi davranabilir.
 - Bazi bilgileri karistirabilir.
 - Egitimde gormedigi yeni kombinasyonlara genelleyebilir.
-- Kaynak gormeden emin tonda yanlis cevap verebilir.
+- Kaynak gormeden emin tonda yanlışış cevap verebilir.
 
 ## Token nedir?
 
-Token, modelin metni isledigi parcadir. Kelime olmak zorunda degil; kelime parcasi, noktalama veya bosluk dahil olabilir.
+Token, modelin metni isledigi parcadir. Kelime olmak zorunda değil; kelime parçası, noktalama veya boşluk dahil olabilir.
 
 ```text
 "Claude Code hooks"
   -> ["Claude", " Code", " hooks"] gibi parcalara ayrilabilir
 ```
 
-Token onemli cunku:
+Token önemli çünkü:
 
-- Context window token ile olculur.
+- Context window token ile ölçülür.
 - Maliyet token ile hesaplanir.
-- Uzun log ve repo dosyalari context'i tuketir.
-- Model karakterlerle degil token id'leriyle calisir.
+- Uzun log ve repo dosyaları context'i tuketir.
+- Model karakterlerle değil token id'leriyle çalışır.
 
-## Tokenizer nasil calisir?
+## Tokenizer nasıl çalışır?
 
 Tokenizer metni modelin sozlugundeki token id'lerine cevirir.
 
@@ -103,41 +103,41 @@ Tokenizer metni modelin sozlugundeki token id'lerine cevirir.
   -> embedding vectors
 ```
 
-Tokenizer dil ve karakter setine gore farkli davranabilir. Ingilizce yaygin pattern'ler daha az token'a bolunebilirken Turkce eklemeli yapisi nedeniyle bazi kelimeler daha fazla token'a ayrilabilir.
+Tokenizer dil ve karakter setine göre farklı davranabilir. Ingilizce yaygin pattern'ler daha az token'a bolunebilirken Türkçe eklemeli yapısı nedeniyle bazi kelimeler daha fazla token'a ayrilabilir.
 
 Pratik etkiler:
 
-- Turkce uzun metin beklenenden cok token harcayabilir.
-- Kodda bosluk, noktalama, sembol ve import satirlari da token'dir.
-- Log dump'lari context'i hizli doldurur.
-- Token sayisi kelime sayisi degildir.
+- Türkçe uzun metin beklenenden çok token harcayabilir.
+- Kodda boşluk, noktalama, sembol ve import satirlari da token'dir.
+- Log dump'lari context'i hızlı doldurur.
+- Token sayisi kelime sayisi değildir.
 
-Mulakat icin iyi cumle:
+Mulakat için iyi cumle:
 
-> Token, modelin metni isledigi en kucuk pratik birimdir; kelime olmak zorunda degildir. Model token id'leri uzerinden calisir ve her adimda siradaki token icin olasilik dagilimi uretir.
+> Token, modelin metni isledigi en küçük pratik birimdir; kelime olmak zorunda değildir. Model token id'leri üzerinden çalışır ve her adimda sıradaki token için olasılık dağılımı üretir.
 
 ## Embedding nedir?
 
-Token id'leri dogrudan anlam tasimaz. Model once her token'i sayisal bir vektore cevirir. Buna embedding denir.
+Token id'leri doğrudan anlam tasimaz. Model önce her token'i sayısal bir vektore cevirir. Buna embedding denir.
 
 Embedding:
 
-- Token'i sayisal uzayda temsil eder.
-- Benzer kullanimdaki token'larin yakin temsiller ogrenmesine izin verir.
+- Token'i sayısal uzayda temsil eder.
+- Benzer kullanimdaki token'larin yakin temsiller öğrenmesine izin verir.
 - Transformer katmanlarinin isleyebilecegi vektor formunu verir.
 
-RAG tarafinda kullanilan embedding ile modelin ic embedding katmani ayni kavram ailesindedir ama ayni sistem olmak zorunda degildir. RAG embedding'i dokuman aramak icin kullanilir; LLM icindeki embedding token temsilinin baslangicidir.
+RAG tarafında kullanılan embedding ile modelin iç embedding katmani aynı kavram ailesindedir ama aynı sistem olmak zorunda değildir. RAG embedding'i doküman aramak için kullanılır; LLM içindeki embedding token temsilinin baslangicidir.
 
 ## Positional encoding neden gerekli?
 
-Transformer token'lari ayni anda isler; bu yuzden sirayi bilmesi gerekir.
+Transformer token'lari aynı anda işler; bu yüzden sirayi bilmesi gerekir.
 
 ```text
 Ali Veli'yi aradi.
 Veli Ali'yi aradi.
 ```
 
-Ayni token'lar farkli sirada farkli anlam tasir. Modelin sadece "hangi token var" degil, "nerede duruyor" bilgisini de kullanmasi gerekir. Positional encoding bu bilgiyi token temsiline ekler.
+Aynı token'lar farklı sirada farklı anlam tasir. Modelin sadece "hangi token var" değil, "nerede duruyor" bilgisini de kullanmasi gerekir. Positional encoding bu bilgiyi token temsiline ekler.
 
 ## Transformer ne yapar?
 
@@ -145,19 +145,19 @@ Modern LLM'lerin temel mimarisi transformer'dir. En kritik mekanizma attention'd
 
 Attention'in fikri:
 
-> Her token, baglamdaki hangi token'lara ne kadar dikkat edecegini hesaplar.
+> Her token, bağlamdaki hangi token'lara ne kadar dikkat edecegini hesaplar.
 
-Ornek:
+Örnek:
 
 ```text
 "Hook fail ederse exit 2 doner."
 ```
 
-Model "exit 2" kismini yorumlarken "Hook fail ederse" kismina yuksek dikkat verebilir. Boylece token'lar sadece sirali kelime olarak degil, birbirleriyle iliski icinde islenir.
+Model "exit 2" kısmını yorumlarken "Hook fail ederse" kismina yüksek dikkat verebilir. Boylece token'lar sadece sirali kelime olarak değil, birbirleriyle ilişki içinde islenir.
 
 ## Self-attention biraz daha teknik
 
-Self-attention'da her token diger token'larla iliskisini hesaplar.
+Self-attention'da her token diğer token'larla iliskisini hesaplar.
 
 Basit mental model:
 
@@ -167,7 +167,7 @@ Key: Diger token'lar ne sunuyor?
 Value: Diger token'lardan hangi bilgi alinacak?
 ```
 
-Her token icin:
+Her token için:
 
 ```text
 attention score = query ile key benzerligi
@@ -177,30 +177,30 @@ weighted value = onemli token'lardan daha cok bilgi al
 Bu sayede model:
 
 - Bir degiskenin nerede tanimlandigini takip edebilir.
-- "o", "bu", "that" gibi referanslari baglama gore cozer.
-- Kodda function call ile function definition arasinda iliski kurar.
+- "o", "bu", "that" gibi referanslari bağlama göre cozer.
+- Kodda function call ile function definition arasinda ilişki kurar.
 - Uzun cumlede fail/exit/test gibi baglantilari yakalar.
 
 ## Multi-head attention
 
-Tek attention bakisi yetmez. Multi-head attention, ayni anda farkli iliski tiplerine bakar.
+Tek attention bakisi yetmez. Multi-head attention, aynı anda farklı ilişki tiplerine bakar.
 
 Sezgi:
 
 - Bir head syntax iliskilerine bakabilir.
-- Baska head degisken referanslarina bakabilir.
-- Baska head format/stil pattern'ine bakabilir.
+- Başka head değişken referanslarina bakabilir.
+- Başka head format/stil pattern'ine bakabilir.
 
-Bu birebir "su head kesin bunu yapar" anlamina gelmez ama sezgi olarak faydalidir: model tek bir dikkat haritasi degil, birden fazla bakis acisi kullanir.
+Bu birebir "su head kesin bunu yapar" anlamina gelmez ama sezgi olarak faydalidir: model tek bir dikkat haritasi değil, birden fazla bakis acisi kullanir.
 
 ## Feed-forward katmanlar ne yapar?
 
-Transformer sadece attention'dan ibaret degildir. Attention sonrasi feed-forward network katmanlari da vardir.
+Transformer sadece attention'dan ibaret değildir. Attention sonrasi feed-forward network katmanlari da vardir.
 
 Basit rol:
 
 - Attention baglamdan bilgi toplar.
-- Feed-forward katman bu bilgiyi donusturur, ozellikleri birlestirir, daha zengin temsil olusturur.
+- Feed-forward katman bu bilgiyi donusturur, özellikleri birlestirir, daha zengin temsil oluşturur.
 
 Bir transformer block kabaca:
 
@@ -217,7 +217,7 @@ Katman sayisi arttikca model daha soyut iliskiler kurabilir.
 
 ## Causal mask nedir?
 
-Chat/completion LLM'leri training sirasinda siradaki token'i tahmin eder. Bu yuzden model gelecekteki token'lari goremez.
+Chat/completion LLM'leri training sirasinda sıradaki token'i tahmin eder. Bu yüzden model gelecekteki token'lari goremez.
 
 ```text
 Input: "npm test failed because"
@@ -225,27 +225,27 @@ Model sadece onceki token'lari gorur.
 Hedef: sonraki token'i tahmin etmek.
 ```
 
-Causal mask, modelin gelecege bakmasini engeller. Boylece training hedefi inference ile uyumlu olur: cevap uretirken de model sadece onceki token'lara bakarak sonraki token'i uretir.
+Causal mask, modelin gelecege bakmasini engeller. Boylece training hedefi inference ile uyumlu olur: cevap uretirken de model sadece önceki token'lara bakarak sonraki token'i üretir.
 
-## Pretraining: model once ne ogreniyor?
+## Pretraining: model önce ne öğreniyor?
 
-Pretraining, modelin buyuk metin/kod veri setleri uzerinde "siradaki token'i tahmin etme" hedefiyle egitilmesidir.
+Pretraining, modelin büyük metin/kod veri setleri üzerinde "sıradaki token'i tahmin etme" hedefiyle egitilmesidir.
 
 Bu asamada model:
 
 - Dil kaliplarini
 - Kod kaliplarini
 - Genel dunya bilgisini
-- Dokuman formatlarini
-- Akil yurutmeye benzeyen istatistiksel pattern'leri
+- Doküman formatlarini
+- Akıl yurutmeye benzeyen istatistiksel pattern'leri
 
-ogrenir.
+öğrenir.
 
-Ama pretraining sonrasi model direkt iyi bir asistan olmak zorunda degildir. Cunku hedefi "yardimci ol" degil, "metnin devamini tahmin et"tir.
+Ama pretraining sonrasi model direkt iyi bir asistan olmak zorunda değildir. Çünkü hedefi "yardimci ol" değil, "metnin devamini tahmin et"tir.
 
 ## Pretraining pipeline'i
 
-Gercek pretraining kabaca:
+Gerçek pretraining kabaca:
 
 ```text
 1. Veri toplama
@@ -260,19 +260,19 @@ Gercek pretraining kabaca:
 
 ### Veri temizleme
 
-Buyuk veri dogrudan modele verilmez. Genelde:
+Büyük veri doğrudan modele verilmez. Genelde:
 
-- Duplicate dokumanlar temizlenir.
-- Spam ve dusuk kalite icerik filtrelenir.
+- Duplicate dokümanlar temizlenir.
+- Spam ve düşük kalite içerik filtrelenir.
 - Zararlı veya istenmeyen veri azaltılır.
-- Kod/veri lisans ve kalite acisindan siniflandirilir.
+- Kod/veri lisans ve kalite açısından siniflandirilir.
 - PII veya hassas veri azaltmaya calisilir.
 
-Veri kalitesi model kalitesini ciddi etkiler. Daha cok veri tek basina daha iyi model demek degildir.
+Veri kalitesi model kalitesini ciddi etkiler. Daha çok veri tek başına daha iyi model demek değildir.
 
 ### Loss nedir?
 
-Training sirasinda model her pozisyonda siradaki token icin tahmin yapar. Dogru token'a ne kadar dusuk olasilik verdiyse hata buyur.
+Training sirasinda model her pozisyonda sıradaki token için tahmin yapar. Doğru token'a ne kadar düşük olasılık verdiyse hata buyur.
 
 ```text
 Context: "The capital of France is"
@@ -281,19 +281,19 @@ Model Paris'e yuksek olasilik verirse loss dusuk.
 Model baska token'a yuksek olasilik verirse loss yuksek.
 ```
 
-Model training'de bu loss'u azaltacak sekilde agirliklarini gunceller. Bu guncelleme backpropagation ve gradient descent turevleriyle yapilir.
+Model training'de bu loss'u azaltacak şekilde ağırlıklarını gunceller. Bu güncelleme backpropagation ve gradient descent turevleriyle yapilir.
 
 ### Checkpoint nedir?
 
-Training surecinde belirli araliklarla checkpoint kaydedilir. Her checkpoint:
+Training sürecinde belirli araliklarla checkpoint kaydedilir. Her checkpoint:
 
-- Belirli bir training adimina kadar egitilmis agirlik setidir.
+- Belirli bir training adimina kadar egitilmis ağırlık setidir.
 - Validation ve benchmark ile degerlendirilir.
-- Daha sonra post-training icin secilebilir.
+- Daha sonra post-training için secilebilir.
 
-Buyuk modellerde "epoch" klasik ML'deki kadar pratik bir kavram olmayabilir; veri cok buyuk, veri karisimlari farkli ve training schedule karmasiktir. Ama sezgi ayni: model orneklerden gradient sinyali alarak iyilesir.
+Büyük modellerde "epoch" klasik ML'deki kadar pratik bir kavram olmayabilir; veri çok büyük, veri karisimlari farklı ve training schedule karmasiktir. Ama sezgi aynı: model orneklerden gradient sinyali alarak iyilesir.
 
-## Scaling laws ve neden buyuk modeller guclu?
+## Scaling laws ve neden büyük modeller güçlü?
 
 Genel egilim:
 
@@ -308,14 +308,14 @@ Ama:
 - Veri kalitesi sinir olur.
 - Compute maliyeti buyur.
 - Inference maliyeti artar.
-- Daha buyuk model her task icin daha iyi ROI vermez.
-- Post-training ve tool workflow'u model boyutu kadar onemli hale gelir.
+- Daha büyük model her task için daha iyi ROI vermez.
+- Post-training ve tool workflow'u model boyutu kadar önemli hale gelir.
 
-Bu yuzden AI-native sistemde "en buyuk model" degil, "task'a uygun model + dogru workflow" secilir.
+Bu yüzden AI-native sistemde "en büyük model" değil, "task'a uygun model + doğru workflow" seçilir.
 
 ## Instruction tuning: asistana donusme
 
-Instruction tuning, modele talimat takip etmeyi ogretir.
+Instruction tuning, modele talimat takip etmeyi öğretir.
 
 Veri tipi:
 
@@ -329,15 +329,15 @@ Asistan: ...
 
 Bu asamada model:
 
-- Kullanici niyetini takip etmeyi
+- Kullanıcı niyetini takip etmeyi
 - Cevap formatina uymayi
-- Soruya dogrudan yanit vermeyi
-- Kod ve aciklama uretmeyi
+- Soruya doğrudan yanıt vermeyi
+- Kod ve açıklama uretmeyi
 - Red/uyari gerektiren durumlari ayirmayi
 
-daha iyi ogrenir.
+daha iyi öğrenir.
 
-## Supervised fine-tuning nasil calisir?
+## Supervised fine-tuning nasıl çalışır?
 
 Instruction tuning genelde supervised fine-tuning ailesindedir. Modele input-output ciftleri verilir:
 
@@ -349,7 +349,7 @@ Target output:
 "Bulgu 1: ... Dosya: ... Neden: ..."
 ```
 
-Model yine token tahmini yapar ama hedef artik rastgele internet metni degil, istenen asistan cevabidir. Boylece model talimat-cevap formatina uyumlanir.
+Model yine token tahmini yapar ama hedef artık rastgele internet metni değil, istenen asistan cevabidir. Boylece model talimat-cevap formatina uyumlanir.
 
 ## Preference tuning: RLHF, RLAIF, DPO
 
@@ -357,9 +357,9 @@ Instruction tuning sonrasi model cevap verir ama cevap kalitesi tutarsiz olabili
 
 Yaygin yaklasimlar:
 
-- `RLHF`: Human feedback ile reward model egitilir, model bu reward'a gore optimize edilir.
-- `RLAIF`: Human yerine veya yaninda AI feedback kullanilir.
-- `DPO`: Direct Preference Optimization; tercih edilen/edilmeyen cevap ciftleriyle daha dogrudan optimizasyon.
+- `RLHF`: Human feedback ile reward model eğitilir, model bu reward'a göre optimize edilir.
+- `RLAIF`: Human yerine veya yaninda AI feedback kullanılır.
+- `DPO`: Direct Preference Optimization; tercih edilen/edilmeyen cevap ciftleriyle daha doğrudan optimizasyon.
 
 Fikir:
 
@@ -372,11 +372,11 @@ A cevabi mi daha iyi, B cevabi mi?
   -> Daha az laf kalabaligi
 ```
 
-Model sadece "dogru bilgi" degil, istenen asistan davranisini da ogrenir.
+Model sadece "doğru bilgi" değil, istenen asistan davranışını da öğrenir.
 
 ## Post-training nedir?
 
-Post-training, pretraining sonrasi modeli kullanisli asistan haline getiren asamalar icin semsiye gibi dusunulebilir.
+Post-training, pretraining sonrasi modeli kullanisli asistan haline getiren asamalar için semsiye gibi dusunulebilir.
 
 ```text
 Pretraining
@@ -387,31 +387,31 @@ Pretraining
   -> deployed assistant model
 ```
 
-Safety tuning de bu ailenin parcasidir. Modelin riskli isteklerde daha kontrollu davranmasini saglar.
+Safety tuning de bu ailenin parcasidir. Modelin riskli isteklerde daha kontrollü davranmasini sağlar.
 
-Mulakat icin asil mesaj:
+Mulakat için asıl mesaj:
 
-> Modelin davranisi sadece pretraining ile degil, post-training ve urun seviyesindeki policy/tool katmanlariyla da sekillenir.
+> Modelin davranışı sadece pretraining ile değil, post-training ve urun seviyesindeki policy/tool katmanlariyla da sekillenir.
 
 ## Fine-tuning ne zaman gerekir?
 
-Fine-tuning, var olan modeli yeni orneklerle tekrar egiterek belirli davranisi guclendirmektir.
+Fine-tuning, var olan modeli yeni orneklerle tekrar egiterek belirli davranışı guclendirmektir.
 
 Gerekebilecegi durumlar:
 
-- Belirli bir cikti stilini cok tutarli uretmek.
-- Domain'e ozel format veya siniflandirma.
-- Kucuk modelle daha ucuz ve hizli ozel is yapmak.
-- Tool kullanmadan once belirli karar kalibini ogrenmek.
+- Belirli bir çıktı stilini çok tutarli uretmek.
+- Domain'e özel format veya siniflandirma.
+- Küçük modelle daha ucuz ve hızlı özel iş yapmak.
+- Tool kullanmadan önce belirli karar kalibini öğrenmek.
 
 Ilk tercih olmamasi gereken durumlar:
 
-- Bilgi guncellemek. Bunun icin genelde RAG daha iyi.
-- Bir iki prompt problemini cozmek.
-- Kotu tool tasarimini telafi etmek.
+- Bilgi guncellemek. Bunun için genelde RAG daha iyi.
+- Bir iki prompt problemini çözmek.
+- Kötü tool tasarimini telafi etmek.
 - Test/eval olmadan "model daha iyi olsun" demek.
 
-Pratik sira:
+Pratik sıra:
 
 ```text
 prompt -> context/RAG -> tool/workflow -> eval -> fine-tuning
@@ -421,17 +421,17 @@ prompt -> context/RAG -> tool/workflow -> eval -> fine-tuning
 
 | Tur | Ne ise yarar? |
 | --- | --- |
-| Full fine-tuning | Tum agirliklari gunceller; pahali ve riskli olabilir. |
-| LoRA / adapter | Daha az parametreyle davranis uyarlama; open-weight modellerde yaygin. |
-| Instruction fine-tuning | Talimat-cevap formatinda davranis ogretme. |
+| Full fine-tuning | Tüm ağırlıkları gunceller; pahali ve riskli olabilir. |
+| LoRA / adapter | Daha az parametreyle davranış uyarlama; open-weight modellerde yaygin. |
+| Instruction fine-tuning | Talimat-cevap formatinda davranış ogretme. |
 | Domain fine-tuning | Belirli domain dilini veya formatini guclendirme. |
-| Distillation | Buyuk model davranisini kucuk modele ogretme. |
+| Distillation | Büyük model davranışını küçük modele ogretme. |
 
-Fine-tune model de hallucinate edebilir. Dogrulama yine gerekir.
+Fine-tune model de hallucinate edebilir. Doğrulama yine gerekir.
 
-## RAG neden fine-tuning degildir?
+## RAG neden fine-tuning değildir?
 
-RAG, modelin agirliklarini degistirmez. Soru gelince ilgili dokumanlari bulur ve prompt'a context olarak ekler.
+RAG, modelin ağırlıklarını degistirmez. Soru gelince ilgili dokümanları bulur ve prompt'a context olarak ekler.
 
 ```text
 User question
@@ -441,19 +441,19 @@ User question
   -> LLM answer
 ```
 
-RAG iyi oldugu yerler:
+RAG iyi olduğu yerler:
 
-- Guncel dokuman
+- Güncel doküman
 - Sirket ici bilgi
 - Uzun knowledge base
-- Kaynak gostermek
+- Kaynak göstermek
 - Modeli yeniden egitmeden bilgi eklemek
 
-RAG'in zayif oldugu yerler:
+RAG'in zayif olduğu yerler:
 
-- Retriever yanlis dokuman getirirse cevap bozulur.
-- Cok fazla context dikkat dagitir.
-- Dokuman kirliyse model de kirli cevap verir.
+- Retriever yanlışış doküman getirirse cevap bozulur.
+- Çok fazla context dikkat dagitir.
+- Doküman kirliyse model de kirli cevap verir.
 - Model yine de kaynak disi uydurabilir.
 
 ## RAG pipeline daha detay
@@ -474,21 +474,21 @@ Tipik RAG:
 
 ### Chunking
 
-Dokumanlari cok kucuk bolersen anlam kaybolur. Cok buyuk bolersen arama hassasiyeti duser ve context siser.
+Dokümanları çok küçük bolersen anlam kaybolur. Çok büyük bolersen arama hassasiyeti duser ve context siser.
 
 Iyi chunk:
 
 - Tek bir konu etrafinda anlamli.
-- Baslik/metadatasiyla birlikte saklanmis.
+- Başlık/metadatasiyla birlikte saklanmis.
 - Gerekiyorsa overlap iceren.
 
 ### Rerank
 
-Embedding search ilk 20-50 sonucu getirebilir. Reranker bunlari query'ye gore yeniden siralar. RAG kalitesinde rerank ciddi fark yaratabilir.
+Embedding search ilk 20-50 sonucu getirebilir. Reranker bunlari query'ye göre yeniden siralar. RAG kalitesinde rerank ciddi fark yaratabilir.
 
 ### RAG eval
 
-RAG sistemi icin:
+RAG sistemi için:
 
 - Retriever ilgili kaynagi getiriyor mu?
 - Cevap kaynaklara sadik mi?
@@ -498,20 +498,20 @@ RAG sistemi icin:
 
 ## Inference: model cevap verirken ne olur?
 
-Inference, egitilmis modelin kullanici istegine cevap urettigi andir.
+Inference, egitilmis modelin kullanıcı istegine cevap urettigi andir.
 
 Adimlar:
 
 1. System/developer/user mesajlari birlestirilir.
 2. Tool tanimlari ve context modele sunulur.
 3. Metin token'lara bolunur.
-4. Model siradaki token olasiliklarini hesaplar.
-5. Decoding ayarlariyla token secilir.
+4. Model sıradaki token olasiliklarini hesaplar.
+5. Decoding ayarlariyla token seçilir.
 6. Cevap bitene kadar devam eder.
 
 ## Decoding ayarlari
 
-Model her adimda vocabulary uzerinde olasilik dagilimi uretir.
+Model her adimda vocabulary üzerinde olasılık dağılımı üretir.
 
 ```text
 Context: "npm test"
@@ -523,16 +523,16 @@ Olasiliklar:
 
 | Ayar | Etki |
 | --- | --- |
-| Greedy decoding | En yuksek olasilikli token'i secer; deterministik ama donuk olabilir. |
-| Temperature | Dagilimi sivriltir veya yayar; yuksek deger cesitlilik artirir. |
-| Top-p | Olasilik kutlesinin belli kismini secime acar. |
-| Top-k | En yuksek k token arasindan secer. |
+| Greedy decoding | En yüksek olasılıklı token'i secer; deterministik ama donuk olabilir. |
+| Temperature | Dağılımı sivriltir veya yayar; yüksek değer cesitlilik artirir. |
+| Top-p | Olasılık kutlesinin belli kısmını secime acar. |
+| Top-k | En yüksek k token arasindan secer. |
 | Max tokens | Maksimum output uzunlugu. |
 | Stop sequence | Cevabin nerede kesilecegini belirler. |
 
-Coding agent icin genelde dusuk temperature, net output format ve test/verification loop daha guvenli olur.
+Coding agent için genelde düşük temperature, net output format ve test/verification loop daha güvenli olur.
 
-## Tool calling inference'i nasil degistirir?
+## Tool calling inference'i nasıl degistirir?
 
 Tool kullanan model cevap yerine structured tool call uretebilir.
 
@@ -548,17 +548,17 @@ Model:
 
 Modelin iki yetenegi gerekir:
 
-- Ne zaman tool kullanacagini bilmek.
+- Ne zaman tool kullanacağını bilmek.
 - Tool input schema'sina uymak.
 
 Host uygulama da:
 
 - Tool input'unu validate etmeli.
-- Permission kontrolu yapmali.
-- Hata ve output'u modele guvenli dondurmeli.
+- Permission kontrolü yapmali.
+- Hata ve output'u modele güvenli dondurmeli.
 - Side effect'leri kontrol etmeli.
 
-## Context window nasil dusunulur?
+## Context window nasıl dusunulur?
 
 Context window, modelin o cagrida gorebildigi token alanidir.
 
@@ -567,38 +567,38 @@ Bu alan:
 - System instructions
 - Developer instructions
 - User mesajlari
-- Onceki konusma
+- Önceki konuşma
 - Tool sonuclari
 - Dosya icerikleri
-- RAG dokumanlari
+- RAG dokümanları
 
 ile dolar.
 
-Uzun context tek basina kalite demek degildir. Iyi context:
+Uzun context tek başına kalite demek değildir. Iyi context:
 
 - Gorevle alakali
-- Kisa ve temiz
+- Kısa ve temiz
 - Kaynagi belli
-- Guncel
+- Güncel
 - Cakismaz
-- Modelin karar vermesi icin yeterli
+- Modelin karar vermesi için yeterli
 
 olmalidir.
 
 ## Context engineering
 
-Prompt engineering tek basina yetmez; context engineering daha genis bir is.
+Prompt engineering tek başına yetmez; context engineering daha genis bir iş.
 
 Context engineering:
 
-- Hangi dosya/dokuman/log modele verilecek?
+- Hangi dosya/doküman/log modele verilecek?
 - Hangisi ozetlenecek?
 - Hangisi RAG ile getirilecek?
 - Hangisi memory'den alinacak?
-- Tool sonucu nasil kisaltilacak?
-- Eski/yanlis bilgi context'ten nasil cikacak?
+- Tool sonucu nasıl kisaltilacak?
+- Eski/yanlışış bilgi context'ten nasıl çıkacak?
 
-Kotu context:
+Kötü context:
 
 ```text
 Tum log dump'i + tum repo + eski dokuman + belirsiz hedef
@@ -615,9 +615,9 @@ Test komutu
 Degistirilmeyecek alanlar
 ```
 
-LLM'lerde "garbage in, garbage out" cok gercek. Model guclu olsa bile yanlis context onu yanlis yone iter.
+LLM'lerde "garbage in, garbage out" çok gerçek. Model güçlü olsa bile yanlışış context onu yanlışış yone iter.
 
-## Memory neden context degildir?
+## Memory neden context değildir?
 
 Memory kalici kayittir. Context ise o an modele verilen alandir.
 
@@ -634,53 +634,53 @@ Memory varsa bile model cevap aninda o bilgi context'e alinmadikca kullanamaz. A
 Memory riskleri:
 
 - Stale bilgi.
-- Yanlis ogrenilmis tercih.
+- Yanlışış öğrenilmiş tercih.
 - Sensitive data.
-- Alakasiz memory injection.
+- Alakasız memory injection.
 
 ## Hallucination neden olur?
 
-Hallucination, modelin emin gibi gorunen ama yanlis veya kaynaksiz bilgi uretmesidir.
+Hallucination, modelin emin gibi görünen ama yanlışış veya kaynaksiz bilgi uretmesidir.
 
 Nedenleri:
 
-- Model siradaki token'i olasiliksal uretir; "bilmiyorum" her zaman en olasi devam olmayabilir.
+- Model sıradaki token'i olasılıksal üretir; "bilmiyorum" her zaman en olası devam olmayabilir.
 - Context eksiktir.
 - Prompt belirsizdir.
-- Retriever yanlis bilgi getirmistir.
-- Model egitim verisindeki pattern'i gercek sanabilir.
-- Kullanici modelden kesin cevap bekleyen bir format istemistir.
+- Retriever yanlışış bilgi getirmistir.
+- Model eğitim verisindeki pattern'i gerçek sanabilir.
+- Kullanıcı modelden kesin cevap bekleyen bir format istemistir.
 
 ## Hallucination turleri
 
-| Tur | Ornek | Onlem |
+| Tur | Örnek | Onlem |
 | --- | --- | --- |
-| Factual hallucination | Olmayan API endpoint'i soylemek | Kaynak/tool sonucu kullandir. |
-| Citation hallucination | Var olmayan kaynak gostermek | Kaynak id'lerini tool/RAG'den aldir. |
+| Factual hallucination | Olmayan API endpoint'i soylemek | Kaynak/tool sonucu kullandır. |
+| Citation hallucination | Var olmayan kaynak göstermek | Kaynak id'lerini tool/RAG'den aldir. |
 | Code hallucination | Olmayan helper fonksiyon kullanmak | Repo aramasi ve test zorunlu. |
-| Reasoning hallucination | Yanlis neden-sonuc kurmak | Ara varsayimlari listelet, test et. |
+| Reasoning hallucination | Yanlışış neden-sonuc kurmak | Ara varsayimlari listelet, test et. |
 | Tool hallucination | Olmayan tool veya parametre kullanmak | Tool schema validation. |
 
 Azaltma:
 
-- Kaynak veya tool sonucu kullandir.
-- "Bilmiyorsan soyle" tek basina yetmez; dogrulama adimi koy.
-- Structured output ve kanit alani kullan.
+- Kaynak veya tool sonucu kullandır.
+- "Bilmiyorsan soyle" tek başına yetmez; doğrulama adimi koy.
+- Structured output ve kanıt alani kullan.
 - Test, lint, typecheck gibi deterministik kontrol ekle.
 - RAG dokumanlarini temiz tut.
-- Cevapta dosya/satir/log gibi kanit iste.
+- Cevapta dosya/satir/log gibi kanıt işte.
 
 ## Calibration: model ne kadar emin?
 
-LLM'ler bazen emin dille yanlis cevap verir. Bu calibration problemidir.
+LLM'ler bazen emin dille yanlışış cevap verir. Bu calibration problemidir.
 
-Pratik cozum:
+Pratik çözüm:
 
-- "Confidence ver" tek basina yeterli degil.
+- "Confidence ver" tek başına yeterli değil.
 - "Hangi kanita dayaniyorsun?" daha iyidir.
-- "Varsayim / kanit / bilinmeyen" ayrimi iste.
+- "Varsayim / kanıt / bilinmeyen" ayrimi işte.
 
-Ornek:
+Örnek:
 
 ```text
 Cevabini uc bolume ayir:
@@ -689,7 +689,7 @@ Cevabini uc bolume ayir:
 3. Kontrol edilmesi gerekenler
 ```
 
-## Agentic LLM farki
+## Agentic LLM farkı
 
 Normal chat:
 
@@ -710,7 +710,7 @@ User goal
   -> Final cevap verir
 ```
 
-Agent'in gucu tool kullanmasidir. Risk de buradan gelir: tool yanlis veya genis yetkiliyse modelin hatasi dis dunyada gercek etki yaratir.
+Agent'in gucu tool kullanmasidir. Risk de buradan gelir: tool yanlışış veya genis yetkiliyse modelin hatasi dış dunyada gerçek etki yaratir.
 
 Kontroller:
 
@@ -724,9 +724,9 @@ Kontroller:
 - Test/eval
 - Hook/CI quality gate
 
-## Agent loop'ta hata nasil buyur?
+## Agent loop'ta hata nasıl buyur?
 
-Agent yanlis varsayimla tool kullanirsa hata dis dunyada etki yaratabilir.
+Agent yanlışış varsayimla tool kullanirsa hata dış dunyada etki yaratabilir.
 
 ```text
 Model: Bu test helper yok sanirim, yenisini yazayim.
@@ -736,83 +736,89 @@ Sonuc: Duplicate helper, alakasiz refactor, review maliyeti.
 
 Onlem:
 
-- Once read-only repo aramasi.
+- Önce read-only repo aramasi.
 - "Mevcut helper/pattern'i bulmadan yenisini yazma" talimati.
 - Review agent veya hook/CI.
 
-Agentic sistemde LLM kalitesi kadar workflow kalitesi de onemlidir.
+Agentic sistemde LLM kalitesi kadar workflow kalitesi de önemlidir.
 
-## Kodlama modelleri neden farkli?
+## Kodlama modelleri neden farklı?
 
-Kodlama icin optimize edilmis modeller genelde:
+Kodlama için optimize edilmis modeller genelde:
 
-- Kod veri setlerinde daha guclu pattern gormustur.
+- Kod veri setlerinde daha güçlü pattern gormustur.
 - Repository context'i kullanmaya daha yatkindir.
 - Diff/patch uretmeyi daha iyi bilir.
 - Test hatasindan root cause cikarmada iyidir.
 - Tool use ve terminal feedback loop'unda daha basarilidir.
 
-Ama kod modeli bile compiler/test yerine gecmez. Kod uretimi olasiliksaldir; dogrulama deterministik olmalidir.
+Ama kod modeli bile compiler/test yerine gecmez. Kod uretimi olasiliksaldir; doğrulama deterministik olmalidir.
 
-## Eval: LLM sistemi nasil olculur?
+## Eval: LLM sistemi nasıl ölçülür?
 
 AI sistemini "bence iyi cevap verdi" diye olcemezsin. Eval gerekir.
 
 | Eval | Ne olcer? |
 | --- | --- |
-| Golden set | Bilinen soru-cevap veya task setinde dogruluk. |
+| Golden set | Bilinen soru-cevap veya task setinde doğruluk. |
 | Unit-style eval | Structured output, classification, extraction dogrulugu. |
 | RAG eval | Kaynak getirme ve kaynak sadakati. |
-| Agent eval | Tool secimi, task completion, test gecme orani. |
+| Agent eval | Tool seçimi, task completion, test gecme orani. |
 | Human eval | Kalite, fayda, okunabilirlik, risk. |
-| Regression eval | Yeni prompt/model eski davranisi bozdu mu? |
+| Regression eval | Yeni prompt/model eski davranışı bozdu mu? |
 
-Kodlama agent'i icin eval ornekleri:
+Kodlama agent'i için eval ornekleri:
 
 - Bug fix task'i testleri geciriyor mu?
-- Diff alakasiz dosya degistirdi mi?
+- Diff alakasız dosya degistirdi mi?
 - Test ekledi mi?
 - Lint/typecheck gecti mi?
-- Review bulgulari gercek bug mi?
+- Review bulgulari gerçek bug mi?
 
 Kritik cumle:
 
-> Prompt, model ve tool degisikligini kendi task setimde eval etmeden production standardi saymam.
+> Prompt, model ve tool değişikliğini kendi task setimde eval etmeden production standardi saymam.
 
 ## Training vs inference vs RAG
 
-| Asama | Ne olur? | Agirlik degisir mi? |
+| Asama | Ne olur? | Ağırlık değişir mi? |
 | --- | --- | --- |
-| Pretraining | Buyuk veriyle next-token prediction | Evet |
-| Supervised fine-tuning | Talimat-cevap davranisi ogretilir | Evet |
-| RLHF/DPO | Tercih edilen cevap davranisi guclenir | Evet |
-| Fine-tuning | Ozel domain/format davranisi ayarlanir | Evet |
-| RAG | Dis bilgi context'e getirilir | Hayir |
-| Prompting | Modelin o cagridaki davranisi yonlendirilir | Hayir |
-| Inference | Model cevap uretir | Hayir |
-| Memory retrieval | Kalici bilgi context'e secilir | Hayir |
+| Pretraining | Büyük veriyle next-token prediction | Evet |
+| Supervised fine-tuning | Talimat-cevap davranışı ogretilir | Evet |
+| RLHF/DPO | Tercih edilen cevap davranışı guclenir | Evet |
+| Fine-tuning | Özel domain/format davranışı ayarlanir | Evet |
+| RAG | Dış bilgi context'e getirilir | Hayır |
+| Prompting | Modelin o cagridaki davranışı yonlendirilir | Hayır |
+| Inference | Model cevap üretir | Hayır |
+| Memory retrieval | Kalici bilgi context'e seçilir | Hayır |
 
-## Kisa oz
+## Kısa oz
 
-| Kavram | Kisa anlam |
+| Kavram | Kısa anlam |
 | --- | --- |
-| Token | Modelin isledigi metin parcasi. |
-| Embedding | Token veya dokumani sayisal vektore cevirme. |
-| Transformer | Attention ile baglam iliskilerini isleyen mimari. |
+| Token | Modelin isledigi metin parçası. |
+| Embedding | Token veya dokümanı sayısal vektore cevirme. |
+| Transformer | Attention ile bağlam iliskilerini isleyen mimari. |
 | Causal mask | Modelin training'de gelecekteki token'a bakmasini engeller. |
-| Pretraining | Buyuk veriyle siradaki token tahmini. |
+| Pretraining | Büyük veriyle sıradaki token tahmini. |
 | Instruction tuning | Talimat takip eden asistana donusturme. |
-| RLHF/DPO | Tercih edilen cevap davranisini guclendirme. |
-| RAG | Dis bilgiyi prompt context'ine getirme. |
-| Fine-tuning | Model agirliklarini ozel veriyle ayarlama. |
+| RLHF/DPO | Tercih edilen cevap davranışını guclendirme. |
+| RAG | Dış bilgiyi prompt context'ine getirme. |
+| Fine-tuning | Model ağırlıklarını özel veriyle ayarlama. |
 | Inference | Egitilmis modelin cevap uretme ani. |
-| Hallucination | Eksik/yanlis baglamda olasi ama yanlis cevap uretme. |
-| Eval | Model/prompt/agent sistemini olculebilir task'larla test etme. |
+| Hallucination | Eksik/yanlışış bağlamda olası ama yanlışış cevap uretme. |
+| Eval | Model/prompt/agent sistemini ölçülebilir task'larla test etme. |
 
-## Mulakat icin 5 guclu cumle
+## Mulakat için 5 güçlü cumle
 
-1. LLM deterministik kural motoru degil, context'e gore siradaki token icin olasilik dagilimi ureten egitilmis bir modeldir.
-2. Token kelime olmak zorunda degil; model metni token id'leriyle isler ve maliyet/context token uzerinden hesaplanir.
-3. Pretraining modelin genel pattern'leri ogrenmesini saglar; instruction tuning ve RLHF/DPO onu daha iyi asistan davranisina yaklastirir.
-4. RAG modelin agirliklarini degistirmez, sadece ilgili bilgiyi context'e getirir; bilgi guncelleme icin fine-tuning yerine cogunlukla RAG daha uygundur.
-5. LLM ciktisi olasiliksal oldugu icin agentic coding'de test, lint, typecheck, tool validation ve eval gibi deterministik kontroller gerekir.
+1. LLM deterministik kural motoru değil, context'e göre sıradaki token için olasılık dağılımı üreten egitilmis bir modeldir.
+2. Token kelime olmak zorunda değil; model metni token id'leriyle işler ve maliyet/context token üzerinden hesaplanir.
+3. Pretraining modelin genel pattern'leri ogrenmesini sağlar; instruction tuning ve RLHF/DPO onu daha iyi asistan davranışına yaklastirir.
+4. RAG modelin ağırlıklarını degistirmez, sadece ilgili bilgiyi context'e getirir; bilgi güncelleme için fine-tuning yerine çoğunlukla RAG daha uygundur.
+5. LLM ciktisi olasılıksal olduğu için agentic coding'de test, lint, typecheck, tool validation ve eval gibi deterministik kontroller gerekir.
+
+## İlgili pratik
+
+- [LLM Eval & Testing Pipeline](./29-llm-eval-testing/)
+- [Framework Haritası](./35-framework-haritasi/)
+- [Mülakat Simülasyonu](./36-mulakat-simulasyonu/)

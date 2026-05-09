@@ -1,19 +1,19 @@
 ---
-title: 17 - Codex Skill Ornegi
-description: Codex icin ornek bir skill klasoru, SKILL.md yapisi, agents/openai.yaml, reference ve script kullanimi.
+title: "17 - Codex Skill Örneği"
+description: "Codex için örnek bir skill klasörü, SKILL.md yapısı, agents/openai.yaml, reference ve script kullanımı."
 ---
 
-Bu sayfa Codex tarafinda skill'in pratikte nasil gorundugunu gosterir. Ornek skill repo icinde:
+Bu sayfa Codex tarafında skill'in pratikte nasıl göründüğünü gösterir. Örnek skill repo içinde:
 
 ```text
 examples/codex-skills/express-api-quality-guard/
 ```
 
-Skill'i hangi prompt'la cagiracagini ve diger modellerde prompt farklarini gormek icin [Prompting: Claude, Codex ve Diger Modeller](./18-prompting-agent-ai/) sayfasina bak.
+Skill'i hangi prompt'la cagiracagini ve diğer modellerde prompt farklarini görmek için [Prompting: Claude, Codex ve Diğer Modeller](./18-prompting-agent-ai/) sayfasına bak.
 
 ## Skill nedir?
 
-Codex skill, belirli bir isi daha iyi yapmak icin verilen paketlenmis talimat ve yardimci kaynak klasorudur.
+Codex skill, belirli bir işi daha iyi yapmak için verilen paketlenmis talimat ve yardimci kaynak klasorudur.
 
 Minimum hali:
 
@@ -35,15 +35,15 @@ my-skill/
     quality-check.sh
 ```
 
-## Ornek skill: Express API Quality Guard
+## Örnek skill: Express API Quality Guard
 
-Bu skill Express API degisikliklerinde Codex'in su davranisi gostermesi icin yazildi:
+Bu skill Express API değişikliklerinde Codex'in su davranışı göstermesi için yazildi:
 
 - Ilgili route/service/validation/test dosyalarini incele.
 - Mevcut proje pattern'ine uy.
 - Gereksiz refactor yapma.
-- Test/lint/typecheck calistir.
-- Finalde kanit ver.
+- Test/lint/typecheck çalıştır.
+- Finalde kanıt ver.
 
 Ana dosya:
 
@@ -53,7 +53,7 @@ examples/codex-skills/express-api-quality-guard/SKILL.md
 
 ## SKILL.md
 
-Skill'in en onemli dosyasi `SKILL.md`.
+Skill'in en önemli dosyasi `SKILL.md`.
 
 ```markdown
 ---
@@ -71,13 +71,13 @@ Frontmatter kritik:
 | Alan | Ne ise yarar? |
 | --- | --- |
 | `name` | Skill'in stabil adi. |
-| `description` | Codex'in bu skill'i ne zaman kullanacagini anlamasini saglar. |
+| `description` | Codex'in bu skill'i ne zaman kullanacağını anlamasini sağlar. |
 
-`description` cok onemli. Cunku skill body her zaman yuklenmez; once sadece metadata gorulur.
+`description` çok önemli. Çünkü skill body her zaman yüklenmez; önce sadece metadata görülür.
 
 ## agents/openai.yaml
 
-Bu dosya UI ve urun metadata'si icin kullanilir. Agent'in asil talimati degil, arayuz/harness tarafina yardimci bilgidir.
+Bu dosya UI ve urun metadata'si için kullanılır. Agent'in asıl talimati değil, arayuz/harness tarafina yardimci bilgidir.
 
 ```yaml
 interface:
@@ -97,7 +97,7 @@ Burada dikkat:
 
 ## references/
 
-Detayli ama her zaman gerekmeyen bilgiler `references/` altina konur.
+Detaylı ama her zaman gerekmeyen bilgiler `references/` altina konur.
 
 ```text
 references/express-api-checklist.md
@@ -105,10 +105,10 @@ references/express-api-checklist.md
 
 Bu dosya sadece route behavior, validation, auth veya error handling gibi konulara girince okunur.
 
-Mantik:
+Mantık:
 
-- `SKILL.md` kisa ve prosedurel kalir.
-- Detayli checklist context'i gereksiz yere doldurmaz.
+- `SKILL.md` kısa ve prosedurel kalir.
+- Detaylı checklist context'i gereksiz yere doldurmaz.
 - Codex ihtiyac olunca reference dosyasini okur.
 
 ## scripts/
@@ -125,34 +125,34 @@ Skill body, script'i soyle tarif eder:
 bash examples/codex-skills/express-api-quality-guard/scripts/quality-check.sh
 ```
 
-Gercek projede bu script skill path'ine veya proje path'ine gore uyarlanabilir.
+Gerçek projede bu script skill path'ine veya proje path'ine göre uyarlanabilir.
 
-## Codex'te nasil cagrilir?
+## Codex'te nasıl cagrilir?
 
-Skill otomatik tetiklenebilir. Manuel cagirmak icin prompt'ta skill adini kullan:
+Skill otomatik tetiklenebilir. Manuel cagirmak için prompt'ta skill adini kullan:
 
 ```text
 Use $express-api-quality-guard to review this Express API change. Keep findings focused on correctness, tests, validation, auth, and error handling.
 ```
 
-Turkce:
+Türkçe:
 
 ```text
 $express-api-quality-guard skill'ini kullanarak bu Express API degisikligini review et. Sadece correctness, test eksigi, validation, auth ve error handling risklerine odaklan.
 ```
 
-## Iyi skill nasil yazilir?
+## Iyi skill nasıl yazilir?
 
 Iyi skill:
 
-- Kisa ve gorev odaklidir.
-- Genel tavsiye degil, prosedur verir.
-- Ne zaman kullanilacagini `description` icinde net anlatir.
-- Detayi reference dosyalarina boler.
+- Kısa ve görev odaklidir.
+- Genel tavsiye değil, prosedur verir.
+- Ne zaman kullanilacagini `description` içinde net anlatir.
+- Detayi reference dosyalarina böler.
 - Deterministik kontrolleri script'e tasir.
 - Final output standardini belirtir.
 
-Kotu skill:
+Kötü skill:
 
 ```markdown
 ---
@@ -163,35 +163,35 @@ description: Use when writing good code.
 Always write clean, secure, scalable, high-quality code.
 ```
 
-Bu zayiftir; Codex'e somut is yaptirmaz.
+Bu zayiftir; Codex'e somut iş yaptirmaz.
 
 ## Skill mi AGENTS.md mi?
 
 | Durum | Hangisi? |
 | --- | --- |
-| Tum repo icin genel talimat | `AGENTS.md` |
+| Tüm repo için genel talimat | `AGENTS.md` |
 | Belirli workflow veya domain proseduru | Skill |
 | Deterministik komut | Script |
-| Dis sistem tool'u | MCP |
+| Dış sistem tool'u | MCP |
 
-Ornek:
+Örnek:
 
 - `AGENTS.md`: "Bu projede test komutu `npm test`."
-- Skill: "Express API degisikliginde validation, error format, auth ve tests kontrol edilir."
-- Script: "Lint/typecheck/test komutlarini calistir."
+- Skill: "Express API değişikliğinde validation, error format, auth ve tests kontrol edilir."
+- Script: "Lint/typecheck/test komutlarini çalıştır."
 - MCP: "GitHub issue'yu getir."
 
-## Bu ornegi gercek skill olarak kullanmak
+## Bu örneği gerçek skill olarak kullanmak
 
-Bu repo icindeki ornek klasoru:
+Bu repo içindeki örnek klasoru:
 
 ```text
 examples/codex-skills/express-api-quality-guard/
 ```
 
-Gercek Codex skill dizinine koyacaksan mantik olarak bu klasoru `$CODEX_HOME/skills/` altina tasirsin veya kendi skill dagitim mekanizmana eklersin.
+Gerçek Codex skill dizinine koyacaksan mantık olarak bu klasoru `$CODEX_HOME/skills/` altina tasirsin veya kendi skill dagitim mekanizmana eklersin.
 
-Kurulum yeri ortama gore degisebilir; asil onemli olan skill klasorunun su yapida olmasidir:
+Kurulum yeri ortama göre değişebilir; asıl önemli olan skill klasorunun su yapida olmasidir:
 
 ```text
 express-api-quality-guard/

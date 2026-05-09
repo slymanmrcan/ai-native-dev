@@ -1,47 +1,47 @@
 ---
-title: 21 - Gemini ve Gemma Ekosistemi
-description: Gemini API, Google AI Studio, Vertex AI, Gemini Code Assist, Gemini CLI, Gemma open models ve Google tarafinda AI-native gelistirme.
+title: "21 - Gemini ve Gemma Ekosistemi"
+description: "Gemini API, Google AI Studio, Vertex AI, Gemini Code Assist, Gemini CLI, Gemma open models ve Google tarafında AI-native geliştirme."
 ---
 
-Google tarafinda isimler karisabiliyor. En temel ayrim:
+Google tarafında isimler karisabiliyor. En temel ayrım:
 
 ```text
 Gemini = Google'in kapali/proprietary model ailesi ve urun ekosistemi
 Gemma  = Google'in Gemini teknolojisinden tureyen open-weight model ailesi
 ```
 
-Gemini'yi API, IDE, cloud ve consumer urun olarak gorursun. Gemma'yi ise indirip fine-tune/deploy edebilecegin open model ailesi olarak dusun.
+Gemini'yi API, IDE, cloud ve consumer urun olarak gorursun. Gemma'yi ise indirip fine-tune/deploy edebilecegin open model ailesi olarak düşün.
 
 ## Harita
 
-| Parca | Ne? | Ne zaman kullanilir? |
+| Parça | Ne? | Ne zaman kullanılır? |
 | --- | --- | --- |
-| Gemini API | Google AI for Developers uzerinden Gemini modellerine API erisimi | Hizli prototip, app backend, API key ile baslama |
+| Gemini API | Google AI for Developers üzerinden Gemini modellerine API erisimi | Hızlı prototip, app backend, API key ile baslama |
 | Google AI Studio | Browser playground + API key yonetimi | Prompt deneme, model test, API key alma |
 | Vertex AI | Google Cloud enterprise ML/GenAI platformu | Production, IAM, service account, monitoring, MLOps, data residency |
-| Gemini Code Assist | IDE icinde coding assistant | VS Code, JetBrains, Android Studio, Cloud Shell |
+| Gemini Code Assist | IDE içinde coding assistant | VS Code, JetBrains, Android Studio, Cloud Shell |
 | Gemini CLI | Terminal tabanli open-source AI agent | ReAct loop, local tools, MCP, coding task |
-| Gemma | Open-weight modeller | Local/self-host, fine-tuning, edge/mobile, veri kontrolu |
-| Gemini Nano | Android/on-device Gemini ailesi | Mobil/on-device AI ozellikleri |
+| Gemma | Open-weight modeller | Local/self-host, fine-tuning, edge/mobile, veri kontrolü |
+| Gemini Nano | Android/on-device Gemini ailesi | Mobil/on-device AI özellikleri |
 
 ## Gemini modelleri
 
 Gemini API docs snapshot'inda ana model aileleri:
 
-| Model | Ne icin? | Not |
+| Model | Ne için? | Not |
 | --- | --- | --- |
-| Gemini 3 Pro Preview | En guclu reasoning, multimodal, agentic/vibe-coding | Preview; production'da dikkatli kullan. |
-| Gemini 3 Flash Preview | Hiz/olcek + frontier zeka dengesi | Preview; agent loop ve multimodal islerde dusunulur. |
+| Gemini 3 Pro Preview | En güçlü reasoning, multimodal, agentic/vibe-coding | Preview; production'da dikkatli kullan. |
+| Gemini 3 Flash Preview | Hız/olcek + frontier zeka dengesi | Preview; agent loop ve multimodal islerde dusunulur. |
 | Gemini 2.5 Pro | GA, kompleks reasoning/coding/multimodal | 1M context, thinking, function calling, code execution. |
-| Gemini 2.5 Flash | GA, fiyat/performans | Dusuk latency, yuksek hacim, thinking budget. |
-| Gemini 2.5 Flash-Lite | GA, en ucuz/hizli isler | Extraction, classification, yuksek throughput. |
+| Gemini 2.5 Flash | GA, fiyat/performans | Düşük latency, yüksek hacim, thinking budget. |
+| Gemini 2.5 Flash-Lite | GA, en ucuz/hızlı işler | Extraction, classification, yüksek throughput. |
 | Gemini 2.0 Flash / Flash-Lite | GA ama migration takvimine dikkat | Yeni projede 2.5/3 tarafina bak. |
 
-Gemini 3 Pro / Flash tarafinda preview ibaresi onemli. Google docs, model version pattern'lerini `stable`, `preview`, `latest`, `experimental` diye ayiriyor. Production'da mümkünse stable/specific model id kullan.
+Gemini 3 Pro / Flash tarafında preview ibaresi önemli. Google docs, model version pattern'lerini `stable`, `preview`, `latest`, `experimental` diye ayiriyor. Production'da mümkünse stable/specific model id kullan.
 
 ## Gemini API
 
-Gemini API, Google AI for Developers uzerinden Gemini modellerini kullanmani saglar.
+Gemini API, Google AI for Developers üzerinden Gemini modellerini kullanmani sağlar.
 
 API key:
 
@@ -49,7 +49,7 @@ API key:
 Google AI Studio -> API Keys
 ```
 
-Ortam degiskenleri:
+Ortam değişkenleri:
 
 ```bash
 GEMINI_API_KEY=...
@@ -57,9 +57,9 @@ GEMINI_API_KEY=...
 GOOGLE_API_KEY=...
 ```
 
-Google docs'a gore ikisi de desteklenir; ikisi birden varsa `GOOGLE_API_KEY` oncelikli olabilir.
+Google docs'a göre ikisi de desteklenir; ikisi birden varsa `GOOGLE_API_KEY` oncelikli olabilir.
 
-JavaScript ornegi:
+JavaScript örneği:
 
 ```ts
 import { GoogleGenAI } from "@google/genai";
@@ -74,7 +74,7 @@ const response = await ai.models.generateContent({
 console.log(response.text);
 ```
 
-Gemini API endpoint mantigi:
+Gemini API endpoint mantığı:
 
 - `generateContent`: Standart istek/cevap.
 - `streamGenerateContent`: Streaming.
@@ -86,13 +86,13 @@ Gemini API endpoint mantigi:
 Google AI Studio:
 
 - Prompt deneme yeri.
-- Model secip hizli test etme araci.
+- Model secip hızlı test etme aracı.
 - Gemini API key yonetimi.
-- Prototipten koda gecis noktasi.
+- Prototipten koda gecis noktası.
 
-Ne zaman kullanilir?
+Ne zaman kullanılır?
 
-- "Bu prompt Gemini 2.5 Flash'ta nasil davranir?"
+- "Bu prompt Gemini 2.5 Flash'ta nasıl davranir?"
 - "Gemini 3 Pro Preview ile uzun context test edeyim."
 - "API key alip lokal script yazayim."
 - "Structured output/function calling deneyeyim."
@@ -113,14 +113,14 @@ Gemini API vs Vertex AI:
 
 | Konu | Gemini API / AI Studio | Vertex AI |
 | --- | --- | --- |
-| Baslangic | Daha hizli, API key | Cloud project, billing, IAM |
+| Başlangıç | Daha hızlı, API key | Cloud project, billing, IAM |
 | Auth | API key | Service account / Google Cloud auth |
 | UI | Google AI Studio | Vertex AI Studio |
 | Endpoint | `generativelanguage.googleapis.com` | `aiplatform.googleapis.com` |
 | Enterprise controls | Daha sinirli | VPC, IAM, data residency, monitoring, MLOps |
-| Uygunluk | Prototip, app gelistirme | Production, enterprise, regulated workloads |
+| Uygunluk | Prototip, app geliştirme | Production, enterprise, regulated workloads |
 
-Kisa karar:
+Kısa karar:
 
 ```text
 Hizli gelistirme/prototip:
@@ -130,11 +130,11 @@ Kurumsal production:
   Vertex AI
 ```
 
-Vertex AI ayrica Model Garden, model evaluation, monitoring, tuning/deployment ve enterprise operasyon tarafini da kapsar.
+Vertex AI ayrıca Model Garden, model evaluation, monitoring, tuning/deployment ve enterprise operasyon tarafını da kapsar.
 
 ## Gemini Code Assist
 
-Gemini Code Assist, Google'in IDE icindeki coding assistant urunudur.
+Gemini Code Assist, Google'in IDE içindeki coding assistant urunudur.
 
 Desteklenen ortamlar:
 
@@ -151,8 +151,8 @@ Yetenekler:
 - Prompt ile code generation
 - Smart actions
 - Unit test generate etme
-- Debug/anlama/dokumantasyon yardimi
-- Diff view ile degisikligi kabul etme
+- Debug/anlama/dokümantasyon yardimi
+- Diff view ile değişikliği kabul etme
 - Source citation / recitation kontrolleri
 - `.aiexclude` veya `.gitignore` ile context dislama
 
@@ -162,13 +162,13 @@ Edition'lar:
 - Standard
 - Enterprise
 
-Enterprise tarafinda code customization gibi org private codebase'e gore daha ozellestirilmis deneyimler gelir.
+Enterprise tarafında code customization gibi org private codebase'e göre daha ozellestirilmis deneyimler gelir.
 
 ## Gemini Code Assist agent mode
 
-Gemini Code Assist agent mode, VS Code icinde Gemini CLI'nin bir alt kumesini IDE chat'e tasir.
+Gemini Code Assist agent mode, VS Code içinde Gemini CLI'nin bir alt kumesini IDE chat'e tasir.
 
-Google docs'a gore VS Code agent mode'da su Gemini CLI yeteneklerinin bir bolumu vardir:
+Google docs'a göre VS Code agent mode'da su Gemini CLI yeteneklerinin bir bolumu vardir:
 
 - MCP servers
 - `/memory`
@@ -180,13 +180,13 @@ Google docs'a gore VS Code agent mode'da su Gemini CLI yeteneklerinin bir bolumu
 - Web search
 - Web fetch
 
-Bu, Cursor/Codex/Claude Code tarzina daha yakin agentik coding deneyimi demektir. Yine de IDE icindeki agent mode ile full terminal Gemini CLI birebir ayni olmak zorunda degil.
+Bu, Cursor/Codex/Claude Code tarzina daha yakin agentik coding deneyimi demektir. Yine de IDE içindeki agent mode ile full terminal Gemini CLI birebir aynı olmak zorunda değil.
 
 ## Gemini CLI
 
-Gemini CLI, terminalde calisan open-source AI agent'tir.
+Gemini CLI, terminalde çalışan open-source AI agent'tir.
 
-Ana ozellik:
+Ana özellik:
 
 ```text
 ReAct loop + built-in tools + local/remote MCP servers
@@ -199,7 +199,7 @@ Yani:
 - Sonucu gozlemler.
 - Tekrar hareket eder.
 
-Kullanim alanlari:
+Kullanım alanlari:
 
 - Bug fix
 - Feature implementation
@@ -207,7 +207,7 @@ Kullanim alanlari:
 - Repo analizi
 - Deep research
 - Task management
-- Yerel dosya/terminal isleri
+- Yerel dosya/terminal işleri
 
 Gemini CLI komutlari:
 
@@ -228,7 +228,7 @@ GEMINI.md
 
 `GEMINI.md`, Claude'daki `CLAUDE.md` veya Codex'teki `AGENTS.md` gibi proje context/talimat dosyasi olarak dusunulebilir.
 
-## Gemini CLI ruleset ornegi
+## Gemini CLI ruleset örneği
 
 ```text
 GEMINI.md
@@ -283,33 +283,33 @@ dist/**
 
 ## Gemma nedir?
 
-Gemma, Google'in open-weight model ailesidir. Gemini gibi kapali API modeli degil; indirip kendi ortaminda calistirabilecegin, fine-tune edebilecegin, deploy edebilecegin modellerdir.
+Gemma, Google'in open-weight model ailesidir. Gemini gibi kapali API modeli değil; indirip kendi ortaminda çalıştırabileceğin, fine-tune edebilecegin, deploy edebilecegin modellerdir.
 
-Gemma docs snapshot'ina gore:
+Gemma docs snapshot'ina göre:
 
-| Aile | Ne icin? |
+| Aile | Ne için? |
 | --- | --- |
 | Gemma 3 | Text + image input, 128K context, 140+ dil, function calling, 270M/1B/4B/12B/27B gibi boyutlar |
-| Gemma 3n | Phone/laptop/tablet gibi cihazlar icin optimize, audio + vision + text, 32K context, MatFormer/PLE optimizasyonlari |
+| Gemma 3n | Phone/laptop/tablet gibi cihazlar için optimize, audio + vision + text, 32K context, MatFormer/PLE optimizasyonlari |
 | CodeGemma | Coding odakli hafif model ailesi |
 | PaliGemma 2 | Vision-language / image processing fine-tuning |
 | ShieldGemma 2 | Safety evaluation / policy classifier |
-| EmbeddingGemma | Embedding/retrieval isleri |
+| EmbeddingGemma | Embedding/retrieval işleri |
 
-Gemma iyi oldugu yerler:
+Gemma iyi olduğu yerler:
 
 - Local/self-host inference
 - Edge/mobile/on-device
 - Fine-tuning
-- Veri kontrolu
-- Ucuz batch isler
-- Ozel domain model denemeleri
+- Veri kontrolü
+- Ucuz batch işler
+- Özel domain model denemeleri
 
 Gemma zayif kalabilecegi yerler:
 
 - En zor frontier reasoning
 - Çok uzun agentic coding workflow
-- Google servisleriyle hazir production integration
+- Google servisleriyle hazır production integration
 - Managed enterprise controls
 
 Bu islerde Gemini API veya Vertex AI daha uygun olabilir.
@@ -319,13 +319,13 @@ Bu islerde Gemini API veya Vertex AI daha uygun olabilir.
 | Konu | Gemini | Gemma |
 | --- | --- | --- |
 | Model tipi | Proprietary / API veya Google urunleri | Open-weight |
-| Nerede calisir? | Google API, AI Studio, Vertex AI, Google urunleri | Local, self-host, Kaggle, Hugging Face, Vertex Model Garden |
-| En iyi oldugu yer | Frontier multimodal/reasoning, production API, Google ecosystem | Local deployment, customization, edge, research |
-| Fine-tune | API/Vertex capabilities'e gore | Kendin tune/deploy edebilirsin |
-| Kontrol | Daha az model ici kontrol, daha cok managed servis | Daha cok deployment/model kontrolu |
-| Operasyon | Google yonetir | Sen veya hosting provider yonetir |
+| Nerede çalışır? | Google API, AI Studio, Vertex AI, Google urunleri | Local, self-host, Kaggle, Hugging Face, Vertex Model Garden |
+| En iyi olduğu yer | Frontier multimodal/reasoning, production API, Google ecosystem | Local deployment, customization, edge, research |
+| Fine-tune | API/Vertex capabilities'e göre | Kendin tune/deploy edebilirsin |
+| Kontrol | Daha az model ici kontrol, daha çok managed servis | Daha çok deployment/model kontrolü |
+| Operasyon | Google yönetir | Sen veya hosting provider yönetir |
 
-Kisa:
+Kısa:
 
 ```text
 Gemini = kullan, API ile hizli guclu model al.
@@ -334,24 +334,24 @@ Gemma = indir/host et, kontrol ve ozellestirme kazan.
 
 ## Gemini Nano
 
-Gemini Nano, Android/on-device deneyimler icin dusunulur. Gemma gibi "indirip her yerde kullan" modelinden ziyade Android ekosistemi icindeki on-device Gemini kapasitesi olarak bakmak daha dogru.
+Gemini Nano, Android/on-device deneyimler için dusunulur. Gemma gibi "indirip her yerde kullan" modelinden ziyade Android ekosistemi içindeki on-device Gemini kapasitesi olarak bakmak daha doğru.
 
 Ne zaman dusunulur?
 
 - Mobil cihazda offline/low-latency AI.
 - Privacy-sensitive local inference.
-- Android uygulama ozellikleri.
+- Android uygulama özellikleri.
 
-Gemma 3n de cihaz ustu AI icin onemli ama kategorileri farkli:
+Gemma 3n de cihaz ustu AI için önemli ama kategorileri farklı:
 
 ```text
 Gemini Nano = Android/Gemini on-device urun yolu
 Gemma 3n    = open-weight, mobile/edge optimize model
 ```
 
-## Google tarafinda AI-native stack nasil secilir?
+## Google tarafında AI-native stack nasıl seçilir?
 
-### Hizli prototip
+### Hızlı prototip
 
 ```text
 Google AI Studio
@@ -398,9 +398,9 @@ Gemma
   -> deploy on own infra or device
 ```
 
-## Gemini tarafinda prompt ve context notlari
+## Gemini tarafında prompt ve context notlari
 
-Gemini modelleri uzun context ve multimodal input tarafinda guclu olabilir. Ama uzun context coplugu ayni problem.
+Gemini modelleri uzun context ve multimodal input tarafında güçlü olabilir. Ama uzun context coplugu aynı problem.
 
 Iyi prompt:
 
@@ -423,27 +423,31 @@ Cikti:
 - calistirilacak testler
 ```
 
-Gemini 3 Pro ve sonrasi icin Google migration docs temperature default degerinin korunmasini oneriyor. Yani eski modellerdeki "temperature'i dusur, daha deterministik olsun" refleksi her zaman dogru olmayabilir. Model ailesine gore docs'u kontrol et.
+Gemini 3 Pro ve sonrasi için Google migration docs temperature default degerinin korunmasini oneriyor. Yani eski modellerdeki "temperature'i dusur, daha deterministik olsun" refleksi her zaman doğru olmayabilir. Model ailesine göre docs'u kontrol et.
 
 ## Dikkat edilecekler
 
-- AI Studio hizli baslangic icin iyi ama production governance icin Vertex AI dusun.
+- AI Studio hızlı başlangıç için iyi ama production governance için Vertex AI düşün.
 - Gemini Code Assist IDE assistant; Gemini CLI terminal agent.
 - Gemini CLI MCP destekler, yani Claude/Codex tarafindaki MCP mantigina benzer entegrasyonlar kurulabilir.
-- Gemma open-weight; Gemini API ile ayni sey degil.
+- Gemma open-weight; Gemini API ile aynı sey değil.
 - Gemma factual assistant gibi kullanilacaksa hallucination ve source grounding yine gerekir.
 - Code Assist output'u yine review/test ister; Google docs da hatali output riskini belirtir.
-- `.aiexclude`, `.gitignore`, `.geminiignore` ve context settings ile hassas dosyalari disla.
+- `.aiexclude`, `.gitignore`, `.geminiignore` ve context settings ile hassas dosyaları disla.
 
-## Kisa oz
+## Kısa oz
 
-- Gemini API: Google modellerine hizli API erisimi.
+- Gemini API: Google modellerine hızlı API erisimi.
 - Google AI Studio: prompt playground + API key yonetimi.
 - Vertex AI: enterprise production/MLOps/governance.
 - Gemini Code Assist: IDE coding assistant.
 - Gemini CLI: terminal agent, ReAct + tools + MCP.
 - Gemma: open-weight model ailesi, local/self-host/fine-tune.
 - Gemini Nano: Android/on-device Gemini yolu.
+
+Eğer Gemini CLI veya benzer bir agent aracı için local MCP kullanıyorsan, bir sonraki adım çoğu zaman bu tool'u remote erişime açmak olur. O noktada [MCP Server Host Etme](./22-mcp-server-hosting/) sayfasındaki Streamable HTTP ve deploy notları devreye girer.
+
+Terminalde çalışan agent araçlarının daha geniş kıyasını istiyorsan [Terminal Agent Araçları](./23-terminal-agent-araclari/) sayfasına geç. Editör merkezli araçlar için ise [IDE-First Araçlar](./24-ide-first-araclari/) sayfasına bak.
 
 ## Kaynaklar
 
@@ -460,4 +464,3 @@ Gemini 3 Pro ve sonrasi icin Google migration docs temperature default degerinin
 - Gemma models overview: https://ai.google.dev/gemma/docs
 - Gemma 3: https://ai.google.dev/gemma/docs/core
 - Gemma 3n: https://ai.google.dev/gemma/docs/gemma-3n
-

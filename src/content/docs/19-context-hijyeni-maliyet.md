@@ -1,25 +1,25 @@
 ---
-title: 19 - Context Hijyeni ve Maliyet
-description: LLM ve agent kullanirken context sismesini, token maliyetini, eski mesaj kaybini ve gereksiz prompt tekrarini azaltma rehberi.
+title: "19 - Context Hijyeni ve Maliyet"
+description: "LLM ve agent kullanırken context şişmesini, token maliyetini, eski mesaj kaybını ve gereksiz prompt tekrarını azaltma rehberi."
 ---
 
-LLM ile calisirken en kolay yapilan hata, her seyi sohbete yigmaktir. Bu kisa vadede rahat gelir ama uzun vadede context siser, maliyet artar, modelin dikkati dagilir ve eski onemli bilgiler pencereden dusmeye baslar.
+LLM ile çalışırken en kolay yapilan hata, her şeyi sohbete yigmaktir. Bu kısa vadede rahat gelir ama uzun vadede context siser, maliyet artar, modelin dikkati dagilir ve eski önemli bilgiler pencereden dusmeye baslar.
 
 Ana fikir:
 
-> Context window ortak ve sinirli bir calisma alanidir. Gereksiz her token, modelin gorev icin kullanabilecegi alani ve dikkatini azaltir.
+> Context window ortak ve sinirli bir çalışma alanidir. Gereksiz her token, modelin görev için kullanabilecegi alani ve dikkatini azaltir.
 
 ## Context dolunca ne olur?
 
-Model cevap verirken sadece o istekte context window icinde olan bilgiyi gorur. Sohbet uzadikca:
+Model cevap verirken sadece o istekte context window içinde olan bilgiyi görür. Sohbet uzadikca:
 
 - Eski mesajlar tamamen dusurulebilir.
 - Eski mesajlar ozetlenebilir.
 - Tool ciktilari kısaltilabilir.
-- Onemli detaylar kaybolabilir.
-- Model onceki kararlari hatirliyor gibi gorunup yanlis hatirlayabilir.
+- Önemli detaylar kaybolabilir.
+- Model önceki kararlari hatırlıyor gibi gorunup yanlışış hatirlayabilir.
 
-Bu yuzden "sohbette yazmistik" her zaman garanti degildir. Bilgi context'e tekrar girmediyse model onu gormuyor olabilir.
+Bu yüzden "sohbette yazmistik" her zaman garanti değildir. Bilgi context'e tekrar girmediyse model onu gormuyor olabilir.
 
 ## Context neden maliyet?
 
@@ -30,7 +30,7 @@ Token maliyeti iki tarafta olur:
 | Input token | Modele verdigin prompt, gecmis mesaj, dosya, tool sonucu, RAG context'i. |
 | Output token | Modelin urettigi cevap. |
 
-Uzun sohbetlerde her yeni cevapta sistem prompt'u, talimatlar, konusma ozetleri ve ilgili context tekrar modele gider. Yani gereksiz uzunluk sadece bir kere degil, devam eden her adimda maliyet uretir.
+Uzun sohbetlerde her yeni cevapta sistem prompt'u, talimatlar, konuşma ozetleri ve ilgili context tekrar modele gider. Yani gereksiz uzunluk sadece bir kere değil, devam eden her adimda maliyet üretir.
 
 Agentic coding'de ek maliyet:
 
@@ -42,56 +42,56 @@ Agentic coding'de ek maliyet:
 - Ara planlar
 - Subagent raporlari
 
-Bu yuzden context hijyeni sadece para degil, kalite meselesidir.
+Bu yüzden context hijyeni sadece para değil, kalite meselesidir.
 
 ## Context sismesinin belirtileri
 
-- Model once konustugun bir karari unutuyor.
+- Model önce konustugun bir karari unutuyor.
 - Gereksiz eski detaylara takiliyor.
 - Cevaplar genel ve daginik hale geliyor.
 - Token limit veya "context too long" hatasi geliyor.
-- Tool/log ciktilari yuzunden asil task kayboluyor.
-- Agent yanlis dosyayi veya eski talimati takip ediyor.
-- Her prompt'ta ayni uzun aciklamayi tekrar yaziyorsun.
+- Tool/log ciktilari yuzunden asıl task kayboluyor.
+- Agent yanlışış dosyayi veya eski talimati takip ediyor.
+- Her prompt'ta aynı uzun açıklamayı tekrar yaziyorsun.
 
-## Her seyi prompt'a koyma
+## Her şeyi prompt'a koyma
 
 Prompt'a koy:
 
 - Bu task'in hedefi
 - Kabul kriterleri
-- Ilgili dosyalar veya kisa ozet
+- Ilgili dosyalar veya kısa özet
 - Degistirilmeyecek sinirlar
-- Calistirilacak test/komut
+- Çalıştırılacak test/komut
 - Beklenen final formati
 
 Prompt'a koyma:
 
-- Tum repo dump'i
-- Tum test logu
-- Tum eski sohbet
-- Alakasiz dokumanlar
+- Tüm repo dump'i
+- Tüm test logu
+- Tüm eski sohbet
+- Alakasız dokümanlar
 - Genel tavsiyeler
-- Tekrar tekrar ayni proje kurallari
+- Tekrar tekrar aynı proje kuralları
 - Secret/token/credential
 
 ## Bilgi nereye konmali?
 
 | Bilgi tipi | En iyi yer |
 | --- | --- |
-| Repo genel kurallari | `AGENTS.md` / `CLAUDE.md` |
+| Repo genel kuralları | `AGENTS.md` / `CLAUDE.md` |
 | Tekrarlanan workflow | Skill |
-| Detayli ama nadiren gereken bilgi | Skill `references/` dosyasi |
+| Detaylı ama nadiren gereken bilgi | Skill `references/` dosyasi |
 | Deterministik kontrol | Script / hook / CI |
-| Buyuk dokuman arama | RAG / docs index |
+| Büyük doküman arama | RAG / docs index |
 | Tek task hedefi | Prompt |
-| Tool sonucu | Kisa ozet + gerektiğinde dosya/log referansi |
+| Tool sonucu | Kısa özet + gerektiğinde dosya/log referansi |
 | Karar kaydi | ADR / docs / issue comment |
-| Kisisel tercih | Memory, ama kisa ve dogrulanmis |
+| Kişisel tercih | Memory, ama kısa ve doğrulanmış |
 
-## AGENTS.md / CLAUDE.md neden faydali?
+## AGENTS.md / CLAUDE.md neden faydalı?
 
-Her prompt'ta sunlari tekrar yazmak kotu:
+Her prompt'ta sunlari tekrar yazmak kötü:
 
 ```text
 Bu projede npm run lint kullan.
@@ -129,11 +129,11 @@ Sonra prompt kisalir:
 AGENTS.md kurallarina uyarak users email validation bug'ini en kucuk diff ile duzelt.
 ```
 
-## Skill ne zaman context tasarrufu saglar?
+## Skill ne zaman context tasarrufu sağlar?
 
-Skill, tekrar eden proseduru prompt'tan ayirir.
+Skill, tekrar eden proseduru prompt'tan ayırır.
 
-Kotu:
+Kötü:
 
 ```text
 Her Express route degisikliginde validation, auth, status code, error response, tests, lint, typecheck, security, backward compatibility kontrol et...
@@ -147,16 +147,16 @@ Use $express-api-quality-guard for this route change.
 
 Skill avantajlari:
 
-- Metadata kisa kalir.
+- Metadata kısa kalir.
 - Full skill sadece gerekince yuklenir.
-- Detayli checklist `references/` altinda durur.
+- Detaylı checklist `references/` altinda durur.
 - Script varsa uzun komut/logic tekrar yazilmaz.
 
 ## Reference dosyasi ne zaman lazim?
 
-`SKILL.md` cok uzuyorsa veya her task'ta gerekmeyen detay varsa reference dosyasina ayir.
+`SKILL.md` çok uzuyorsa veya her task'ta gerekmeyen detay varsa reference dosyasina ayır.
 
-Ornek:
+Örnek:
 
 ```text
 express-api-quality-guard/
@@ -174,11 +174,11 @@ Auth degisikligi varsa references/auth-patterns.md dosyasini oku.
 Error response degisikligi varsa references/error-handling.md dosyasini oku.
 ```
 
-Buna progressive disclosure denir: once kisa bilgi, sonra ihtiyac olursa detay.
+Buna progressive disclosure denir: önce kısa bilgi, sonra ihtiyac olursa detay.
 
-## Uzun log nasil verilir?
+## Uzun log nasıl verilir?
 
-Kotu:
+Kötü:
 
 ```text
 [5000 satir log paste]
@@ -215,30 +215,30 @@ Logun tamamini okuma. Sadece ERROR ve requestId=abc123 satirlarini incele. Gerek
 
 Paste et:
 
-- Kisa snippet
+- Kısa snippet
 - Tek fonksiyon
 - Tek hata mesaji
-- Kisa config
+- Kısa config
 
 Dosyada tut:
 
-- Uzun dokuman
-- Buyuk log
+- Uzun doküman
+- Büyük log
 - API spec
 - Tekrarlanan talimat
 - Skill reference
-- Test cikti arşivi
+- Test çıktı arşivi
 
-Agent ayni workspace'te dosya okuyabiliyorsa uzun icerigi sohbete yapistirma. Dosya yolunu ver:
+Agent aynı workspace'te dosya okuyabiliyorsa uzun içeriği sohbete yapistirma. Dosya yolunu ver:
 
 ```text
 Bu dosyayi incele: docs/api/openapi.yaml
 Sadece users endpoint'leriyle ilgili kisimlari kullan.
 ```
 
-## Ozetleme stratejisi
+## Özetleme stratejisi
 
-Uzun bir calisma sonunda devam edeceksen araya "state summary" koy:
+Uzun bir çalışma sonunda devam edeceksen araya "state summary" koy:
 
 ```text
 Su ana kadarki durumu 10 maddede ozetle:
@@ -257,22 +257,22 @@ Asagidaki state summary'ye gore devam et. Eski sohbet detaylarini varsayma.
 
 Iyi state summary:
 
-- Kisa
+- Kısa
 - Dosya referansli
 - Karar odakli
 - Test kanitli
-- Bilinmeyenleri ayirir
+- Bilinmeyenleri ayırır
 
-Kotu state summary:
+Kötü state summary:
 
 - Uzun sohbet tekrari
 - Duygu/yorum dolu
-- Dosya/komut kaniti yok
-- Varsayimlari gercek gibi yazar
+- Dosya/komut kanıtı yok
+- Varsayimlari gerçek gibi yazar
 
-## Context budget nasil dusunulur?
+## Context budget nasıl dusunulur?
 
-Her task icin token butcesini zihinsel olarak bol:
+Her task için token butcesini zihinsel olarak böl:
 
 ```text
 20% task ve talimat
@@ -281,9 +281,9 @@ Her task icin token butcesini zihinsel olarak bol:
 20% modelin cevap alani
 ```
 
-Bu oran sabit degil ama fikir su: input'u sisirirsen modelin cevap ve reasoning alani da baskilanir.
+Bu oran sabit değil ama fikir su: input'u sisirirsen modelin cevap ve reasoning alani da baskilanir.
 
-## Agentic coding icin context hijyeni
+## Agentic coding için context hijyeni
 
 Iyi workflow:
 
@@ -296,7 +296,7 @@ Iyi workflow:
 6. Kisa final kanit
 ```
 
-Kotu workflow:
+Kötü workflow:
 
 ```text
 Tum repo oku
@@ -314,7 +314,7 @@ Ilgili olmayan dosyalari okuma. Yeni dosya okumadan once neden gerekli oldugunu 
 
 ## Multi-agent context riski
 
-Multi-agent sistemlerde context daha hizli siser:
+Multi-agent sistemlerde context daha hızlı siser:
 
 - Planner raporu
 - Worker raporu
@@ -325,21 +325,21 @@ Multi-agent sistemlerde context daha hizli siser:
 Onlem:
 
 - Her agent'a dar input ver.
-- Her agent'tan structured ve kisa output iste.
+- Her agent'tan structured ve kısa output işte.
 - Shared state'i temiz tut.
-- Raw log yerine ozet + dosya yolu kullan.
+- Raw log yerine özet + dosya yolu kullan.
 - Review bulgularini dosya/satir ve riskle sinirla.
 
 ## RAG context'i de sisirebilir
 
-RAG "ilgili bilgi getirir" ama yanlis ayarlanirsa context coplugu olur.
+RAG "ilgili bilgi getirir" ama yanlışış ayarlanirsa context coplugu olur.
 
 Dikkat:
 
-- Top-k cok yuksek olursa gereksiz dokuman gelir.
-- Chunk cok buyukse context dolar.
-- Rerank yoksa alakasiz parcalar ustte kalabilir.
-- Eski dokumanlar yanlis karar urettirebilir.
+- Top-k çok yüksek olursa gereksiz doküman gelir.
+- Chunk çok buyukse context dolar.
+- Rerank yoksa alakasız parçalar ustte kalabilir.
+- Eski dokümanlar yanlışış karar urettirebilir.
 
 RAG prompt'u:
 
@@ -349,37 +349,37 @@ Sadece verilen kaynaklari kullan. Kaynaklarda olmayan bilgi icin "kaynaklarda yo
 
 ## Maliyet azaltma pratikleri
 
-- Basit islerde kucuk/ucuz model kullan.
-- Once read-only analiz, sonra hedefli edit yap.
-- Uzun loglari ozetle veya filtrele.
+- Basit islerde küçük/ucuz model kullan.
+- Önce read-only analiz, sonra hedefli edit yap.
+- Uzun loglari özetle veya filtrele.
 - Tekrarlanan talimatlari `AGENTS.md`, `CLAUDE.md` veya skill'e tasi.
-- Detayli dokumanlari RAG/reference dosyasi yap.
+- Detaylı dokümanları RAG/reference dosyasi yap.
 - Tool output'unu kisalt.
-- Her task'ta tum testleri kosma; once hedefli test, sonra gerekirse full suite.
+- Her task'ta tüm testleri kosma; önce hedefli test, sonra gerekirse full suite.
 - Subagent sayisini gereksiz artirma.
-- Final cevap formatini kisa tut.
+- Final cevap formatini kısa tut.
 
 ## Kaliteyi bozmadan kisaltma
 
-Kisa prompt kotu prompt degildir. Belirsiz prompt kotudur.
+Kısa prompt kötü prompt değildir. Belirsiz prompt kotudur.
 
-Kisa ama iyi:
+Kısa ama iyi:
 
 ```text
 AGENTS.md kurallarina uyarak users email validation bug'ini duzelt. Once ilgili route/validation/test dosyalarini bul ve 5 maddelik plan ver. En kucuk diff ile uygula. Finalde test kaniti yaz.
 ```
 
-Uzun ama kotu:
+Uzun ama kötü:
 
 ```text
 Sen cok iyi bir muhendissin, temiz kod yaz, guvenli olsun, scalable olsun, best practice yap, her seyi dusun...
 ```
 
-Genel kalite sifatlari token harcar ama davranisi netlestirmez.
+Genel kalite sifatlari token harcar ama davranışı netlestirmez.
 
 ## Prompt tekrarini azaltma
 
-Tekrar eden prompt parcasi:
+Tekrar eden prompt parçası:
 
 ```text
 Finalde degisen dosyalar, calisan komutlar, riskler...
@@ -414,18 +414,18 @@ Task basinda:
 
 Task sirasinda:
 
-- Tool output'u cok uzun mu?
+- Tool output'u çok uzun mu?
 - Loglar filtrelendi mi?
-- Agent alakasiz dosya okuyor mu?
+- Agent alakasız dosya okuyor mu?
 - Test ciktilari sadece gerekli kisimlariyla mi donuyor?
 
 Task sonunda:
 
-- Kisa state summary var mi?
+- Kısa state summary var mi?
 - Kararlar dosyada/issue'da kalici hale geldi mi?
 - Tekrarlanan bilgi skill/AGENTS.md/reference dosyasina tasinmali mi?
 
-## Kisa cevap formulu
+## Kısa cevap formulu
 
 Context sismesini anlatman gerekirse:
 

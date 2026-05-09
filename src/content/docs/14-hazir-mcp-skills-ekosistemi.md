@@ -1,18 +1,18 @@
 ---
-title: 14 - Hazir MCP ve Skills Ekosistemi
-description: Hazir MCP server ve skill nereden bulunur, nasil kurulur, nasil degerlendirilir ve projeye nasil dahil edilir?
+title: "14 - Hazır MCP ve Skills Ekosistemi"
+description: "Hazır MCP server ve skill nereden bulunur, nasıl kurulur, nasıl değerlendirilir ve projeye nasıl dahil edilir?"
 ---
 
-Bu sayfa "MCP kullanmayi anladim, peki hazir olanlari nereden bulacagim?" sorusunun cevabi.
+Bu sayfa "MCP kullanmayi anladim, peki hazır olanlari nereden bulacagim?" sorusunun cevabı.
 
-Somut bir Codex skill klasoru gormek icin [Codex Skill Ornegi](./17-codex-skill-ornegi/) sayfasina bak.
+Somut bir Codex skill klasoru görmek için [Codex Skill Örneği](./17-codex-skill-ornegi/) sayfasına bak. Kendi server'ını barındırmak istiyorsan [MCP Server Host Etme](./22-mcp-server-hosting/) sayfasına da bak.
 
-Kisa cevap:
+Kısa cevap:
 
-- Hazir MCP server icin en dogru baslangic: resmi [MCP Registry](https://registry.modelcontextprotocol.io/).
-- MCP ornekleri ve referans implementasyonlari icin: [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers).
-- Claude Skills icin: Anthropic'in [Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills) ve [Claude Code Skills](https://docs.claude.com/en/docs/claude-code/skills) dokumanlari.
-- Community MCP listeleri faydali olabilir ama production'a almadan once kodu, izinleri ve maintainer'i kontrol etmek gerekir.
+- Hazır MCP server için en doğru başlangıç: resmi [MCP Registry](https://registry.modelcontextprotocol.io/).
+- MCP ornekleri ve referans implementasyonlari için: [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers).
+- Claude Skills için: Anthropic'in [Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills) ve [Claude Code Skills](https://docs.claude.com/en/docs/claude-code/skills) dokümanları.
+- Community MCP listeleri faydalı olabilir ama production'a almadan önce kodu, izinleri ve maintainer'i kontrol etmek gerekir.
 
 ## MCP server nereden bulunur?
 
@@ -24,16 +24,16 @@ Resmi registry:
 https://registry.modelcontextprotocol.io/
 ```
 
-MCP ekosisteminde ana discovery noktasi budur. Registry, MCP server kodunu host etmekten cok metadata tutar:
+MCP ekosisteminde ana discovery noktası budur. Registry, MCP server kodunu host etmekten çok metadata tutar:
 
 - Server adi
-- Aciklama
+- Açıklama
 - Package kaynagi
 - Kurulum bilgisi
 - Config/env ihtiyaclari
 - Versiyon bilgisi
 
-Yani registry bir "npm replacement" degil; MCP server'in nerede ve nasil kurulacagini gosteren metadata katmanidir.
+Yani registry bir "npm replacement" değil; MCP server'in nerede ve nasıl kurulacagini gösteren metadata katmanidir.
 
 ### 2. modelcontextprotocol/servers repo'su
 
@@ -43,17 +43,17 @@ GitHub repo:
 https://github.com/modelcontextprotocol/servers
 ```
 
-Bu repo artik "tum MCP server listesi" gibi dusunulmemeli. Kendi README'sinde de referans implementasyonlar ve egitici ornekler olarak konumlanir. Production-ready diye otomatik kabul etme.
+Bu repo artık "tüm MCP server listesi" gibi dusunulmemeli. Kendi README'sinde de referans implementasyonlar ve egitici ornekler olarak konumlanir. Production-ready diye otomatik kabul etme.
 
-Iyi kullanim:
+Iyi kullanım:
 
-- MCP server nasil yazilir anlamak.
-- Reference server config ornegi almak.
-- `npx`, `uvx`, stdio server mantigini gormek.
+- MCP server nasıl yazilir anlamak.
+- Reference server config örneği almak.
+- `npx`, `uvx`, stdio server mantigini görmek.
 
 ### 3. Community directory'ler
 
-Ekosistemde bircok community katalog var:
+Ekosistemde birçok community katalog var:
 
 - PulseMCP
 - Smithery
@@ -62,47 +62,47 @@ Ekosistemde bircok community katalog var:
 - MCPKit
 - GitHub awesome list'leri
 
-Bunlar keşif icin faydali ama resmi guven sinyali gibi davranma. Bir server populer diye guvenli veya bakimli olmak zorunda degil.
+Bunlar keşif için faydalı ama resmi güven sinyali gibi davranma. Bir server populer diye güvenli veya bakimli olmak zorunda değil.
 
 ## Yaygin MCP server kategorileri
 
-AI-native developer icin en islevsel MCP kategorileri:
+AI-native developer için en islevsel MCP kategorileri:
 
-| Kategori | Ne ise yarar? | Ornek kullanim |
+| Kategori | Ne ise yarar? | Örnek kullanım |
 | --- | --- | --- |
 | GitHub / GitLab | Issue, PR, branch, review, CI bilgisi | "Issue'daki feature'i uygula, PR ozeti yaz." |
 | Filesystem | Lokal dosya okuma/yazma | Agent'in belirli dizinlere erismesi. |
-| Browser automation | Web sayfasi gezme/test | UI smoke test, form akisi, screenshot. |
-| Database | Postgres/MySQL/SQLite sorgu | Read-only analiz, veri dogrulama. |
-| Docs/search | Dokuman arama | Internal docs, API docs, RAG. |
+| Browser automation | Web sayfasi gezme/test | UI smoke test, form akışı, screenshot. |
+| Database | Postgres/MySQL/SQLite sorgu | Read-only analiz, veri doğrulama. |
+| Docs/search | Doküman arama | Internal docs, API docs, RAG. |
 | Monitoring | Sentry, Datadog, logs | Production bug root cause analizi. |
 | Design | Figma | Tasarimdan UI implementasyonu. |
-| Communication | Slack, email, calendar | Is akisi otomasyonu. |
+| Communication | Slack, email, calendar | İş akışı otomasyonu. |
 | Cloud | AWS/GCP/Azure | Infra state okuma, deploy loglari. |
 
-En guvenli baslangic genelde read-only MCP'lerdir: GitHub issue okuma, docs search, monitoring read, DB read-only.
+En güvenli başlangıç genelde read-only MCP'lerdir: GitHub issue okuma, docs search, monitoring read, DB read-only.
 
 ## MCP secme checklist'i
 
-Bir MCP server'i kullanmadan once bak:
+Bir MCP server'i kullanmadan önce bak:
 
 | Soru | Neden? |
 | --- | --- |
-| Kaynak resmi mi, community mi? | Guven seviyesi degisir. |
+| Kaynak resmi mi, community mi? | Güven seviyesi değişir. |
 | Maintainer kim? | Terk edilmis paket risklidir. |
 | Son release ne zaman? | Eski server protokol degisikliklerine uyumsuz olabilir. |
 | Hangi izinleri istiyor? | GitHub write, email send, DB write gibi izinler risklidir. |
 | Env var/secret istiyor mu? | Token saklama ve sizma riski. |
-| Tool isimleri net mi? | Agent'in yanlis tool secme riski azalir. |
-| Write aksiyonlarda dry-run var mi? | Geri donusu zor operasyonlar icin onemli. |
+| Tool isimleri net mi? | Agent'in yanlışış tool secme riski azalir. |
+| Write aksiyonlarda dry-run var mi? | Geri donusu zor operasyonlar için önemli. |
 | Output secret maskeliyor mu? | Log ve token sizintisi engellenmeli. |
-| Kurulum komutu ne calistiriyor? | `npx`, `uvx`, Docker image gibi seyler kod calistirir. |
+| Kurulum komutu ne calistiriyor? | `npx`, `uvx`, Docker image gibi seyler kod çalıştırır. |
 
-MCP server kurmak, pratikte bilgisayarinda veya cloud ortaminda yeni bir yazilim calistirmaktir. Bu yuzden "tool eklemek" kadar "dependency eklemek" gibi de dusun.
+MCP server kurmak, pratikte bilgisayarinda veya cloud ortaminda yeni bir yazılım calistirmaktir. Bu yüzden "tool eklemek" kadar "dependency eklemek" gibi de düşün.
 
 ## Claude Code'a MCP ekleme
 
-Claude Code tarafinda temel komutlar:
+Claude Code tarafında temel komutlar:
 
 ```bash
 claude mcp list
@@ -111,7 +111,7 @@ claude mcp get <name>
 claude mcp remove <name>
 ```
 
-Ornek stdio server:
+Örnek stdio server:
 
 ```bash
 claude mcp add memory -- npx -y @modelcontextprotocol/server-memory
@@ -123,45 +123,45 @@ Project scope:
 claude mcp add github --scope project -- npx -y some-github-mcp
 ```
 
-Scope mantigi:
+Scope mantığı:
 
 | Scope | Ne zaman? |
 | --- | --- |
-| Local | Sadece sende calissin, projeye yazilmasin. |
+| Local | Sadece sende çalışsın, projeye yazilmasin. |
 | Project | Takimla paylasilacak config. |
-| User | Tum projelerde kullanacagin kisisel tool. |
+| User | Tüm projelerde kullanacağın kişisel tool. |
 
-OAuth veya remote server entegrasyonlari icin Claude Code icinde `/mcp` komutu kullanilir.
+OAuth veya remote server entegrasyonlari için Claude Code içinde `/mcp` komutu kullanılır.
 
-## Codex tarafinda MCP nasil dusunulur?
+## Codex tarafında MCP nasıl dusunulur?
 
-Codex tarafinda da MCP tool namespace'leri kullanilabilir; ama Claude Code'daki komut ve config dosyalari bire bir ayni olmak zorunda degildir.
+Codex tarafında da MCP tool namespace'leri kullanılabilir; ama Claude Code'daki komut ve config dosyaları bire bir aynı olmak zorunda değildir.
 
-Bu ortamda gordugun ornek namespace'ler:
+Bu ortamda gordugun örnek namespace'ler:
 
 ```text
 mcp__computer_use__...
 mcp__node_repl__...
 ```
 
-Genel mantik ayni:
+Genel mantık aynı:
 
 - MCP server tool/resource sunar.
-- Host uygulama bu server'i modele baglar.
-- Model ilgili tool'u cagirir.
+- Host uygulama bu server'i modele bağlar.
+- Model ilgili tool'u çağırır.
 - Permission/sandbox katmani arada kontrol yapar.
 
-Codex/ChatGPT ekosisteminde public "tum skills marketplace" gibi tek evrensel yerden cok, aktif ortamda yuklu plugin/connector/skill'ler ve MCP server config'leri belirleyici olur.
+Codex/ChatGPT ekosisteminde public "tüm skills marketplace" gibi tek evrensel yerden çok, aktif ortamda yuklu plugin/connector/skill'ler ve MCP server config'leri belirleyici olur.
 
 ## MCP tool isimlendirme
 
-Claude Code ve bazi host'larda MCP tool isimleri su formatta gorunur:
+Claude Code ve bazi host'larda MCP tool isimleri su formatta görünür:
 
 ```text
 mcp__<server>__<tool>
 ```
 
-Ornek:
+Örnek:
 
 ```text
 mcp__github__get_issue
@@ -176,22 +176,22 @@ Bu isimler:
 - Log analizi
 - Agent debug
 
-icin onemlidir.
+için önemlidir.
 
-## Hazir Skill nereden bulunur?
+## Hazır Skill nereden bulunur?
 
-Skill tarafinda MCP kadar tek bir evrensel registry mantigi yok. Yuzeylere gore degisir.
+Skill tarafında MCP kadar tek bir evrensel registry mantığı yok. Yuzeylere göre değişir.
 
 ### Claude pre-built Agent Skills
 
-Anthropic docs'a gore Claude tarafinda hazir gelen pre-built skills:
+Anthropic docs'a göre Claude tarafında hazır gelen pre-built skills:
 
 - PowerPoint (`pptx`)
 - Excel (`xlsx`)
 - Word (`docx`)
 - PDF (`pdf`)
 
-Bunlar Claude API ve claude.ai tarafinda kullanilir. Claude Code tarafinda ise asil model custom filesystem skill'dir.
+Bunlar Claude API ve claude.ai tarafında kullanılır. Claude Code tarafında ise asıl model custom filesystem skill'dir.
 
 ### Claude Code custom skills
 
@@ -202,7 +202,7 @@ Claude Code'da skills dizin tabanlidir:
 .claude/skills/         # project skills
 ```
 
-Skill yapisi:
+Skill yapısı:
 
 ```text
 my-skill/
@@ -212,7 +212,7 @@ my-skill/
   templates/
 ```
 
-Claude Code'da mevcut skills'leri gormek icin:
+Claude Code'da mevcut skills'leri görmek için:
 
 ```text
 List all available Skills
@@ -227,18 +227,18 @@ ls .claude/skills/
 
 ### Plugin skills
 
-Claude Code plugins skill bundleyebilir. Plugin kuruldugunda icindeki skill'ler otomatik kesfedilebilir. Bu, takim icinde ortak skill dagitmak icin mantikli bir yoldur.
+Claude Code plugins skill bundleyebilir. Plugin kuruldugunda içindeki skill'ler otomatik kesfedilebilir. Bu, takim içinde ortak skill dagitmak için mantikli bir yoldur.
 
-## Skill ile MCP farki tekrar
+## Skill ile MCP farkı tekrar
 
-| Kavram | Ne yapar? | Hazir olan nereden gelir? |
+| Kavram | Ne yapar? | Hazır olan nereden gelir? |
 | --- | --- | --- |
-| MCP server | Tool/resource/prompt expose eder, dis sistemle konusur. | MCP Registry, package registries, vendor docs, internal server. |
+| MCP server | Tool/resource/prompt expose eder, dış sistemle konusur. | MCP Registry, package registries, vendor docs, internal server. |
 | Skill | Agent'a prosedur, domain bilgisi, script ve template verir. | Anthropic pre-built skills, Claude Code project/personal skills, plugins, kendi repo. |
-| Hook | Event olunca komut calistirir. | Genelde sen yazarsin; proje script'leriyle baglanir. |
-| Slash command | Kullanici tarafindan cagrilan prompt template. | Proje veya kullanici dosyalari. |
+| Hook | Event olunca komut çalıştırır. | Genelde sen yazarsın; proje script'leriyle bağlanır. |
+| Slash command | Kullanıcı tarafından cagrilan prompt template. | Proje veya kullanıcı dosyaları. |
 
-Basit ayrim:
+Basit ayrım:
 
 ```text
 MCP = agent'a el verirsin.
@@ -246,9 +246,9 @@ Skill = agent'a is yapma usulu ogretirsin.
 Hook = agent'in uymasi gereken kapi koyarsin.
 ```
 
-## Hazir MCP kullanma workflow'u
+## Hazır MCP kullanma workflow'u
 
-1. Ihtiyaci tanimla:
+1. Ihtiyaci tanımla:
 
 ```text
 GitHub issue okuyacak miyim, PR acacak miyim, yoksa sadece docs search mu lazim?
@@ -269,13 +269,13 @@ registry.modelcontextprotocol.io
 - Release tarihi
 - Maintainer
 
-4. Once read-only kur:
+4. Önce read-only kur:
 
 ```text
 GitHub read-only token, DB read-only user, monitoring read scope.
 ```
 
-5. Basit test yaptir:
+5. Basit test yaptır:
 
 ```text
 Bu MCP server'da hangi tools var? Sadece listele, aksiyon alma.
@@ -284,15 +284,15 @@ Bu MCP server'da hangi tools var? Sadece listele, aksiyon alma.
 6. Tool output'unu incele:
 
 - Secret siziyor mu?
-- Cok uzun log basiyor mu?
+- Çok uzun log basiyor mu?
 - Structured mi?
 - Hata mesajlari kullanisli mi?
 
-7. Sonra write izni dusun:
+7. Sonra write izni düşün:
 
 Write izni gerekiyorsa dry-run, confirmation, audit log ve rollback olmadan kullanma.
 
-## Hazir Skill kullanma workflow'u
+## Hazır Skill kullanma workflow'u
 
 1. Skill kaynagini incele.
 2. `SKILL.md` frontmatter'ina bak:
@@ -305,34 +305,34 @@ description: Use when editing Express API code to enforce validation, tests, and
 ```
 
 3. `scripts/` klasorunu oku.
-4. Dis URL veya package install var mi kontrol et.
-5. Proje icin gerekiyorsa `.claude/skills/` altina koy.
+4. Dış URL veya package install var mi kontrol et.
+5. Proje için gerekiyorsa `.claude/skills/` altina koy.
 6. Agent'a sor:
 
 ```text
 Bu projede hangi Skills mevcut? express-quality-guard skill'ini ne zaman kullanirsin?
 ```
 
-7. Kucuk task ile test et.
+7. Küçük task ile test et.
 
-## Production icin MCP guvenlik modeli
+## Production için MCP güvenlik modeli
 
 MCP guvenligi ciddiye alinmali. MCP server'lar token, DB, email, GitHub, Slack gibi sistemlere erisebilir.
 
-Guvenli baseline:
+Güvenli baseline:
 
-- Read-only ile basla.
+- Read-only ile başla.
 - Least privilege token kullan.
-- Ayri service account ac.
+- Ayrı service account ac.
 - Secret'lari repo'ya koyma.
-- MCP server'i pinlenmis version ile calistir.
-- Docker/container isolation dusun.
+- MCP server'i pinlenmis version ile çalıştır.
+- Docker/container isolation düşün.
 - Network egress'i sinirla.
 - Logs ve output'ta redaction yap.
-- Write tool'lari ayri permission'a bagla.
+- Write tool'lari ayrı permission'a bağla.
 - Audit log tut.
 
-Yuksek riskli MCP'ler:
+Yüksek riskli MCP'ler:
 
 - Email send
 - Calendar modify
@@ -342,66 +342,66 @@ Yuksek riskli MCP'ler:
 - Payment/billing
 - Production deploy
 
-Bu tur MCP'ler development'ta bile kontrollu kullanilmali.
+Bu tur MCP'ler development'ta bile kontrollü kullanilmali.
 
-## AI-native projede hangi hazir MCP'ler mantikli?
+## AI-native projede hangi hazır MCP'ler mantikli?
 
-Baslangic paketi:
+Başlangıç paketi:
 
 | MCP tipi | Neden? |
 | --- | --- |
-| GitHub read | Issue/PR/CI context'i icin. |
-| Filesystem/project | Repo dosyalari icin zaten host aracinda olabilir. |
-| Docs/search | Internal ve external docs icin. |
-| Monitoring read | Bug/incident analizi icin. |
-| DB read-only | Data davranisi dogrulama icin. |
+| GitHub read | Issue/PR/CI context'i için. |
+| Filesystem/project | Repo dosyaları için zaten host aracinda olabilir. |
+| Docs/search | Internal ve external docs için. |
+| Monitoring read | Bug/incident analizi için. |
+| DB read-only | Data davranışı doğrulama için. |
 
 Sonra eklenebilir:
 
 | MCP tipi | Ne zaman? |
 | --- | --- |
 | Figma | UI implementasyonu gerekiyorsa. |
-| Slack | Is akisi ve karar context'i gerekiyorsa. |
+| Slack | İş akışı ve karar context'i gerekiyorsa. |
 | Jira/Linear | Issue workflow agent'a baglanacaksa. |
-| Browser automation | UI test ve web akisi gerekiyorsa. |
+| Browser automation | UI test ve web akışı gerekiyorsa. |
 | Cloud read | Infra/deploy loglari gerekiyorsa. |
 
-Write MCP'leri en sona birak.
+Write MCP'leri en sona bırak.
 
-## Hazir mi yazmak mi?
+## Hazır mi yazmak mi?
 
-Hazir MCP kullan:
+Hazır MCP kullan:
 
 - Standart bir sistemse: GitHub, Slack, Figma, Postgres.
-- Community/server guvenilir ve aktifse.
+- Community/server güvenilir ve aktifse.
 - Izinleri daraltabiliyorsan.
-- Tool davranisi ihtiyacina uyuyorsa.
+- Tool davranışı ihtiyacina uyuyorsa.
 
 Kendi MCP'ni yaz:
 
 - Internal API veya domain sistemi varsa.
-- Tool output'unu ozel schema ile donmek istiyorsan.
+- Tool output'unu özel schema ile donmek istiyorsan.
 - Security ve audit ihtiyacin yuksekse.
-- Hazir server fazla genis izin istiyorsa.
+- Hazır server fazla genis izin istiyorsa.
 - Workflow'un sadece senin projene ozelse.
 
-Hazir skill kullan:
+Hazır skill kullan:
 
-- Dokuman/spreadsheet/presentation gibi genel islerde.
+- Doküman/spreadsheet/presentation gibi genel islerde.
 - Ortak workflow'a yakin bir skill varsa.
 
 Kendi skill'ini yaz:
 
-- Repo stili, test stratejisi, domain kurallari, kalite checklist'i varsa.
-- Agent'in tekrar tekrar ayni proseduru uygulamasini istiyorsan.
+- Repo stili, test stratejisi, domain kuralları, kalite checklist'i varsa.
+- Agent'in tekrar tekrar aynı proseduru uygulamasini istiyorsan.
 
-## Kisa oz
+## Kısa oz
 
-- Hazir MCP icin ilk bakilacak yer: resmi MCP Registry.
-- GitHub `modelcontextprotocol/servers` repo'su daha cok reference/example gibi dusunulmeli.
-- Community kataloglar keşif icin iyi ama guven icin yeterli degil.
-- Skill tarafinda tek evrensel marketplace yok; Claude pre-built skills, Claude Code project/personal skills ve plugin skills var.
-- MCP kurmak yeni bir yazilim ve izin katmani eklemektir; read-only ve least privilege ile basla.
+- Hazır MCP için ilk bakilacak yer: resmi MCP Registry.
+- GitHub `modelcontextprotocol/servers` repo'su daha çok reference/example gibi dusunulmeli.
+- Community kataloglar keşif için iyi ama güven için yeterli değil.
+- Skill tarafında tek evrensel marketplace yok; Claude pre-built skills, Claude Code project/personal skills ve plugin skills var.
+- MCP kurmak yeni bir yazılım ve izin katmani eklemektir; read-only ve least privilege ile başla.
 - AI-native projede ideal kombinasyon: read-only MCP + proje skill'i + hook/CI kalite kapisi.
 
 ## Kaynaklar

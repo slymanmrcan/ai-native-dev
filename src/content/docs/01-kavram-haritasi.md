@@ -1,33 +1,33 @@
 ---
-title: 01 - Kavram Haritasi
-description: AI-native yazilim gelistirmede model, agent, tool, MCP, skill, hook ve subagent ayrimi.
+title: "01 - Kavram Haritası"
+description: "AI-native yazılım geliştirmede model, agent, tool, MCP, skill, hook ve subagent ayrımı."
 ---
 
-## AI-native yazilim gelistirme nedir?
+## AI-native yazılım geliştirme nedir?
 
-AI-native gelistirme, AI'yi sadece "kod yazan chatbot" olarak kullanmak degil, yazilim yasam dongusunun icine agent, tool, guardrail, context ve otomasyon katmanlariyla yerlestirmektir.
+AI-native geliştirme, AI'yi sadece "kod yazan chatbot" olarak kullanmak değil, yazılım yaşam döngüsünün içine agent, tool, guardrail, context ve otomasyon katmanlariyla yerleştirmektir.
 
-Klasik kullanim:
+Klasik kullanım:
 
-- Prompt yazarsin.
+- Prompt yazarsın.
 - Model cevap verir.
 - Sen manuel uygularsin.
 
-AI-native kullanim:
+AI-native kullanım:
 
-- Agent repo ve tool'larla calisir.
+- Agent repo ve tool'larla çalışır.
 - Context kaynaklari standardize edilir.
-- Tekrarlanan isler skill/command/hook olarak paketlenir.
+- Tekrarlanan işler skill/command/hook olarak paketlenir.
 - Riskli islemler izin, test, lint, policy ve review kapilarindan gecer.
-- Insan hedefi, sinirlari ve onayi belirler.
+- İnsan hedefi, sınırları ve onayı belirler.
 
 ## Temel kavramlar
 
 ### Model
 
-Dil modelinin kendisi. Claude Sonnet/Opus veya GPT/Codex modelleri gibi. Model akil yurutur, plan yapar, tool secimi onerir, kod yazar.
+Dil modelinin kendisi. Claude Sonnet/Opus veya GPT/Codex modelleri gibi. Model akıl yürütür, plan yapar, tool seçimi önerir, kod yazar.
 
-Model tek basina sistem degildir. Basarili agentik gelistirme su parcalarin kombinasyonudur:
+Model tek başına sistem değildir. Başarılı agentik geliştirme su parçaların kombinasyonudur:
 
 - Model
 - Prompt/system instruction
@@ -40,86 +40,86 @@ Model tek basina sistem degildir. Basarili agentik gelistirme su parcalarin komb
 
 ### Agent
 
-Agent, modelin hedefe ulasmak icin tool kullanabildigi calisma bicimidir. Bir agent sadece cevap uretmez; dosya okur, komut calistirir, test kosar, browser kullanir, API cagirir ve sonucu tekrar degerlendirir.
+Agent, modelin hedefe ulaşmak için tool kullanabildiği çalışma biçimidir. Bir agent sadece cevap üretmez; dosya okur, komut çalıştırır, test koşar, browser kullanır, API çağırır ve sonucu tekrar değerlendirir.
 
-Iyi agent tasarimi:
+İyi agent tasarımı:
 
 - Hedef net.
-- Yetkiler sinirli.
-- Context kaynaklari temiz.
-- Tool'lar iyi adlandirilmis.
-- Cikis kriteri olculebilir.
-- Gerekirse riskli adimi durdurur, kanit ve rollback plani ister.
+- Yetkiler sınırlı.
+- Context kaynakları temiz.
+- Tool'lar iyi adlandırılmış.
+- Çıkış kriteri ölçülebilir.
+- Gerekirse riskli adımı durdurur, kanıt ve rollback planı ister.
 
 ### Tool
 
-Modelin dis dunyada is yapmasini saglayan fonksiyon. Ornekler:
+Modelin dış dünyada iş yapmasını sağlayan fonksiyon. Örnekler:
 
 - Dosya okuma/yazma
-- Terminal komutu calistirma
-- GitHub issue cekme
+- Terminal komutu çalıştırma
+- GitHub issue çekme
 - DB sorgulama
 - Browser otomasyonu
-- Linter/test calistirma
+- Linter/test çalıştırma
 
-Tool tasariminda en onemli sey: dar kapsam, iyi input schema, guvenli hata mesaji, idempotency ve permission.
+Tool tasarımında en önemli şey: dar kapsam, iyi input schema, güvenli hata mesajı, idempotency ve permission.
 
 ### MCP
 
-MCP, Model Context Protocol demektir. Farkli AI uygulamalarinin ayni dis kaynaklara standart sekilde baglanmasini saglar. Bir MCP server; tool, resource ve prompt expose edebilir. Claude Code, Codex, IDE veya baska bir client bu server'a baglanip o yetenekleri kullanabilir.
+MCP, Model Context Protocol demektir. Farklı AI uygulamalarının aynı dış kaynaklara standart şekilde bağlanmasını sağlar. Bir MCP server; tool, resource ve prompt expose edebilir. Claude Code, Codex, IDE veya başka bir client bu server'a bağlanıp o yetenekleri kullanabilir.
 
 Zihinsel model:
 
-- MCP server: "Ben GitHub/DB/Figma/log sistemiyle nasil konusulacagini biliyorum."
-- MCP client: "Ben bir agent calistiriyorum, bu server'daki tool'lari modele sunuyorum."
-- Model: "Bu gorev icin su tool'u cagirayim."
+- MCP server: "Ben GitHub/DB/Figma/log sistemiyle nasıl konuşulacağını biliyorum."
+- MCP client: "Ben bir agent çalıştırıyorum, bu server'daki tool'ları modele sunuyorum."
+- Model: "Bu görev için su tool'u cagirayim."
 
 ### Skill
 
-Skill, agent'a belirli bir isi daha iyi yapmayi ogreten paketlenmis talimat ve kaynak setidir. Genelde bir klasor ve `SKILL.md` dosyasindan olusur. Icindeki script, template ve referans dosyalariyla agent'a domain bilgisi verir.
+Skill, agent'a belirli bir işi daha iyi yapmayı öğreten paketlenmiş talimat ve kaynak setidir. Genelde bir klasör ve `SKILL.md` dosyasından oluşur. İçindeki script, template ve referans dosyalarıyla agent'a domain bilgisi verir.
 
-Skill ile tool ayni sey degildir:
+Skill ile tool aynı şey değildir:
 
-- Tool is yapar.
-- Skill agent'a nasil dusunecegini ve hangi adimlari izleyecegini ogretir.
+- Tool iş yapar.
+- Skill agent'a nasıl düşüneceğini ve hangi adımları izleyeceğini öğretir.
 
 ### Hook
 
-Hook, agent'in yasam dongusundeki belirli olaylarda deterministik komut calistirma mekanizmasidir. Claude Code'da dosya editinden once/sonra, prompt submit edilince, agent durmadan once gibi noktalarda hook calisabilir.
+Hook, agent'in yaşam döngüsündeki belirli olaylarda deterministik komut çalıştırma mekanizmasıdır. Claude Code'da dosya editinden önce/sonra, prompt submit edilince, agent durmadan önce gibi noktalarda hook çalışabilir.
 
 Skill "model bunu bilsin" der.
-Hook "bu olay olunca su komut kesin calissin" der.
+Hook "bu olay olunca şu komut kesin çalışsın" der.
 
 ### Subagent
 
-Subagent, belirli bir uzmanlik icin ayri prompt, ayri context ve sinirli tool setiyle calisan alt agent'tir. Ornekler:
+Subagent, belirli bir uzmanlık için ayrı prompt, ayrı context ve sınırlı tool setiyle çalışan alt agent'tir. Örnekler:
 
 - code-reviewer
 - test-runner
 - debugger
 - security-auditor
 
-Subagent kullaniminin amaci ana context'i kirletmeden uzman isleri ayri bir baglamda cozmek ve yetkileri daraltmaktir.
+Subagent kullanımının amacı ana context'i kirletmeden uzman işleri ayrı bir bağlamda çözmek ve yetkileri daraltmaktır.
 
-## Kisa karsilastirma
+## Kısa karşılaştırma
 
-| Kavram | Ne ise yarar? | Ne zaman kullanilir? |
+| Kavram | Ne işe yarar? | Ne zaman kullanılır? |
 | --- | --- | --- |
-| MCP | Dis sistemleri standart baglar | GitHub, DB, Figma, Slack, ozel API |
+| MCP | Dış sistemleri standart bağlar | GitHub, DB, Figma, Slack, özel API |
 | Tool | Somut aksiyon yapar | "Issue getir", "test kos", "dosya yaz" |
-| Skill | Agent'a prosedur ogretir | Tekrarlanan is akisi, domain standardi |
+| Skill | Agent'a prosedur öğretir | Tekrarlanan iş akışı, domain standardi |
 | Hook | Olaylara deterministik tepki verir | Lint, test, policy, audit, format |
-| Subagent | Uzman alt isleri ayirir | Review, debug, test, security |
+| Subagent | Uzman alt işleri ayırır | Review, debug, test, security |
 | Slash command | Tekrarlanan prompt'u paketler | `/review`, `/fix-issue`, `/release-notes` |
 
-Birden fazla agent'in birlikte calismasi icin detayli sayfa: [Multi-Agent ve Orchestration](./16-multi-agent-orchestration/)
+Birden fazla agent'in birlikte çalışması için detaylı sayfa: [Multi-Agent ve Orchestration](./16-multi-agent-orchestration/)
 
 ## Testte beklenen dusunce
 
-Bu degerlendirme muhtemelen sunu olcmek ister:
+Bu değerlendirme muhtemelen şunları ölçmek ister:
 
-- AI aracinin ne yaptigini ve ne yapmadigini ayirt edebiliyor musun?
-- Agent'a sinirsiz yetki vermek yerine guardrail koyuyor musun?
-- MCP, skill, hook ve subagent'i dogru yerde kullaniyor musun?
-- Kod kalitesini sadece modele birakmayip test/lint/typecheck ile dogruluyor musun?
-- Senaryolarda hiz, guvenlik, dogruluk ve rollback dengesini kurabiliyor musun?
+- AI aracinin ne yaptığını ve ne yapmadığını ayırt edebiliyor musun?
+- Agent'a sınırsız yetki vermek yerine guardrail koyuyor musun?
+- MCP, skill, hook ve subagent'i doğru yerde kullanıyor musun?
+- Kod kalitesini sadece modele bırakmayıp test/lint/typecheck ile doğruluyor musun?
+- Senaryolarda hız, güvenlik, doğruluk ve rollback dengesini kurabiliyor musun?

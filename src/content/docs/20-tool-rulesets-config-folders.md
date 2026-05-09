@@ -1,20 +1,20 @@
 ---
-title: 20 - Tool Rulesets ve Config Folderlari
-description: Claude Code, Codex, Gemini CLI ve Cursor icin proje talimatlari, ruleset dosyalari, ayar klasorleri ve context hijyeni.
+title: "20 - Tool Rulesets ve Config Folderları"
+description: "Claude Code, Codex, Gemini CLI ve Cursor için proje talimatları, ruleset dosyaları, ayar klasörleri ve context hijyeni."
 ---
 
-AI coding tool'larinda ayni fikir farkli dosya/klasorlerle uygulanir: modele her prompt'ta tekrar yazmak yerine proje kurallarini kalici bir yere koyarsin.
+AI coding tool'larinda aynı fikir farklı dosya/klasorlerle uygulanir: modele her prompt'ta tekrar yazmak yerine proje kurallarini kalici bir yere koyarsin.
 
-Bu sayfanın pratik cevabi:
+Bu sayfanın pratik cevabı:
 
 | Tool | Proje kuralı | Tool ayari / klasor | Not |
 | --- | --- | --- | --- |
-| Codex | `AGENTS.md` | `~/.codex/config.toml`, `$CODEX_HOME/skills` | Proje icinde ana pattern `AGENTS.md`; `.codex/` proje klasoru ana standart gibi dusunulmemeli. |
+| Codex | `AGENTS.md` | `~/.codex/config.toml`, `$CODEX_HOME/skills` | Proje içinde ana pattern `AGENTS.md`; `.codex/` proje klasoru ana standart gibi dusunulmemeli. |
 | Claude Code | `CLAUDE.md` | `.claude/settings.json`, `.claude/skills/`, `.claude/agents/`, `.claude/commands/` | Memory + settings + hooks + skills + subagents ayrimi net. |
 | Gemini CLI | `GEMINI.md` | `.gemini/settings.json`, `.geminiignore` | `context.fileName` ile `AGENTS.md` gibi isimler de okutulabilir. |
 | Cursor | `.cursor/rules/*.mdc`, `AGENTS.md` | `.cursor/rules/`, legacy `.cursorrules` | Project Rules yeni ana pattern; `.cursorrules` legacy. |
 
-Ornek dosya seti repo icinde:
+Örnek dosya seti repo içinde:
 
 ```text
 examples/rulesets/
@@ -38,18 +38,18 @@ Sorun:
 Her prompt'ta "lint komutu bu, test komutu bu, error helper bu, gereksiz refactor yapma" diye tekrar yaziyorsun.
 ```
 
-Cozum:
+Çözüm:
 
 - Kalici proje talimatini dosyaya koy.
 - Tool-specific ayarlari kendi klasorune koy.
-- Uzun referanslari import/reference dosyalarina bol.
+- Uzun referanslari import/reference dosyalarina böl.
 - Prompt'ta sadece mevcut task hedefini yaz.
 
 ## Codex: AGENTS.md ve config
 
-Codex tarafinda proje icinde en pratik talimat dosyasi `AGENTS.md`.
+Codex tarafında proje içinde en pratik talimat dosyasi `AGENTS.md`.
 
-Ornek:
+Örnek:
 
 ```text
 AGENTS.md
@@ -64,7 +64,7 @@ Ne koyulur?
 - Final cevap formati
 - Verification beklentisi
 
-Ornek:
+Örnek:
 
 ```markdown
 # Project Agent Instructions
@@ -82,13 +82,13 @@ Ornek:
 - Mention residual risk.
 ```
 
-Codex user/global config tarafinda:
+Codex user/global config tarafında:
 
 ```text
 ~/.codex/config.toml
 ```
 
-Bu dosya MCP server, sandbox, model ve benzeri user-level ayarlar icin kullanilir. Proje repo'suna genelde `~/.codex/config.toml` koymazsin; bu kullanici makinesindeki ayardir.
+Bu dosya MCP server, sandbox, model ve benzeri user-level ayarlar için kullanılır. Proje repo'suna genelde `~/.codex/config.toml` koymazsin; bu kullanıcı makinesindeki ayardir.
 
 Codex skills:
 
@@ -96,24 +96,24 @@ Codex skills:
 $CODEX_HOME/skills/
 ```
 
-Bu repo icindeki ornek:
+Bu repo içindeki örnek:
 
 ```text
 examples/codex-skills/express-api-quality-guard/
 ```
 
-Codex icin pratik ayrim:
+Codex için pratik ayrım:
 
 | Ihtiyac | Yer |
 | --- | --- |
 | Proje genel talimat | `AGENTS.md` |
 | Tekrarlanan workflow/prosedur | Skill |
 | MCP server config | `~/.codex/config.toml` |
-| Kullanici tercihi | User config / memory |
+| Kullanıcı tercihi | User config / memory |
 
 ## Claude Code: CLAUDE.md ve .claude/
 
-Claude Code tarafinda memory/talimat dosyasi:
+Claude Code tarafında memory/talimat dosyasi:
 
 ```text
 CLAUDE.md
@@ -124,7 +124,7 @@ Claude Code memory hiyerarsisi:
 - Enterprise memory
 - User memory: `~/.claude/CLAUDE.md`
 - Project memory: `./CLAUDE.md`
-- Nested `CLAUDE.md` dosyalari
+- Nested `CLAUDE.md` dosyaları
 
 Claude Code ayar klasoru:
 
@@ -138,19 +138,19 @@ Claude Code ayar klasoru:
   hooks/
 ```
 
-Temel ayrim:
+Temel ayrım:
 
 | Dosya/klasor | Ne ise yarar? |
 | --- | --- |
 | `CLAUDE.md` | Proje memory/talimat. |
 | `.claude/settings.json` | Takimla paylasilabilecek settings, permissions, hooks. |
-| `.claude/settings.local.json` | Kisisel/yerel ayarlar; commit edilmez. |
-| `.claude/skills/` | Proje ozel skill'ler. |
+| `.claude/settings.local.json` | Kişisel/yerel ayarlar; commit edilmez. |
+| `.claude/skills/` | Proje özel skill'ler. |
 | `.claude/agents/` | Subagent tanimlari. |
-| `.claude/commands/` | Slash command dosyalari. |
+| `.claude/commands/` | Slash command dosyaları. |
 | `.claude/hooks/` | Hook script'leri. |
 
-Claude settings ornegi:
+Claude settings örneği:
 
 ```json
 {
@@ -177,12 +177,12 @@ Claude settings ornegi:
 }
 ```
 
-Claude icin pratik ayrim:
+Claude için pratik ayrım:
 
 | Ihtiyac | Yer |
 | --- | --- |
-| Proje kurallari | `CLAUDE.md` |
-| Kaliteyi zorunlu calistirma | `.claude/settings.json` hooks |
+| Proje kuralları | `CLAUDE.md` |
+| Kaliteyi zorunlu çalıştırma | `.claude/settings.json` hooks |
 | Tekrarlanan prosedur | `.claude/skills/` |
 | Uzman alt agent | `.claude/agents/` |
 | Tekrarlanan prompt | `.claude/commands/` |
@@ -191,13 +191,13 @@ Claude icin pratik ayrim:
 
 Gemini CLI context dosyasi:
 
-Gemini CLI, Code Assist, AI Studio ve Gemma ayrimi icin [Gemini ve Gemma Ekosistemi](./21-gemini-gemma-ekosistemi/) sayfasina bak.
+Gemini CLI, Code Assist, AI Studio ve Gemma ayrimi için [Gemini ve Gemma Ekosistemi](./21-gemini-gemma-ekosistemi/) sayfasına bak.
 
 ```text
 GEMINI.md
 ```
 
-Gemini CLI bu dosyalari hiyerarsik instructional context olarak yukleyebilir. Global dosya:
+Gemini CLI bu dosyaları hiyerarsik instructional context olarak yukleyebilir. Global dosya:
 
 ```text
 ~/.gemini/GEMINI.md
@@ -215,7 +215,7 @@ Workspace settings:
 .gemini/settings.json
 ```
 
-Gemini settings ornegi:
+Gemini settings örneği:
 
 ```json
 {
@@ -232,7 +232,7 @@ Gemini settings ornegi:
 }
 ```
 
-Bu ayar ile Gemini CLI sadece `GEMINI.md` degil, `AGENTS.md` de okuyabilir. Bu, repo'da tek ortak instruction dosyasi kullanmak istediginde faydali olabilir.
+Bu ayar ile Gemini CLI sadece `GEMINI.md` değil, `AGENTS.md` de okuyabilir. Bu, repo'da tek ortak instruction dosyasi kullanmak istediginde faydalı olabilir.
 
 Ignore dosyasi:
 
@@ -240,7 +240,7 @@ Ignore dosyasi:
 .geminiignore
 ```
 
-Ornek:
+Örnek:
 
 ```text
 .env
@@ -254,7 +254,7 @@ Gemini CLI `/memory` komutlariyla yuklenen context'i gormeyi ve reload etmeyi de
 
 ## Cursor: .cursor/rules ve AGENTS.md
 
-Cursor tarafinda yeni ana pattern:
+Cursor tarafında yeni ana pattern:
 
 ```text
 .cursor/rules/*.mdc
@@ -266,11 +266,11 @@ Legacy:
 .cursorrules
 ```
 
-Cursor docs'a gore `.cursorrules` hala desteklenir ama Project Rules kullanmak onerilir.
+Cursor docs'a göre `.cursorrules` hala desteklenir ama Project Rules kullanmak onerilir.
 
-Cursor artik `AGENTS.md` formatini da basit alternatif olarak destekler.
+Cursor artık `AGENTS.md` formatini da basit alternatif olarak destekler.
 
-Rule dosya ornegi:
+Rule dosya örneği:
 
 ```mdc
 ---
@@ -294,15 +294,15 @@ Rule tipleri:
 | Always | Her zaman context'e girer. |
 | Auto Attached | Glob pattern eslesince girer. |
 | Agent Requested | Agent ihtiyac gorurse ister; description gerekir. |
-| Manual | Kullanici `@ruleName` ile cagirir. |
+| Manual | Kullanıcı `@ruleName` ile çağırır. |
 
-Cursor icin pratik ayrim:
+Cursor için pratik ayrım:
 
 | Ihtiyac | Yer |
 | --- | --- |
 | Repo genel kural | `AGENTS.md` veya always rule |
 | Dosya/desen bazli kural | `.cursor/rules/*.mdc` |
-| Kisisel tercih | Cursor User Rules |
+| Kişisel tercih | Cursor User Rules |
 | Eski projeler | `.cursorrules`, ama migrate et |
 
 ## Ortak repo stratejisi
@@ -318,13 +318,13 @@ GEMINI.md                  # Gemini-specific ek talimat veya AGENTS.md'ye refera
 .gemini/settings.json      # Gemini context/settings
 ```
 
-Ama hepsini doldurmak zorunda degilsin. Basit baslangic:
+Ama hepsini doldurmak zorunda degilsin. Basit başlangıç:
 
 ```text
 AGENTS.md
 ```
 
-Sonra ihtiyaca gore:
+Sonra ihtiyaca göre:
 
 - Claude Code kullanacaksan `CLAUDE.md` ve `.claude/settings.json`
 - Cursor kullanacaksan `.cursor/rules/*.mdc`
@@ -335,7 +335,7 @@ Sonra ihtiyaca gore:
 Tek `AGENTS.md` yeterli olur:
 
 - Kurallar genel ise.
-- Birden fazla tool ayni talimatlari okuyabiliyorsa.
+- Birden fazla tool aynı talimatlari okuyabiliyorsa.
 - Basit repo ise.
 
 Tool-specific dosya gerekir:
@@ -343,11 +343,11 @@ Tool-specific dosya gerekir:
 - Claude hooks/subagents/skills kullanacaksan.
 - Cursor path-scoped rules istiyorsan.
 - Gemini context import/ignore/settings kullanacaksan.
-- Tool'a ozel komut veya permission ayari varsa.
+- Tool'a özel komut veya permission ayari varsa.
 
 ## Context hijyeni
 
-Ruleset dosyalari context'e girer. Bu yuzden gereksiz uzun yazma.
+Ruleset dosyaları context'e girer. Bu yüzden gereksiz uzun yazma.
 
 Iyi ruleset:
 
@@ -355,14 +355,14 @@ Iyi ruleset:
 - Mimari pattern
 - Degistirilmeyecek alanlar
 - Test/verification beklentisi
-- Kisa final format
+- Kısa final format
 
-Kotu ruleset:
+Kötü ruleset:
 
 - Uzun manifesto
 - Genel "clean code" laflari
 - Eski kararlar
-- Tekrarlanan dokuman dump'i
+- Tekrarlanan doküman dump'i
 - Secret veya local path
 
 Uzun detay varsa:
@@ -372,7 +372,7 @@ docs/api-conventions.md
 docs/testing.md
 ```
 
-gibi dosyalara ayir ve sadece gerektiğinde okut.
+gibi dosyalara ayır ve sadece gerektiğinde okut.
 
 ## Ne commit edilir, ne edilmez?
 
@@ -397,14 +397,14 @@ Commit edilmez:
 - `~/.claude/settings.json`
 - `~/.gemini/settings.json`
 
-## Kisa oz
+## Kısa oz
 
-- Codex icin proje talimati: `AGENTS.md`.
+- Codex için proje talimati: `AGENTS.md`.
 - Codex user/global config: `~/.codex/config.toml`.
 - Claude Code: `CLAUDE.md` + `.claude/settings.json` + `.claude/skills/agents/commands`.
 - Gemini CLI: `GEMINI.md` + `.gemini/settings.json` + `.geminiignore`.
 - Cursor: `.cursor/rules/*.mdc`, `AGENTS.md`, legacy `.cursorrules`.
-- Tum tool'larda ana fikir ayni: tekrar eden talimati prompt'tan cikar, kurali dosyaya koy, context'i temiz tut.
+- Tüm tool'larda ana fikir aynı: tekrar eden talimati prompt'tan çıkar, kurali dosyaya koy, context'i temiz tut.
 
 ## Kaynaklar
 
@@ -416,3 +416,9 @@ Commit edilmez:
 - Gemini CLI settings: https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/settings.md
 - Gemini CLI GEMINI.md: https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md
 - Cursor rules: https://docs.cursor.com/context/rules
+
+## İlgili pratik
+
+- [AI-Native Developer](./10-ai-native-developer/)
+- [CI/CD & Git Entegrasyonu](./33-ci-cd-git-entegrasyonu/)
+- Boilerplate başlangıç klasörü: `examples/ai-native-boilerplate/`

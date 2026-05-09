@@ -1,0 +1,13 @@
+---
+description: Testing and verification conventions
+globs:
+  - "src/**/*.{ts,tsx}"
+  - "tests/**/*.{ts,tsx}"
+---
+
+- Prefer focused tests near the changed behavior.
+- Do not replace behavior tests with snapshot-only tests.
+- Run the smallest relevant test first, then broader checks if risk is high.
+- If a test cannot be run, explain why and name the command that should run.
+- Keep generated coverage output out of commits.
+

@@ -1,36 +1,36 @@
 ---
-title: 05 - Skills + Hooks Quality Guard Playbook
-description: Express API icin Claude Code skills ve hooks ile kalite kapisi kurma playbook'u.
+title: "05 - Skills + Hooks Quality Guard Playbook"
+description: "Express API için Claude Code skills ve hooks ile kalite kapısı kurma playbook'u."
 ---
 
-Bu sayfa IDE gorevi icin uygulama planidir. Gercek testte verilen repo ve talimatlar neyse ona uy; buradaki amac dogru mimariyi hizli kurmak.
+Bu sayfa IDE görevi için uygulama planıdır. Gerçek testte verilen repo ve talimatlar neyse ona uy; buradaki amaç doğru mimariyi hızlı kurmak.
 
 ## Cevaplaman gereken problem
 
-Gorev muhtemelen sunu olcmek ister: Claude Code'u sadece kod yazdirmak icin mi kullaniyorsun, yoksa agent'in davranisini skill ve hook ile kontrol edebiliyor musun?
+Görev muhtemelen sunu ölçmek ister: Claude Code'u sadece kod yazdırmak için mi kullanıyorsun, yoksa agent'in davranışını skill ve hook ile kontrol edebiliyor musun?
 
 Kurman gereken sistem:
 
 - Agent kalite kurallarini bilsin.
-- Kod degisince otomatik kontrol calissin.
+- Kod değişince otomatik kontrol çalışsın.
 - Hata varsa agent'a geri bildirim donsun.
 - Test/lint gecmeden "bitti" demesin.
-- Kurgu repo icine alinabilsin ve baskasi tarafindan okunabilsin.
+- Kurgu repo içine alinabilsin ve baskasi tarafından okunabilsin.
 
 ## Mimari karar
 
-Bu gorevde en temiz ayrim:
+Bu görevde en temiz ayrım:
 
-| Parca | Sorumluluk |
+| Parça | Sorumluluk |
 | --- | --- |
-| Skill | Agent'a Express API kalite politikasini ogretir. |
-| Hook | Edit sonrasi veya stop oncesi kalite kontrolunu zorunlu calistirir. |
-| Script | Lint/test/typecheck gibi deterministik komutlari gercekten kosar. |
-| README/not | Kullaniciya nasil calistigini anlatir. |
+| Skill | Agent'a Express API kalite politikasini öğretir. |
+| Hook | Edit sonrasi veya stop öncesi kalite kontrolunu zorunlu çalıştırır. |
+| Script | Lint/test/typecheck gibi deterministik komutlari gerçekten kosar. |
+| README/not | Kullanıcıya nasıl çalıştığını anlatir. |
 
-## Beklenen repo yapisi
+## Beklenen repo yapısı
 
-Ornek:
+Örnek:
 
 ```text
 .claude/
@@ -44,15 +44,15 @@ src/
 package.json
 ```
 
-## Uygulama sirasi
+## Uygulama sırası
 
 1. `package.json` script'lerini oku: lint, test, typecheck var mi?
 2. `.claude/skills/express-quality-guard/SKILL.md` ekle.
 3. `.claude/hooks/quality-gate.sh` ekle.
-4. `.claude/settings.json` icinde `PostToolUse` ve `Stop` hook'larini bagla.
+4. `.claude/settings.json` içinde `PostToolUse` ve `Stop` hook'larini bağla.
 5. Hook script'ini executable yap.
-6. Bilerek basit bir degisiklik veya mevcut komutlarla kalite kapisini test et.
-7. Son cevapta hangi komutlarin gectigini ve hangi dosyalari ekledigini soyle.
+6. Bilerek basit bir değişiklik veya mevcut komutlarla kalite kapisini test et.
+7. Son cevapta hangi komutlarin gectigini ve hangi dosyaları ekledigini soyle.
 
 ## 1. Skill yaz
 
@@ -152,41 +152,46 @@ chmod +x .claude/hooks/quality-gate.sh
 }
 ```
 
-`PostToolUse` edit sonrasi hizli geri bildirim verir. `Stop` kalite gecmeden agent'in bitirmesini engeller.
+`PostToolUse` edit sonrasi hızlı geri bildirim verir. `Stop` kalite gecmeden agent'in bitirmesini engeller.
 
 ## 4. Daha iyi kalite script'i
 
-Gercek projede script package.json'a bakarak esnek olmali:
+Gerçek projede script package.json'a bakarak esnek olmali:
 
 - `npm run lint --if-present`
 - `npm run typecheck --if-present`
 - `npm test -- --runInBand` veya projenin test komutu
-- `npm audit` her zaman uygun olmayabilir; sure ve false positive nedeniyle dikkatli kullan.
+- `npm audit` her zaman uygun olmayabilir; süre ve false positive nedeniyle dikkatli kullan.
 
 ## 5. Express API checklist
 
-Kod degisikliginde bakilacaklar:
+Kod değişikliğinde bakilacaklar:
 
 - Route input validation var mi?
 - Auth/authorization bozuldu mu?
 - Error response formati tutarli mi?
 - Async errors yakalaniyor mu?
-- Status code dogru mu?
+- Status code doğru mu?
 - Secret veya stack trace response'a siziyor mu?
-- Test yeni davranisi kapsiyor mu?
-- Backward compatibility bozulduysa acik mi?
+- Test yeni davranışı kapsiyor mu?
+- Backward compatibility bozulduysa açık mi?
 
 ## 6. Mulakatta anlatilacak mimari
 
-Kisa ve guclu aciklama:
+Kısa ve güçlü açıklama:
 
-> Skill ile agent'a Express API kalite politikasini ogretiyorum. Hook ile bu politikanin sadece iyi niyete kalmamasini sagliyorum; edit sonrasi ve agent durmadan once lint/test deterministik calisiyor. Hook fail ederse exit code 2 ile Claude'a geri bildirim donup duzeltmesini istiyorum. Bu sayede AI hizindan faydalanirken kalite kapisini otomatik ve tekrarlanabilir hale getiriyorum.
+> Skill ile agent'a Express API kalite politikasini öğretiyorum. Hook ile bu politikanin sadece iyi niyete kalmamasini sagliyorum; edit sonrasi ve agent durmadan önce lint/test deterministik çalışıyor. Hook fail ederse exit code 2 ile Claude'a geri bildirim donup duzeltmesini istiyorum. Bu sayede AI hizindan faydalanirken kalite kapisini otomatik ve tekrarlanabilir hale getiriyorum.
 
 ## 7. Siklikla yapilan hata
 
-- Sadece prompt'a "testleri calistir" yazmak.
+- Sadece prompt'a "testleri çalıştır" yazmak.
 - Hook script'ini executable yapmamak.
 - `CLAUDE_PROJECT_DIR` yerine relatif path'e guvenmek.
-- Long-running testleri her edit sonrasi calistirip agent'i kilitlemek.
+- Long-running testleri her edit sonrasi çalıştırıp agent'i kilitlemek.
 - Secret iceren loglari aynen modele vermek.
 - Tumuyle genel `bash -c "$input"` gibi tool yazmak.
+
+## Bağlantılar
+
+- [CI/CD & Git Entegrasyonu](./33-ci-cd-git-entegrasyonu/)
+- [LLM Eval & Testing Pipeline](./29-llm-eval-testing/)

@@ -1,17 +1,17 @@
 ---
-title: 16 - Multi-Agent ve Orchestration
-description: Agentic AI, multi-agent systems, LLM orchestration, ReAct, planner/worker/reviewer mimarisi ve agent workflow tasarimi.
+title: "16 - Multi-Agent ve Orchestration"
+description: "Agentic AI, multi-agent systems, LLM orchestration, ReAct, planner/worker/reviewer mimarisi ve agent workflow tasarımı."
 ---
 
-Bu sayfa agent mimarisini tek modelin cevap vermesinden cikarip birden fazla agent'in planladigi, tool kullandigi, birbirini denetledigi workflow'lara tasir.
+Bu sayfa agent mimarisini tek modelin cevap vermesinden cikarip birden fazla agent'in planladigi, tool kullandığı, birbirini denetledigi workflow'lara tasir.
 
-Kisa tanim:
+Kısa tanım:
 
-> Agent orchestration, bir hedefi parcalara bolen, hangi agent/tool'un ne zaman calisacagini belirleyen, ara sonuclari toplayan ve kalite kapilarindan geciren koordinasyon katmanidir.
+> Agent orchestration, bir hedefi parçalara bolen, hangi agent/tool'un ne zaman calisacagini belirleyen, ara sonuclari toplayan ve kalite kapilarindan geciren koordinasyon katmanidir.
 
-## Neden bu konu onemli?
+## Neden bu konu önemli?
 
-Is ilanlarinda su terimler ayni aileye isaret eder:
+İş ilanlarinda su terimler aynı aileye isaret eder:
 
 - Agentic AI
 - AI Agents
@@ -23,7 +23,7 @@ Is ilanlarinda su terimler ayni aileye isaret eder:
 - Workflow orchestration
 - Tool use / function calling
 
-Hepsi ayni sey degil ama ortak fikir su:
+Hepsi aynı sey değil ama ortak fikir su:
 
 ```text
 Model sadece cevap vermiyor.
@@ -37,20 +37,20 @@ Sonucu dogruluyor.
 
 ## Temel kavramlar
 
-| Kavram | Kisa anlam |
+| Kavram | Kısa anlam |
 | --- | --- |
-| Agentic AI | Hedefe ulasmak icin plan/tool/feedback loop kullanan AI sistemi. |
-| AI Agent | Belirli hedef icin otonom veya yari-otonom calisan model + tool + state yapisi. |
-| Multi-agent system | Birden fazla agent'in rol paylasimi yaparak calismasi. |
+| Agentic AI | Hedefe ulasmak için plan/tool/feedback loop kullanan AI sistemi. |
+| AI Agent | Belirli hedef için otonom veya yari-otonom çalışan model + tool + state yapısı. |
+| Multi-agent system | Birden fazla agent'in rol paylasimi yaparak çalışması. |
 | Orchestration | Agent, tool ve workflow adimlarini koordine etme. |
-| Planner / Orchestrator | Gorevi parcalara bolen ve akisi yoneten ust agent. |
-| Worker / Subagent | Belirli alt isi yapan agent. |
+| Planner / Orchestrator | Görevi parçalara bolen ve akışı yoneten üst agent. |
+| Worker / Subagent | Belirli alt işi yapan agent. |
 | Reviewer / Critic | Ciktilari kontrol eden agent. |
 | Tool use / Function calling | Modelin API veya fonksiyon cagirmasi. |
-| ReAct | Reasoning + Acting dongusu: dusun, aksiyon al, gozlemle. |
-| Memory | Kisa veya uzun vadeli gecmis/kayit/state. |
+| ReAct | Reasoning + Acting döngüsü: düşün, aksiyon al, gozlemle. |
+| Memory | Kısa veya uzun vadeli gecmis/kayit/state. |
 | Human-in-the-loop | Belirli adimlarda insan karar/onay mekanizmasi. |
-| RAG | Agent'in dis bilgi kaynagi ile context toplama yontemi. |
+| RAG | Agent'in dış bilgi kaynagi ile context toplama yontemi. |
 
 ## Single-agent vs multi-agent
 
@@ -73,7 +73,7 @@ Avantaj:
 Dezavantaj:
 
 - Tek context kirlenebilir.
-- Review ve implementasyon ayni bakis acisinda kalir.
+- Review ve implementasyon aynı bakis acisinda kalir.
 - Uzmanlik ayrimi zayif olabilir.
 
 ### Multi-agent
@@ -92,19 +92,19 @@ Avantaj:
 
 - Roller ayrilir.
 - Context daha temiz tutulur.
-- Paralel calisma mumkun olur.
-- Review daha bagimsiz olabilir.
+- Paralel çalışma mumkun olur.
+- Review daha bağımsız olabilir.
 
 Dezavantaj:
 
 - Koordinasyon maliyeti artar.
-- Agent'lar birbirini yanlis anlayabilir.
+- Agent'lar birbirini yanlışış anlayabilir.
 - Token/maliyet artar.
-- Cok agent her zaman daha iyi demek degildir.
+- Çok agent her zaman daha iyi demek değildir.
 
 ## En basit multi-agent mimarisi
 
-Kod gelistirme icin klasik uc rol:
+Kod geliştirme için klasik üç rol:
 
 ```text
 Planner
@@ -117,7 +117,7 @@ Reviewer
   -> diff'i correctness, test, security ve backward compatibility acisindan inceler
 ```
 
-Akis:
+Akış:
 
 ```text
 User: "Email validation bug'ini duzelt"
@@ -140,7 +140,7 @@ Tester/CI:
 
 Bu mimari agent sayisini abartmadan fayda verir.
 
-## ReAct dongusu
+## ReAct döngüsü
 
 ReAct, Reasoning + Acting demektir. Agent su donguyu izler:
 
@@ -158,7 +158,7 @@ Repeat:
   Yeni bilgiyle planimi guncelle.
 ```
 
-Basit ornek:
+Basit örnek:
 
 ```text
 Thought: Hata hangi testte cikiyor bilmiyorum.
@@ -170,22 +170,22 @@ Action: src/validation/users.ts dosyasini oku.
 Observation: email update schema'si optional ama format kontrolu yok.
 ```
 
-ReAct'in gucu modelin sadece tahmin etmemesi, dis dunyadan kanit alip planini guncellemesidir.
+ReAct'in gucu modelin sadece tahmin etmemesi, dış dunyadan kanıt alip planını guncellemesidir.
 
 ## Orchestrator / planner ne yapar?
 
-Orchestrator agent'in gorevi kod yazmak olmak zorunda degil. Asil gorevi akisi yonetmektir.
+Orchestrator agent'in görevi kod yazmak olmak zorunda değil. Asıl görevi akışı yonetmektir.
 
 Sorumluluklari:
 
 - Hedefi anlamak.
-- Isi alt gorevlere bolmek.
-- Hangi agent/tool calisacak karar vermek.
+- İşi alt gorevlere bolmek.
+- Hangi agent/tool çalışacak karar vermek.
 - Bagimliliklari siralamak.
-- Paralel calisabilecek isleri ayirmak.
+- Paralel calisabilecek işleri ayirmak.
 - Ara sonuclari birlestirmek.
 - Kalite kapilarini kontrol etmek.
-- Cikis kriterine ulasilip ulasilmadigini denetlemek.
+- Çıkış kriterine ulasilip ulasilmadigini denetlemek.
 
 Orchestrator prompt'u:
 
@@ -195,7 +195,7 @@ Sen orchestrator agentsin. Kod yazma. Gorevi alt islere bol, her is icin sorumlu
 
 ## Worker / subagent ne yapar?
 
-Worker agent dar bir isi yapar.
+Worker agent dar bir işi yapar.
 
 Iyi worker task:
 
@@ -206,23 +206,23 @@ Sinir: alakasiz refactor yok
 Cikti: diff + test sonucu
 ```
 
-Kotu worker task:
+Kötü worker task:
 
 ```text
 Projeyi duzelt.
 ```
 
-Worker'a iyi task vermek icin:
+Worker'a iyi task vermek için:
 
-- Sorumlu dosyalari belirt.
-- Beklenen davranisi belirt.
+- Sorumlu dosyaları belirt.
+- Beklenen davranışı belirt.
 - Sinirlari belirt.
 - Test komutunu belirt.
 - Final output formatini belirt.
 
 ## Reviewer / critic agent
 
-Reviewer agent implementasyon yapmamalı; once bulgu uretmelidir.
+Reviewer agent implementasyon yapmamalı; önce bulgu uretmelidir.
 
 Reviewer prompt'u:
 
@@ -238,18 +238,18 @@ Stil yorumlarini sadece davranis veya maintainability riskine donusuyorsa yaz.
 Her bulgu dosya/satir ve davranis riski icersin.
 ```
 
-Neden farkli agent?
+Neden farklı agent?
 
 - Implement eden agent kendi varsayimini savunabilir.
-- Ayrı context daha temiz review saglar.
-- Reviewer'a farkli tool izinleri verilebilir.
-- Reviewer sadece okuma yetkisiyle calisabilir.
+- Ayrı context daha temiz review sağlar.
+- Reviewer'a farklı tool izinleri verilebilir.
+- Reviewer sadece okuma yetkisiyle çalışabilir.
 
 ## Tool use / function calling
 
-Tool use, agent'in dis dunyada is yapmasidir.
+Tool use, agent'in dış dunyada iş yapmasidir.
 
-Ornek tool'lar:
+Örnek tool'lar:
 
 - `read_file`
 - `write_file`
@@ -259,7 +259,7 @@ Ornek tool'lar:
 - `query_database`
 - `create_pr`
 
-Tool design kurallari:
+Tool design kuralları:
 
 - Tool adi net olmali.
 - Input schema dar olmali.
@@ -269,7 +269,7 @@ Tool design kurallari:
 - Timeout olmali.
 - Hata mesaji duzeltilebilir bilgi vermeli.
 
-Kotu tool:
+Kötü tool:
 
 ```json
 {
@@ -300,7 +300,7 @@ Agent memory ikiye ayrilir:
 
 O anki context:
 
-- Konusma
+- Konuşma
 - Tool sonuclari
 - Plan
 - Ara kararlar
@@ -312,30 +312,30 @@ Bu context window ile sinirlidir.
 
 Oturumlar arasi kalici bilgi:
 
-- Proje kurallari
-- Kullanici tercihleri
-- Onceki kararlar
+- Proje kuralları
+- Kullanıcı tercihleri
+- Önceki kararlar
 - Bilinen issue'lar
 - Domain sozlugu
 
-Pratikte long-term memory su sekilde olabilir:
+Pratikte long-term memory su şekilde olabilir:
 
 - `AGENTS.md`
 - `CLAUDE.md`
 - `.claude/skills/`
 - Vector database
-- Issue/ADR dokumanlari
+- Issue/ADR dokümanları
 - Internal wiki
 - Agent state database
 
 Memory riski:
 
 - Eski bilgi stale olabilir.
-- Yanlis bilgi kalici hale gelebilir.
+- Yanlışış bilgi kalici hale gelebilir.
 - Sensitive data saklanabilir.
-- Context'e alakasiz memory eklenirse model sapabilir.
+- Context'e alakasız memory eklenirse model sapabilir.
 
-Bu yuzden memory "her seyi hatirla" degil, "dogrulanmis ve kullanisli bilgiyi sakla" olmali.
+Bu yüzden memory "her şeyi hatırla" değil, "doğrulanmış ve kullanisli bilgiyi sakla" olmali.
 
 ## RAG ve agent mimarisi
 
@@ -349,25 +349,25 @@ Agent soru alir
   -> gerekirse tool kullanir
 ```
 
-RAG multi-agent sistemde farkli rollerle kullanilabilir:
+RAG multi-agent sistemde farklı rollerle kullanılabilir:
 
 - Researcher agent docs arar.
-- Planner agent RAG sonucuna gore plan yapar.
-- Coder agent sadece ilgili dokumanlari gorur.
+- Planner agent RAG sonucuna göre plan yapar.
+- Coder agent sadece ilgili dokümanları görür.
 - Reviewer agent kaynakla diff'i karsilastirir.
 
 RAG dikkat:
 
-- Retriever yanlis dokuman getirirse agent yanlis karar verir.
-- Cok fazla dokuman context'i kirletir.
+- Retriever yanlışış doküman getirirse agent yanlışış karar verir.
+- Çok fazla doküman context'i kirletir.
 - Rerank kaliteyi artirabilir.
-- Kaynak gosterme ve alinti siniri onemlidir.
+- Kaynak gosterme ve alinti siniri önemlidir.
 
 ## Workflow orchestration pattern'leri
 
 ### 1. Sequential pipeline
 
-Adimlar sirayla calisir.
+Adimlar sirayla çalışır.
 
 ```text
 Research -> Plan -> Implement -> Test -> Review
@@ -375,13 +375,13 @@ Research -> Plan -> Implement -> Test -> Review
 
 Ne zaman?
 
-- Bagimlilik coksa.
+- Bağımlılık coksa.
 - Her adim oncekinin sonucuna ihtiyac duyuyorsa.
 - Basit ve debug edilebilir akış isteniyorsa.
 
 ### 2. Parallel fan-out
 
-Ayni anda birden fazla agent calisir.
+Aynı anda birden fazla agent çalışır.
 
 ```text
         -> Frontend analysis
@@ -391,13 +391,13 @@ Goal -> -> Backend analysis
 
 Ne zaman?
 
-- Alt isler bagimsizsa.
+- Alt işler bagimsizsa.
 - Zaman kazanmak istiyorsan.
 - Write set'ler ayrilabiliyorsa.
 
 Dikkat:
 
-- Ayni dosyaya iki worker yazmasin.
+- Aynı dosyaya iki worker yazmasin.
 - Sonuclari orchestrator birlestirsin.
 
 ### 3. Planner-executor
@@ -410,12 +410,12 @@ Planner -> Executor -> Planner review -> Executor fix
 
 Ne zaman?
 
-- Is belirsizse.
-- Once plan gorup sonra uygulama istiyorsan.
+- İş belirsizse.
+- Önce plan gorup sonra uygulama istiyorsan.
 
 ### 4. Critic loop
 
-Bir agent uretir, digeri elestirir.
+Bir agent üretir, digeri elestirir.
 
 ```text
 Coder -> Reviewer -> Coder fix -> Reviewer recheck
@@ -423,7 +423,7 @@ Coder -> Reviewer -> Coder fix -> Reviewer recheck
 
 Ne zaman?
 
-- Kod review, dokuman kalite, security check.
+- Kod review, doküman kalite, security check.
 
 Dikkat:
 
@@ -445,12 +445,12 @@ User request
 
 Ne zaman?
 
-- Farkli task tipleri varsa.
-- Her task'a ayni pahali modeli kullanmak istemiyorsan.
+- Farklı task tipleri varsa.
+- Her task'a aynı pahali modeli kullanmak istemiyorsan.
 
 ### 6. Blackboard pattern
 
-Agent'lar ortak state/board uzerinden calisir.
+Agent'lar ortak state/board üzerinden çalışır.
 
 ```text
 Shared task board:
@@ -472,35 +472,35 @@ Dikkat:
 
 ## Human-in-the-loop
 
-Human-in-the-loop, insanin her adimi manuel yapmasi degil; kritik karar noktalarinda devreye girmesidir.
+Human-in-the-loop, insanın her adimi manuel yapmasi değil; kritik karar noktalarinda devreye girmesidir.
 
-Iyi insan kontrol noktasi:
+Iyi insan kontrol noktası:
 
 - Production deploy
 - DB migration
-- Payment/billing degisikligi
+- Payment/billing değişikliği
 - Auth/security kritik kod
-- Buyuk refactor onayi
+- Büyük refactor onayi
 - Public communication
-- Silme/guncelleme gibi geri donusu zor isler
+- Silme/güncelleme gibi geri donusu zor işler
 
-Kotu insan kontrol noktasi:
+Kötü insan kontrol noktası:
 
 - Her token'da onay istemek.
 - Basit read-only tool cagrisinda durmak.
-- CI zaten yakalayacak seyi manuel sormak.
+- CI zaten yakalayacak şeyi manuel sormak.
 
 AI-native workflow'da insan:
 
 - Hedefi belirler.
 - Risk toleransini belirler.
-- Cikis kriterini belirler.
+- Çıkış kriterini belirler.
 - Kritik karari verir.
 - Son kalite ve urun kararini verir.
 
 ## Multi-agent kod workflow'u
 
-Ornek: mevcut projede bug fix.
+Örnek: mevcut projede bug fix.
 
 ```text
 1. Orchestrator
@@ -528,9 +528,9 @@ Ornek: mevcut projede bug fix.
    - final sonucu, kaniti ve kalan riski birlestirir
 ```
 
-Bu yapida her agent'in cikti tipi farklidir.
+Bu yapida her agent'in çıktı tipi farklidir.
 
-## Ornek agent tanimlari
+## Örnek agent tanimlari
 
 ### Planner
 
@@ -570,7 +570,7 @@ Do not rewrite code unless asked. Report findings first with file references and
 
 ## Orchestration pseudo-code
 
-Basit bir orchestration mantigi:
+Basit bir orchestration mantığı:
 
 ```ts
 type AgentResult = {
@@ -608,16 +608,16 @@ async function runBugfix(goal: string) {
 }
 ```
 
-Bu gercek framework kodu olmak zorunda degil; mantigi gosterir:
+Bu gerçek framework kodu olmak zorunda değil; mantığı gösterir:
 
 - Her agent'in input'u sinirli.
 - Her adim structured sonuc donuyor.
 - Review bulgusu varsa fix loop var.
-- Kanit toplanıyor.
+- Kanıt toplanıyor.
 
 ## Tool + agent + hook birlikte
 
-Agent orchestration tek basina kalite garantisi degildir.
+Agent orchestration tek başına kalite garantisi değildir.
 
 Iyi sistem:
 
@@ -640,15 +640,15 @@ Orchestrator final verir.
 
 Deterministik kontrol lazim.
 
-## Multi-agent ne zaman kullanilmaz?
+## Multi-agent ne zaman kullanılmaz?
 
 Kullanma:
 
-- Basit tek dosya degisikligi.
-- Hedef cok net ve kucukse.
-- Agent'lar ayni context'i tekrar tekrar okuyacaksa.
+- Basit tek dosya değişikliği.
+- Hedef çok net ve kucukse.
+- Agent'lar aynı context'i tekrar tekrar okuyacaksa.
 - Coordination maliyeti isten buyukse.
-- Test/CI zaten hizli geri bildirim veriyorsa.
+- Test/CI zaten hızlı geri bildirim veriyorsa.
 
 Tek agent yeterli olabilir:
 
@@ -672,30 +672,30 @@ Multi-agent kullan:
 | Problem | Ne olur? | Onlem |
 | --- | --- | --- |
 | Role confusion | Reviewer kod yazmaya baslar, coder plan yapmaya sapar. | Role prompt ve tool izinlerini daralt. |
-| Context drift | Agent'lar farkli varsayimlarla calisir. | Shared summary ve explicit handoff kullan. |
-| Infinite loop | Reviewer-coder surekli birbirine doner. | Max iteration koy. |
-| Groupthink | Tum agent'lar ayni yanlis varsayimi tekrarlar. | Farkli prompt/model veya deterministic test kullan. |
+| Context drift | Agent'lar farklı varsayimlarla çalışır. | Shared summary ve explicit handoff kullan. |
+| Infinite loop | Reviewer-coder sürekli birbirine doner. | Max iteration koy. |
+| Groupthink | Tüm agent'lar aynı yanlışış varsayimi tekrarlar. | Farklı prompt/model veya deterministic test kullan. |
 | Tool overuse | Gereksiz tool call maliyeti artar. | Tool budget ve step limit. |
-| Conflicting edits | Worker'lar ayni dosyayi degistirir. | Disjoint write sets belirle. |
+| Conflicting edits | Worker'lar aynı dosyayi degistirir. | Disjoint write sets belirle. |
 | Unverified final | Agent'lar kanitsiz "done" der. | Evidence requirement + hook/CI. |
 | Security leak | Tool output sensitive data tasir. | Redaction, least privilege, audit. |
 
-## Is ilanlarinda terim okuma
+## İş ilanlarinda terim okuma
 
 | Terim | Genelde ne bekliyorlar? |
 | --- | --- |
 | AI Agents | Tool kullanan LLM workflow'u bilmek. |
 | Agentic AI | Planlama, tool use, memory, eval, guardrail. |
-| LLM orchestration | Birden fazla model/tool/adimi yonetmek. |
+| LLM orchestration | Birden fazla model/tool/adimi yönetmek. |
 | Function calling | Structured tool schema ve API cagrisi. |
 | Multi-agent systems | Planner/worker/reviewer gibi rol ayrimi. |
 | Autonomous agents | Daha az manuel yonlendirme ile hedefe ilerleyen sistem. |
 | AI pipeline | Ingestion, retrieval, model call, post-processing, eval. |
-| ReAct | Thought/action/observation dongusu. |
-| RAG | Dis bilgiyi retrieval ile context'e eklemek. |
-| Human-in-the-loop | Kritik karar veya onay noktasi. |
+| ReAct | Thought/action/observation döngüsü. |
+| RAG | Dış bilgiyi retrieval ile context'e eklemek. |
+| Human-in-the-loop | Kritik karar veya onay noktası. |
 
-Mulakatta en somut uc terim:
+Mulakatta en somut üç terim:
 
 ```text
 AI agent
@@ -703,7 +703,7 @@ LLM orchestration
 function calling / tool use
 ```
 
-## Kisa cevap formulu
+## Kısa cevap formulu
 
 Bir multi-agent sorusu gelirse:
 
@@ -711,16 +711,21 @@ Bir multi-agent sorusu gelirse:
 Once tek agent yeterli mi bakarim. Kapsam buyukse orchestrator/planner ile isi parcalara bolerim. Worker agent'lara dar sorumluluk ve ayrik dosya kapsamı veririm. Reviewer veya critic agent ile diff'i kontrol ettiririm. Tool/function calling tarafinda schema ve izinleri dar tutarim. Memory/RAG'i sadece ilgili context icin kullanirim. Sonsuz dongu ve maliyet icin step limit koyarim. Son kaliteyi test, hook, CI ve kanitla dogrularim.
 ```
 
-## Kisa oz
+## Kısa oz
 
 - Agentic AI: model + hedef + tool + feedback loop.
 - Orchestration: agent/tool/adim koordinasyonu.
-- Multi-agent: rolleri ayirir ama maliyet ve koordinasyon ekler.
-- Planner kod yazmak zorunda degil; isi yonetir.
-- Worker dar kapsamli is yapar.
-- Reviewer bagimsiz bulgu uretir.
-- ReAct: dusun, aksiyon al, gozlemle, tekrar et.
-- Memory faydali ama stale/sensitive risk tasir.
-- RAG agent'a dis bilgi verir ama retrieval kalitesi kritiktir.
-- Hook/CI olmadan multi-agent kalite garantisi degildir.
+- Multi-agent: rolleri ayırır ama maliyet ve koordinasyon ekler.
+- Planner kod yazmak zorunda değil; işi yönetir.
+- Worker dar kapsamlı iş yapar.
+- Reviewer bağımsız bulgu üretir.
+- ReAct: düşün, aksiyon al, gozlemle, tekrar et.
+- Memory faydalı ama stale/sensitive risk tasir.
+- RAG agent'a dış bilgi verir ama retrieval kalitesi kritiktir.
+- Hook/CI olmadan multi-agent kalite garantisi değildir.
 
+## İlgili pratik
+
+- [Framework Haritası](./35-framework-haritasi/)
+- [Cloud-First Terminal Akışları](./26-cloud-first-terminal-araclari/)
+- [Mülakat Simülasyonu](./36-mulakat-simulasyonu/)

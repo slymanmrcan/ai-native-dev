@@ -1,25 +1,25 @@
 ---
-title: 10 - AI-Native Developer Nedir?
-description: AI-native developer kavrami, pratik is akisi, review yaklasimi ve agent ile yazilim gelistirme modeli.
+title: "10 - AI-Native Developer Nedir?"
+description: "AI-native developer kavramı, pratik iş akışı, review yaklaşımı ve agent ile yazılım geliştirme modeli."
 ---
 
-AI-native developer, AI'yi arada bir kod tamamlama araci gibi kullanan kisi degil; yazilim gelistirme surecini AI agent'lar, tool'lar, context, test ve kalite kapilariyla yeniden tasarlayan gelistiricidir.
+AI-native developer, AI'yi arada bir kod tamamlama aracı gibi kullanan kişi değil; yazılım geliştirme sürecini AI agent'lar, tool'lar, context, test ve kalite kapılarıyla yeniden tasarlayan geliştiricidir.
 
-Kisa tanim:
+Kısa tanım:
 
-> AI-native developer, niyeti ve kalite kriterini insanin belirledigi; analiz, implementasyon, test, refactor, dokumantasyon ve review islerinin bir kismini agent'larla hizlandirdigi ama dogrulamayi deterministik sistemlere bagladigi gelistiricidir.
+> AI-native developer, niyeti ve kalite kriterini insanın belirlediği; analiz, implementasyon, test, refactor, dokümantasyon ve review işlerinin bir kısmını agent'larla hızlandırdığı ama doğrulamayı deterministik sistemlere bağladığı geliştiricidir.
 
 ## Yeni bir kavram mi?
 
-Evet ve hayir.
+Evet ve hayır.
 
 Yeni olan:
 
-- Agent'lar repo icinde dosya okuyup yazabiliyor.
-- Tool/MCP ile dis sistemlere baglanabiliyor.
-- Uzun context ile kod tabanini anlayabiliyor.
-- Tek seferlik autocomplete yerine cok adimli is yapabiliyor.
-- Skill, hook, subagent ve CI ile is akisina gomulebiliyor.
+- Agent'lar repo içinde dosya okuyup yazabiliyor.
+- Tool/MCP ile dış sistemlere bağlanabiliyor.
+- Uzun context ile kod tabanını anlayabiliyor.
+- Tek seferlik autocomplete yerine çok adimli iş yapabiliyor.
+- Skill, hook, subagent ve CI ile iş akışına gömülebiliyor.
 
 Yeni olmayan:
 
@@ -27,21 +27,21 @@ Yeni olmayan:
 - Kod review hala gerekli.
 - Test hala gerekli.
 - Mimari karar hala gerekli.
-- Production riski hala ayni.
+- Production riski hala aynı.
 
-Yani AI-native developer "artık muhendislik yok" degil; muhendislik kararlarini daha iyi sistemlestiren gelistiricidir.
+Yani AI-native developer "artık mühendislik yok" değil; mühendislik kararlarini daha iyi sistemleştiren geliştiricidir.
 
 ## AI-assisted vs AI-native
 
-| Yaklasim | Davranis |
+| Yaklasim | Davranışış |
 | --- | --- |
-| AI-assisted | Chat'e kod parcasi sorar, gelen cevabi manuel kopyalar. |
-| AI-augmented | Agent'a dosya okutur, diff urettirir, test calistirir. |
-| AI-native | Repo kurallari, skills, hooks, MCP, CI ve review akisi AI kullanimina gore tasarlanir. |
+| AI-assisted | Chat'e kod parçası sorar, gelen cevabı manuel kopyalar. |
+| AI-augmented | Agent'a dosya okutur, diff urettirir, test çalıştırır. |
+| AI-native | Repo kuralları, skills, hooks, MCP, CI ve review akışı AI kullanımına göre tasarlanir. |
 
-AI-native olmak icin her seyi agent'a yaptirmak gerekmez. Asil fark, AI'nin workflow'un icinde kontrollu bir aktor olmasidir.
+AI-native olmak için her şeyi agent'a yaptırmak gerekmez. Asıl fark, AI'nin workflow'un içinde kontrollü bir aktör olmasidir.
 
-## Günlük is akisi nasil degisir?
+## Günlük iş akışı nasıl değişir?
 
 Klasik akış:
 
@@ -68,13 +68,13 @@ issue oku
   -> PR acarken agent'a ozet/test kaniti yazdir
 ```
 
-Burada insanin rolu azalmaz; daha cok hedef, sinir, karar ve kalite tarafina kayar.
+Burada insanın rolu azalmaz; daha çok hedef, sinir, karar ve kalite tarafina kayar.
 
 ## AI-native developer neyi iyi yapar?
 
-### 1. Isi parcalara ayirir
+### 1. İşi parçalara ayırır
 
-Kotu prompt:
+Kötü prompt:
 
 ```text
 Bu modulu duzelt.
@@ -88,9 +88,9 @@ Users route'unda email update validasyonunu incele. Once mevcut davranisi ve ilg
 
 ### 2. Context'i temiz verir
 
-Agent'a tum repo yerine ilgili dosya, issue, test logu ve kurallari verir.
+Agent'a tüm repo yerine ilgili dosya, issue, test logu ve kuralları verir.
 
-Context secimi:
+Context seçimi:
 
 - Gereksinim
 - Ilgili dosyalar
@@ -103,14 +103,14 @@ Context secimi:
 
 Agent'a her seye yazma yetkisi vermek yerine:
 
-- Once read-only analiz
-- Sonra sinirli dosya degisikligi
+- Önce read-only analiz
+- Sonra sinirli dosya değişikliği
 - Sonra test
 - Sonra review
 
-akisi kurar.
+akışı kurar.
 
-### 4. Kanit ister
+### 4. Kanıt ister
 
 AI-native final cevap boyle olmali:
 
@@ -127,7 +127,7 @@ Davranis:
 - Email update artik invalid formatta 400 donuyor.
 ```
 
-"Yaptim" yetmez; diff, test ve davranis kaniti gerekir.
+"Yaptim" yetmez; diff, test ve davranış kanıtı gerekir.
 
 ### 5. Kaliteyi prompt'a birakmaz
 
@@ -137,7 +137,7 @@ Prompt:
 Lutfen kaliteli kod yaz.
 ```
 
-tek basina zayiftir.
+tek başına zayiftir.
 
 AI-native kalite:
 
@@ -154,68 +154,68 @@ ile kurulur.
 
 ## Review etmek gerekir mi?
 
-Evet. Ama review'un sekli degisir.
+Evet. Ama review'un şekli değişir.
 
-AI kodu review gerektirmez diye dusunmek yanlis. Tam tersi, AI hizli ve ikna edici sekilde yanlis kod yazabildigi icin review daha onemli hale gelir.
+AI kodu review gerektirmez diye dusunmek yanlışış. Tam tersi, AI hızlı ve ikna edici şekilde yanlışış kod yazabildigi için review daha önemli hale gelir.
 
-Ama her seyi satir satir okumak da verimsizdir. AI-native review su seviyelerde olur:
+Ama her şeyi satir satir okumak da verimsizdir. AI-native review su seviyelerde olur:
 
-### 1. Davranis review'u
+### 1. Davranışış review'u
 
-Kod istenen davranisi gercekten sagliyor mu?
+Kod istenen davranışı gerçekten sagliyor mu?
 
 - Edge case var mi?
-- Hata status code'u dogru mu?
+- Hata status code'u doğru mu?
 - Backward compatibility bozuldu mu?
 - Security/auth etkisi var mi?
 
 ### 2. Diff review'u
 
-Degisiklik kapsami makul mu?
+Değişiklik kapsami makul mu?
 
 - Gereksiz refactor var mi?
-- Alakasiz dosya degismis mi?
+- Alakasız dosya değişmiş mi?
 - Var olan pattern'e uyuyor mu?
 - Abstraction fazla mi?
 
 ### 3. Test review'u
 
-Test dogru davranisi kilitliyor mu?
+Test doğru davranışı kilitliyor mu?
 
 - Sadece happy path mi?
 - Regression test var mi?
-- Test implementation detail'a mi bagli?
-- Test gercekten fail olabilecek mi?
+- Test implementation detail'a mi bağlı?
+- Test gerçekten fail olabilecek mi?
 
 ### 4. Evidence review'u
 
-Agent'in iddiasini destekleyen kanit var mi?
+Agent'in iddiasini destekleyen kanıt var mi?
 
-- Hangi komutlar calisti?
+- Hangi komutlar çalıştı?
 - Hangi testler gecti?
 - Hangi loglar incelendi?
-- Hangi dosyalar degisti?
+- Hangi dosyalar değişti?
 
-## Review gerektirmeyecek sekilde kullanmak mumkun mu?
+## Review gerektirmeyecek şekilde kullanmak mumkun mu?
 
-Tamamen degil. Ama review maliyetini azaltacak sekilde kullanmak mumkun.
+Tamamen değil. Ama review maliyetini azaltacak şekilde kullanmak mumkun.
 
 Review maliyetini azaltan pratikler:
 
-- Kucuk diff uretmek.
-- Tek issue, tek davranis degisikligi yapmak.
-- Agent'a once plan yazdirmak.
-- Degisiklik yapmadan once mevcut pattern'i buldurmak.
+- Küçük diff uretmek.
+- Tek issue, tek davranış değişikliği yapmak.
+- Agent'a önce plan yazdırmak.
+- Değişiklik yapmadan önce mevcut pattern'i buldurmak.
 - Hook/CI ile lint/test'i otomatik zorlamak.
 - Agent'a kendi diff'ini review ettirmek.
-- Ayrica ikinci agent/subagent ile code review yaptirmak.
-- Finalde test kaniti istemek.
+- Ayrıca ikinci agent/subagent ile code review yaptırmak.
+- Finalde test kanıtı istemek.
 
-Bu durumda insan review'u "her satiri yeniden yazma" degil, "riskli kararlar ve davranis dogru mu?" seviyesine iner.
+Bu durumda insan review'u "her satiri yeniden yazma" değil, "riskli kararlar ve davranış doğru mu?" seviyesine iner.
 
-## Agent'a review yaptirmak yeterli mi?
+## Agent'a review yaptırmak yeterli mi?
 
-Tek basina yeterli degil, ama cok faydali.
+Tek başına yeterli değil, ama çok faydalı.
 
 Iyi pattern:
 
@@ -226,19 +226,19 @@ Human developer: karar verir, riskleri ve davranisi onaylar.
 CI/hooks: deterministik kontrolleri zorunlu kilar.
 ```
 
-Reviewer agent ozellikle su islerde iyi:
+Reviewer agent özellikle su islerde iyi:
 
-- Alakasiz diff bulma
+- Alakasız diff bulma
 - Missing test bulma
 - Error handling eksigi bulma
 - Race condition veya null edge case sorma
 - Security checklist gecme
 
-Ama urun karari, mimari tradeoff ve production riski hala insan muhendislik kararidir.
+Ama urun karari, mimari tradeoff ve production riski hala insan mühendislik kararidir.
 
-## Ne zaman AI kullanilir?
+## Ne zaman AI kullanılır?
 
-Iyi kullanim alanlari:
+Iyi kullanım alanlari:
 
 - Codebase exploration
 - Test yazma
@@ -246,33 +246,33 @@ Iyi kullanim alanlari:
 - Refactor planlama
 - Hata logu analizi
 - PR ozeti
-- Dokumantasyon
-- API contract kontrolu
-- Migration hazirligi
-- Alternatif cozum karsilastirma
+- Dokümantasyon
+- API contract kontrolü
+- Migration hazırlığı
+- Alternatif çözüm karşılaştırma
 
-Dikkatli kullanilacak alanlar:
+Dikkatli kullanılacak alanlar:
 
 - Auth/security kritik kod
 - Payment/billing
 - Data migration
 - Production incident
 - Legal/compliance
-- Silme/guncelleme gibi geri donusu zor operasyonlar
+- Silme/güncelleme gibi geri donusu zor operasyonlar
 
-Dikkatli kullanmak "kullanma" demek degil; daha kucuk adim, daha cok kanit ve daha guclu rollback demek.
+Dikkatli kullanmak "kullanma" demek değil; daha küçük adim, daha çok kanıt ve daha güçlü rollback demek.
 
-## AI-native is akisi ornegi
+## AI-native iş akışı örneği
 
 Senaryo: Express API'de user update endpoint'ine yeni validation eklenecek.
 
-1. Agent'a analiz yaptir:
+1. Agent'a analiz yaptır:
 
 ```text
 Users update endpoint'ini ve testlerini bul. Kod yazma. Mevcut validation pattern'ini, hata response formatini ve ilgili test komutunu ozetle.
 ```
 
-2. Plan iste:
+2. Plan işte:
 
 ```text
 Sadece gerekli dosyalari degistirecek 5 adimlik plan ver. Riskleri ve test kapsamını ekle.
@@ -298,11 +298,11 @@ Kendi diff'ini review et. Bug, missing test, backwards compatibility ve security
 
 6. Final karar:
 
-İnsan developer diff'i, davranisi ve test kanitini inceler.
+İnsan developer diff'i, davranışı ve test kanıtını inceler.
 
-## AI-native developer'in cikti standardi
+## AI-native developer'in çıktı standardi
 
-Iyi cikti:
+Iyi çıktı:
 
 ```text
 Degisiklik:
@@ -319,7 +319,7 @@ Risk:
 - Backward compatibility sadece invalid email input icin daha strict.
 ```
 
-Kotu cikti:
+Kötü çıktı:
 
 ```text
 Kodlari duzelttim, artik calisiyor.
@@ -327,24 +327,30 @@ Kodlari duzelttim, artik calisiyor.
 
 ## AI-native olgunluk seviyeleri
 
-| Seviye | Davranis |
+| Seviye | Davranışış |
 | --- | --- |
 | 0 | AI kullanmiyor. |
-| 1 | Chat'ten kod parcasi aliyor. |
-| 2 | Agent'a repo okutup kucuk diff yaptiriyor. |
-| 3 | Test/lint/typecheck ile her AI diff'ini dogruluyor. |
+| 1 | Chat'ten kod parçası aliyor. |
+| 2 | Agent'a repo okutup küçük diff yaptiriyor. |
+| 3 | Test/lint/typecheck ile her AI diff'ini doğruluyor. |
 | 4 | Skills, hooks, MCP, subagents ve CI ile workflow kuruyor. |
 | 5 | Agent workflow'larini eval, telemetry ve kalite metrikleriyle iyilestiriyor. |
 
-## Kisa oz
+## Kısa oz
 
 AI-native developer:
 
-- Prompt yazan kisi degil, workflow tasarlayan kisidir.
-- Agent'i hiz icin kullanir ama kaliteyi test/hook/CI ile baglar.
-- Review'u kaldirmaz; review'u daha kanit odakli hale getirir.
+- Prompt yazan kişi değil, workflow tasarlayan kisidir.
+- Agent'i hız için kullanir ama kaliteyi test/hook/CI ile bağlar.
+- Review'u kaldirmaz; review'u daha kanıt odakli hale getirir.
 - Tool yetkisini dar tutar.
 - Context'i temiz verir.
-- Diff'i kucuk tutar.
-- "Yaptim" degil, "su kanitlarla yaptim" standardi ister.
+- Diff'i küçük tutar.
+- "Yaptim" değil, "su kanitlarla yaptim" standardi ister.
 
+## İlgili pratik
+
+- [Quality Guard Playbook](./05-quality-guard-playbook/)
+- [CI/CD & Git Entegrasyonu](./33-ci-cd-git-entegrasyonu/)
+- [Tool Rulesets ve Config Folderları](./20-tool-rulesets-config-folders/)
+- Boilerplate başlangıç klasörü: `examples/ai-native-boilerplate/`

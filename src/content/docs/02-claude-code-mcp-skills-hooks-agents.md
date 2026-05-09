@@ -1,31 +1,31 @@
 ---
 title: "02 - Claude Code: MCP, Skills, Hooks, Agents"
-description: Claude Code icinde MCP, skills, hooks, subagents ve slash commands kullanimi.
+description: "Claude Code içinde MCP, skills, hooks, subagents ve slash commands kullanımı."
 ---
 
-Bu sayfa Claude Code odaklidir. Kavramlar diger agent ortamlarina tasinir, ama dosya yollari ve komutlar Claude Code'a gore degisir.
+Bu sayfa Claude Code odaklidir. Kavramlar diğer agent ortamlarina tasinir, ama dosya yollari ve komutlar Claude Code'a göre değişir.
 
 ## Claude Code nedir?
 
-Claude Code, terminal icinde calisan agentik kodlama aracidir. Repo icinde gezinir, dosya okur/yazar, shell komutlari calistirir, test eder, plan yapar ve gerekirse tool/MCP entegrasyonlariyla dis sistemlere baglanir.
+Claude Code, terminal içinde çalışan agentik kodlama aracidir. Repo içinde gezinir, dosya okur/yazar, shell komutlari çalıştırır, test eder, plan yapar ve gerekirse tool/MCP entegrasyonlariyla dış sistemlere bağlanır.
 
-Onemli nokta: Claude Code bir IDE eklentisinden cok, terminal tabanli bir agent runtime gibi dusunulmelidir.
+Önemli nokta: Claude Code bir IDE eklentisinden çok, terminal tabanli bir agent runtime gibi düşünülmelidir.
 
 ## CLAUDE.md
 
-`CLAUDE.md`, proje hafizasi ve calisma kurallari icin kullanilir. Tipik icerik:
+`CLAUDE.md`, proje hafizasi ve çalışma kuralları için kullanılır. Tipik içerik:
 
-- Proje nasil build edilir?
+- Proje nasıl build edilir?
 - Test komutlari nelerdir?
 - Kod stili nedir?
-- Degisiklik yaparken dikkat edilecek domain kurallari nelerdir?
+- Değişiklik yaparken dikkat edilecek domain kuralları nelerdir?
 - Yasakli veya riskli alanlar nelerdir?
 
-Iyi `CLAUDE.md` kisa, net ve komut odaklidir. Uzun genel tavsiyeler yerine dogrudan repo davranisini anlatir.
+Iyi `CLAUDE.md` kısa, net ve komut odaklidir. Uzun genel tavsiyeler yerine doğrudan repo davranışını anlatir.
 
-## MCP Claude Code'da nasil kullanilir?
+## MCP Claude Code'da nasıl kullanılır?
 
-Claude Code MCP server'lara baglanabilir. Bu sayede GitHub, Jira, Sentry, DB, Figma gibi kaynaklar Claude'un tool setine eklenir.
+Claude Code MCP server'lara bağlanabilir. Bu sayede GitHub, Jira, Sentry, DB, Figma gibi kaynaklar Claude'un tool setine eklenir.
 
 Yaygin komutlar:
 
@@ -35,23 +35,23 @@ claude mcp get github
 claude mcp remove github
 ```
 
-Claude Code icinde `/mcp` komutu bagli server'lari ve OAuth gerektiren entegrasyonlari yonetmek icin kullanilir.
+Claude Code içinde `/mcp` komutu bağlı server'lari ve OAuth gerektiren entegrasyonlari yönetmek için kullanılır.
 
-MCP server scope mantigi:
+MCP server scope mantığı:
 
-- `local`: sadece mevcut kullanici ve proje icin.
+- `local`: sadece mevcut kullanıcı ve proje için.
 - `project`: `.mcp.json` ile projeye paylasilir.
-- `user`: kullanici genelinde kullanilir.
+- `user`: kullanıcı genelinde kullanılır.
 
 ## MCP tool isimleri
 
-Claude Code hook ve permission tarafinda MCP tool'lari genelde su pattern ile gorunur:
+Claude Code hook ve permission tarafında MCP tool'lari genelde su pattern ile görünür:
 
 ```text
 mcp__<server>__<tool>
 ```
 
-Ornek:
+Örnek:
 
 ```text
 mcp__github__get_issue
@@ -59,11 +59,11 @@ mcp__memory__create_entities
 mcp__filesystem__read_file
 ```
 
-Bu isimlendirme hook matcher veya permission tanimlarinda onemlidir.
+Bu isimlendirme hook matcher veya permission tanimlarinda önemlidir.
 
 ## Skills
 
-Claude Agent Skills, agent'a belirli bir isi yapma bilgisini paketler. Temel yapi:
+Claude Agent Skills, agent'a belirli bir işi yapma bilgisini paketler. Temel yapı:
 
 ```text
 my-skill/
@@ -91,11 +91,11 @@ description: Use when reviewing Express API changes for lint, tests, security, a
 4. Report blocking issues first.
 ```
 
-Skill'in gucu progressive disclosure'dir: agent once skill adini ve aciklamasini gorur, gerekli oldugunda tam `SKILL.md` dosyasini okur, sonra gerekirse referans/script dosyalarina iner.
+Skill'in gucu progressive disclosure'dir: agent önce skill adini ve açıklamasını görür, gerekli oldugunda tam `SKILL.md` dosyasini okur, sonra gerekirse referans/script dosyalarina iner.
 
 ## Claude Code'da custom skill
 
-Claude Code custom skill'leri dosya sistemi uzerinden kesfeder. Pratik proje yapisi:
+Claude Code custom skill'leri dosya sistemi üzerinden kesfeder. Pratik proje yapısı:
 
 ```text
 .claude/
@@ -106,20 +106,20 @@ Claude Code custom skill'leri dosya sistemi uzerinden kesfeder. Pratik proje yap
         run-quality-checks.sh
 ```
 
-Skill ne zaman kullanilir?
+Skill ne zaman kullanılır?
 
-- Tekrarlanan is akisi varsa.
-- Agent'in hep ayni kontrol listesini izlemesi isteniyorsa.
+- Tekrarlanan iş akışı varsa.
+- Agent'in hep aynı kontrol listesini izlemesi isteniyorsa.
 - Kurumsal/proje bilgisini tek bir yerde paketlemek istiyorsan.
 
-Skill ne zaman kullanilmaz?
+Skill ne zaman kullanılmaz?
 
-- Sadece tek komut calistirmak istiyorsan hook veya slash command daha iyi olabilir.
-- Dis API ile aksiyon yapacaksan MCP tool daha dogru olabilir.
+- Sadece tek komut çalıştırmak istiyorsan hook veya slash command daha iyi olabilir.
+- Dış API ile aksiyon yapacaksan MCP tool daha doğru olabilir.
 
 ## Hooks
 
-Claude Code hooks, belirli olaylarda shell komutu calistirir. Ayar dosyalari:
+Claude Code hooks, belirli olaylarda shell komutu çalıştırır. Ayar dosyaları:
 
 ```text
 ~/.claude/settings.json
@@ -127,7 +127,7 @@ Claude Code hooks, belirli olaylarda shell komutu calistirir. Ayar dosyalari:
 .claude/settings.local.json
 ```
 
-Basit yapi:
+Basit yapı:
 
 ```json
 {
@@ -150,38 +150,38 @@ Basit yapi:
 
 Yaygin hook event'leri:
 
-- `PreToolUse`: Tool calismadan once.
+- `PreToolUse`: Tool çalışmadan önce.
 - `PostToolUse`: Tool basariyla calistiktan sonra.
-- `UserPromptSubmit`: Kullanici prompt'u islenmeden once.
-- `Stop`: Ana agent durmadan once.
-- `SubagentStop`: Alt agent durmadan once.
-- `SessionStart`: Session baslarken veya resume olurken.
+- `UserPromptSubmit`: Kullanıcı prompt'u islenmeden önce.
+- `Stop`: Ana agent durmadan önce.
+- `SubagentStop`: Alt agent durmadan önce.
+- `SessionStart`: Session başlarken veya resume olurken.
 - `SessionEnd`: Session bitince.
 
-## Hook cikis kodlari
+## Hook çıkış kodlari
 
 Claude Code hook'lari exit code ve stdout/stderr ile konusur:
 
-- `0`: Basarili.
-- `2`: Blocking error. Claude'a veya kullaniciya geri bildirim verilir ve olaya gore bloklar.
-- Diger kodlar: Non-blocking hata.
+- `0`: Başarılı.
+- `2`: Blocking error. Claude'a veya kullanıcıya geri bildirim verilir ve olaya göre bloklar.
+- Diğer kodlar: Non-blocking hata.
 
-IDE gorevinde kalite kapisi icin en kritik fikir sudur:
+IDE görevinde kalite kapisi için en kritik fikir sudur:
 
-- `PostToolUse` ile edit sonrasi lint/test calistir.
+- `PostToolUse` ile edit sonrasi lint/test çalıştır.
 - Sorun varsa `exit 2` veya structured JSON ile Claude'a otomatik geri bildirim ver.
 - `Stop` hook'u ile kalite gecmeden agent'in durmasini engelle.
 
 ## Subagents
 
-Claude Code subagent'lari Markdown dosyalariyla tanimlar:
+Claude Code subagent'lari Markdown dosyalariyla tanımlar:
 
 ```text
 .claude/agents/
   code-reviewer.md
 ```
 
-Ornek:
+Örnek:
 
 ```markdown
 ---
@@ -193,11 +193,11 @@ tools: Read, Grep, Glob, Bash
 You are a code reviewer. Inspect changed files, prioritize bugs and missing tests, and report findings with file references.
 ```
 
-Subagent mantigi:
+Subagent mantığı:
 
-- Ayri context window.
-- Ozel sistem prompt'u.
-- Istege bagli sinirli tool listesi.
+- Ayrı context window.
+- Özel sistem prompt'u.
+- Istege bağlı sinirli tool listesi.
 - Ana agent'a sonuc dondurur.
 
 ## Slash commands
@@ -209,7 +209,7 @@ Claude Code custom slash command'lari Markdown dosyalaridir:
   quality-check.md
 ```
 
-Ornek:
+Örnek:
 
 ```markdown
 ---
@@ -220,20 +220,20 @@ allowed-tools: Bash(npm test:*), Bash(npm run lint:*)
 Run lint and tests. If anything fails, explain the smallest fix path.
 ```
 
-Slash command ile skill farki:
+Slash command ile skill farkı:
 
-- Slash command: Kullanici elle cagirir, prompt template gibi calisir.
-- Skill: Agent ilgili gorevde otomatik yukleyebilir.
+- Slash command: Kullanıcı elle çağırır, prompt template gibi çalışır.
+- Skill: Agent ilgili görevde otomatik yukleyebilir.
 
-## Quality guard icin ideal kombinasyon
+## Quality guard için ideal kombinasyon
 
-Express API uzerinde "Skills + Hooks Quality Guard" gorevi icin iyi mimari:
+Express API üzerinde "Skills + Hooks Quality Guard" görevi için iyi mimari:
 
-- `Skill`: Agent'a kalite politikasini ve beklenen kontrol listesini ogretir.
-- `Hook`: Edit sonrasi veya stop oncesi kontrolu deterministik calistirir.
-- `Script`: Lint/test/typecheck/security kontrolunu gercekten calistirir.
-- `Subagent`: Istege bagli olarak review veya test failure analizini ayri context'te yapar.
-- `MCP`: Gerekiyorsa harici issue, docs, CI veya repo servislerine baglanir.
+- `Skill`: Agent'a kalite politikasini ve beklenen kontrol listesini öğretir.
+- `Hook`: Edit sonrasi veya stop öncesi kontrolü deterministik çalıştırır.
+- `Script`: Lint/test/typecheck/security kontrolunu gerçekten çalıştırır.
+- `Subagent`: Istege bağlı olarak review veya test failure analizini ayrı context'te yapar.
+- `MCP`: Gerekiyorsa harici issue, docs, CI veya repo servislerine bağlanır.
 
 ## Kaynaklar
 

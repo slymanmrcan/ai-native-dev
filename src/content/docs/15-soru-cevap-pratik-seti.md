@@ -1,108 +1,108 @@
 ---
-title: 15 - Soru Cevap Pratik Seti
-description: AI-native developer mulakati icin olasi soru varyasyonlari, orta cevaplar, guclu cevaplar ve dikkat noktasi.
+title: "15 - Soru Cevap Pratik Seti"
+description: "AI-native developer mülakatı için olası soru varyasyonları, orta cevaplar, güçlü cevaplar ve dikkat noktası."
 ---
 
-Bu sayfa pratik icin. Format su:
+Bu sayfa pratik için. Format su:
 
 - Soru
-- Dusunme noktasi
+- Düşünme noktası
 - Orta cevap
-- Daha guclu cevap
+- Daha güçlü cevap
 - Dikkat edilecek sey
 
-Amac ezberlemek degil; ayni mantigi farkli sorulara uygulayabilmek.
+Amaç ezberlemek değil; aynı mantığı farklı sorulara uygulayabilmek.
 
-## 1. LLM ile klasik program farki
+## 1. LLM ile klasik program farkı
 
 ### Soru
 
-LLM ile klasik bir yazilim programinin temel farki nedir? Kendi cumlelerinle acikla.
+LLM ile klasik bir yazılım programının temel farkı nedir? Kendi cumlelerinle açıkla.
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Klasik program deterministik kurallarla calisir. LLM ise egitimden ogrendigi pattern'lere gore olasiliksal token uretir.
+Klasik program deterministik kurallarla çalışır. LLM ise eğitimden öğrendiği pattern'lere göre olasılıksal token üretir.
 
 ### Orta cevap
 
-Klasik yazilimda kurallari developer yazar, program o kurallari calistirir. LLM'de ise model buyuk veriden istatistiksel pattern'ler ogrenir ve gelen input'a gore en olasi cevabi uretir.
+Klasik yazilimda kuralları developer yazar, program o kuralları çalıştırır. LLM'de ise model büyük veriden istatistiksel pattern'ler öğrenir ve gelen input'a göre en olası cevabı üretir.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Klasik programda davranis genelde kodlanan algoritma ve explicit kurallarla belirlenir; ayni input ayni kosullarda ayni output'u verir. LLM ise egitim verisinden ogrenilmis agirliklarla calisan olasiliksal bir modeldir. Metni token'lara ayirir, baglama bakar ve siradaki token icin olasilik dagilimi uretir. Bu yuzden LLM deterministik yazilimdan cok, tahmin yapan ve context'e duyarlı bir model gibi dusunulmelidir.
+Klasik programda davranış genelde kodlanan algoritma ve explicit kurallarla belirlenir; aynı input aynı kosullarda aynı output'u verir. LLM ise eğitim verisinden öğrenilmiş ağırlıklarla çalışan olasılıksal bir modeldir. Metni token'lara ayırır, bağlama bakar ve sıradaki token için olasılık dağılımı üretir. Bu yüzden LLM deterministik yazilimdan çok, tahmin yapan ve context'e duyarlı bir model gibi düşünülmelidir.
 
 ### Dikkat
 
-- `signed/unsigned` degil, `labeled/unlabeled` veri denir.
-- "LLM de yazilimdir" dogru ama cevap icin yeterli degil; fark olasiliksal model ve egitimle ogrenilen agirliklar.
+- `signed/unsigned` değil, `labeled/unlabeled` veri denir.
+- "LLM de yazilimdir" doğru ama cevap için yeterli değil; fark olasılıksal model ve egitimle öğrenilen ağırlıklar.
 
 ## 2. Token nedir?
 
 ### Soru
 
-LLM bir sonraki kelimeyi nasil tahmin eder? Token ne demek?
+LLM bir sonraki kelimeyi nasıl tahmin eder? Token ne demek?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-LLM kelime kelime degil token token calisir. Token kelime, kelime parcasi, bosluk veya noktalama olabilir.
+LLM kelime kelime değil token token çalışır. Token kelime, kelime parçası, boşluk veya noktalama olabilir.
 
 ### Orta cevap
 
-Token, modelin metni boldugu parcalardir. LLM bu token'lari okuyup baglama gore siradaki token'in ne olabilecegini tahmin eder.
+Token, modelin metni böldüğü parçalardır. LLM bu token'lari okuyup bağlama göre sıradaki token'in ne olabilecegini tahmin eder.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-LLM once metni token'lara boler. Her token sayisal temsile cevrilir ve transformer katmanlari baglamdaki iliskileri isler. Model output olarak "siradaki token su olsun" diye tek bir kesin cevap vermez; olasilik dagilimi uretir. Decoding ayarlarina gore bu dagilimdan bir token secilir ve cevap token token olusur.
+LLM önce metni token'lara böler. Her token sayısal temsile çevrilir ve transformer katmanlari bağlamdaki ilişkileri işler. Model output olarak "sıradaki token su olsun" diye tek bir kesin cevap vermez; olasılık dağılımı üretir. Decoding ayarlarina göre bu dagilimdan bir token seçilir ve cevap token token oluşur.
 
 ### Dikkat
 
-- Token sadece "harcanan sey" degil; modelin temel isleme birimidir.
-- Token maliyet ve context window hesaplamasinda kullanildigi icin pratikte de onemlidir.
+- Token sadece "harcanan sey" değil; modelin temel işleme birimidir.
+- Token maliyet ve context window hesaplamasinda kullanıldığı için pratikte de önemlidir.
 
 ## 3. Context ve memory
 
 ### Soru
 
-ChatGPT/Claude onceki konusmalari gercekten hatirliyor mu?
+ChatGPT/Claude önceki konuşmaları gerçekten hatırlıyor mu?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Modelin "hatirlamasi" ile context'e onceki mesajlarin tekrar verilmesi farkli seylerdir.
+Modelin "hatırlaması" ile context'e önceki mesajlarin tekrar verilmesi farklı şeylerdir.
 
 ### Orta cevap
 
-Genelde onceki mesajlari context olarak tekrar modele veriyoruz. Model aslinda o an context window icinde ne varsa onu goruyor.
+Genelde önceki mesajlari context olarak tekrar modele veriyoruz. Model aslinda o an context window içinde ne varsa onu goruyor.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-LLM'in cevap aninda gordugu sey context window'dur. Onceki mesajlar, sistem talimatlari, tool sonuclari ve dosya icerikleri bu pencereye sigdigi kadar modele verilir. Uzun sohbetlerde eski mesajlar dusurulebilir veya ozetlenebilir. Bu yuzden "model hatirliyor" demek yerine "ilgili bilgi yeniden context'e ekleniyor" demek daha dogru.
+LLM'in cevap aninda gördüğü sey context window'dur. Önceki mesajlar, sistem talimatlari, tool sonuclari ve dosya icerikleri bu pencereye sigdigi kadar modele verilir. Uzun sohbetlerde eski mesajlar dusurulebilir veya ozetlenebilir. Bu yüzden "model hatırlıyor" demek yerine "ilgili bilgi yeniden context'e ekleniyor" demek daha doğru.
 
 ### Dikkat
 
-- Memory varsa bile bu urun katmanidir; temel modelin agirliklari her sohbetten sonra kendiliginden guncellenmez.
+- Memory varsa bile bu urun katmanidir; temel modelin ağırlıkları her sohbetten sonra kendiliginden güncellenmez.
 
 ## 4. Claude Haiku / Sonnet / Opus
 
 ### Soru
 
-Claude Haiku, Sonnet, Opus farki nedir? Hangi durumda hangisini kullanirsin?
+Claude Haiku, Sonnet, Opus farkı nedir? Hangi durumda hangisini kullanirsin?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Hiz, maliyet ve zeka dengesi.
+Hız, maliyet ve zeka dengesi.
 
 ### Orta cevap
 
-Haiku hizli ve ucuzdur, basit islerde kullanilir. Sonnet hiz ve zeka dengesi sunar, kodlama ve analiz icin iyidir. Opus en guclu ama daha pahali ve yavas olabilir, zor reasoning islerinde kullanilir.
+Haiku hızlı ve ucuzdur, basit islerde kullanılır. Sonnet hız ve zeka dengesi sunar, kodlama ve analiz için iyidir. Opus en güçlü ama daha pahali ve yavaş olabilir, zor reasoning islerinde kullanılır.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Model secimini gorevin riskine ve maliyetine gore yaparim. Yuksek hacimli extraction, basit routing veya rutin siniflandirma icin Haiku mantikli olur. Kod yazma, RAG cevabi, repo analizi ve gunluk agent workflow'u icin Sonnet iyi denge verir. Cok belirsiz mimari karar, zor debug veya kapsamli refactor gibi daha derin muhakeme isteyen islerde Opus kullanirim. Production'da model secimini benchmark ezberiyle degil kendi eval/test setimle dogrularim.
+Model secimini görevin riskine ve maliyetine göre yaparim. Yüksek hacimli extraction, basit routing veya rutin siniflandirma için Haiku mantikli olur. Kod yazma, RAG cevabı, repo analizi ve gunluk agent workflow'u için Sonnet iyi denge verir. Çok belirsiz mimari karar, zor debug veya kapsamlı refactor gibi daha derin muhakeme isteyen islerde Opus kullanirim. Production'da model secimini benchmark ezberiyle değil kendi eval/test setimle doğrularım.
 
 ### Dikkat
 
-- "Normal konusma" bile hacim ve kalite ihtiyacina gore Haiku veya Sonnet olabilir.
-- Kod ve analiz icin Haiku genelde ilk tercih degildir; Sonnet daha guvenli dengedir.
+- "Normal konuşma" bile hacim ve kalite ihtiyacina göre Haiku veya Sonnet olabilir.
+- Kod ve analiz için Haiku genelde ilk tercih değildir; Sonnet daha güvenli dengedir.
 
 ## 5. MCP nedir?
 
@@ -110,22 +110,22 @@ Model secimini gorevin riskine ve maliyetine gore yaparim. Yuksek hacimli extrac
 
 MCP nedir, ne ise yarar?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-MCP, modele dis sistemlerle konusmak icin standart protokol saglar.
+MCP, modele dış sistemlerle konusmak için standart protokol sağlar.
 
 ### Orta cevap
 
-MCP, AI modelini GitHub, veritabani, dosya sistemi gibi dis araclara baglayan standarttir. Her arac icin ayri entegrasyon yazmak yerine MCP server uzerinden standart sekilde tool saglanir.
+MCP, AI modelini GitHub, veritabanı, dosya sistemi gibi dış araclara bağlayan standarttir. Her arac için ayrı entegrasyon yazmak yerine MCP server üzerinden standart şekilde tool saglanir.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-MCP, Model Context Protocol'dur. Bir AI host/client ile dis kaynaklar arasinda standart client-server baglantisi kurar. MCP server tool, resource ve prompt expose edebilir. Mesela GitHub MCP server issue/PR bilgisini, Postgres MCP server read-only sorgulari, Figma MCP server tasarim verisini modele sunabilir. Degeri su: her model/host icin ayri entegrasyon yazmak yerine tek bir protokol uzerinden araclar paylasilir.
+MCP, Model Context Protocol'dur. Bir AI host/client ile dış kaynaklar arasinda standart client-server bağlantısı kurar. MCP server tool, resource ve prompt expose edebilir. Mesela GitHub MCP server issue/PR bilgisini, Postgres MCP server read-only sorgulari, Figma MCP server tasarım verisini modele sunabilir. Degeri su: her model/host için ayrı entegrasyon yazmak yerine tek bir protokol üzerinden araclar paylasilir.
 
 ### Dikkat
 
-- MCP modelin kendisi degil, entegrasyon protokoludur.
-- MCP server kurmak yeni izin ve guvenlik riski ekler.
+- MCP modelin kendisi değil, entegrasyon protokoludur.
+- MCP server kurmak yeni izin ve güvenlik riski ekler.
 
 ## 6. MCP olmasaydi ne olurdu?
 
@@ -133,21 +133,21 @@ MCP, Model Context Protocol'dur. Bir AI host/client ile dis kaynaklar arasinda s
 
 MCP olmasaydi Claude'a veya Codex'e "su dosyayi oku, GitHub issue'yu getir" diyebilir miydik?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Yapilirdi ama her ortam ve tool icin ozel entegrasyon gerekirdi.
+Yapilirdi ama her ortam ve tool için özel entegrasyon gerekirdi.
 
 ### Orta cevap
 
-Evet yapilabilirdi ama her arac icin ayri entegrasyon yazmak gerekirdi. MCP bu isi standart hale getiriyor.
+Evet yapilabilirdi ama her arac için ayrı entegrasyon yazmak gerekirdi. MCP bu işi standart hale getiriyor.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-MCP olmadan da tool entegrasyonu mumkun olurdu fakat her host/model/arac kombinasyonu icin ozel adapter gerekir. MCP bu `N x M` problemine standart getirir. Bir GitHub MCP server yazarsan, MCP destekleyen farkli host'lar bu server'i benzer sekilde kullanabilir. Bu hem gelistirme maliyetini azaltir hem de tool discovery, config ve permission modelini daha duzenli hale getirir.
+MCP olmadan da tool entegrasyonu mumkun olurdu fakat her host/model/arac kombinasyonu için özel adapter gerekir. MCP bu `N x M` problemine standart getirir. Bir GitHub MCP server yazarsan, MCP destekleyen farklı host'lar bu server'i benzer şekilde kullanabilir. Bu hem geliştirme maliyetini azaltir hem de tool discovery, config ve permission modelini daha duzenli hale getirir.
 
 ### Dikkat
 
-- "MCP her seyi otomatik guvenli yapar" deme. Protokol standart saglar, guvenlik tasarimi yine gerekir.
+- "MCP her şeyi otomatik güvenli yapar" deme. Protokol standart sağlar, güvenlik tasarımı yine gerekir.
 
 ## 7. Hook nedir?
 
@@ -155,110 +155,110 @@ MCP olmadan da tool entegrasyonu mumkun olurdu fakat her host/model/arac kombina
 
 Hook nedir? Claude Code'da ne ise yarar?
 
-### Dusunme noktasi
+### Düşünme noktası
 
 Hook, belirli olaylara takilan deterministik otomasyondur.
 
 ### Orta cevap
 
-Hook, bir olay olmadan once veya sonra otomatik calisan script'tir. Claude Code'da Claude kod yazdiktan sonra lint/test calistirmak veya riskli komutlari engellemek icin kullanilabilir.
+Hook, bir olay olmadan önce veya sonra otomatik çalışan script'tir. Claude Code'da Claude kod yazdiktan sonra lint/test çalıştırmak veya riskli komutlari engellemek için kullanılabilir.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Hook, agent'in yasam dongusundeki belirli event'lere baglanan deterministik komuttur. Claude Code'da `PreToolUse`, `PostToolUse`, `Stop` gibi event'lerde calisabilir. Mesela Claude dosya editledikten sonra `npm test` ve `npm run lint` calistiran bir `PostToolUse` hook'u kurabilirim. Test fail olursa exit code `2` ile Claude'a bloklayici geri bildirim veririm. Bu sayede kalite sadece prompt'a kalmaz, otomatik kapidan gecmek zorunda olur.
+Hook, agent'in yaşam dongusundeki belirli event'lere baglanan deterministik komuttur. Claude Code'da `PreToolUse`, `PostToolUse`, `Stop` gibi event'lerde çalışabilir. Mesela Claude dosya editledikten sonra `npm test` ve `npm run lint` çalıştıran bir `PostToolUse` hook'u kurabilirim. Test fail olursa exit code `2` ile Claude'a bloklayici geri bildirim veririm. Bu sayede kalite sadece prompt'a kalmaz, otomatik kapidan gecmek zorunda olur.
 
 ### Dikkat
 
-- Hook "prompt" degildir; modelin niyetinden bagimsiz calisan script'tir.
+- Hook "prompt" değildir; modelin niyetinden bağımsız çalışan script'tir.
 
 ## 8. Skill nedir?
 
 ### Soru
 
-Skill nedir? Persona veya prompt'tan farki ne?
+Skill nedir? Persona veya prompt'tan farkı ne?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Skill rol yapmak degil, tekrar kullanilabilir prosedur ve kaynak paketidir.
+Skill rol yapmak değil, tekrar kullanılabilir prosedur ve kaynak paketidir.
 
 ### Orta cevap
 
-Skill, Claude'a belirli bir isi nasil yapacagini ogreten dosya/klasor yapisidir. `SKILL.md` icinde talimatlar olur, gerekirse script ve referans dosyalari eklenir.
+Skill, Claude'a belirli bir işi nasıl yapacağını öğreten dosya/klasor yapisidir. `SKILL.md` içinde talimatlar olur, gerekirse script ve referans dosyaları eklenir.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Skill, agent'a domain veya workflow bilgisi veren paketlenmis yetenektir. Genelde `SKILL.md` frontmatter'i, aciklama, talimatlar, opsiyonel `scripts/`, `references/` ve `templates/` dosyalarindan olusur. Persona "UI designer gibi davran" demektir; skill ise "bu projede UI token'lari su dosyadan al, su testleri calistir, component yazarken su pattern'i uygula" gibi prosedur ogretir. Skill model tarafindan ihtiyac olunca yuklenir, bu da progressive disclosure saglar.
+Skill, agent'a domain veya workflow bilgisi veren paketlenmis yetenektir. Genelde `SKILL.md` frontmatter'i, açıklama, talimatlar, opsiyonel `scripts/`, `references/` ve `templates/` dosyalarindan oluşur. Persona "UI designer gibi davranış" demektir; skill ise "bu projede UI token'lari su dosyadan al, su testleri çalıştır, component yazarken su pattern'i uygula" gibi prosedur öğretir. Skill model tarafından ihtiyac olunca yuklenir, bu da progressive disclosure sağlar.
 
 ### Dikkat
 
-- "Teacher persona" tek basina skill degil; skill olmasi icin tekrar kullanilabilir talimat/prosedur ve gerekirse dosya/script gerekir.
+- "Teacher persona" tek başına skill değil; skill olmasi için tekrar kullanılabilir talimat/prosedur ve gerekirse dosya/script gerekir.
 
 ## 9. Agent nedir?
 
 ### Soru
 
-Agent nedir? Chatbot'tan farki ne?
+Agent nedir? Chatbot'tan farkı ne?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Agent hedefe ulasmak icin plan yapar, tool kullanir, sonucu gozler, gerekirse tekrar dener.
+Agent hedefe ulasmak için plan yapar, tool kullanir, sonucu gozler, gerekirse tekrar dener.
 
 ### Orta cevap
 
-Chatbot cevap verir ve biter. Agent ise hedef alir, plan yapar, arac kullanir, dosya okur/yazar, test calistirir ve sonucu kontrol eder.
+Chatbot cevap verir ve biter. Agent ise hedef alir, plan yapar, arac kullanir, dosya okur/yazar, test çalıştırır ve sonucu kontrol eder.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Agent, LLM'in tool use ve feedback loop ile hedefe ilerledigi calisma modelidir. Sadece metin uretmez; context toplar, plan yapar, MCP/tool cagirir, dosya degistirir, test sonucunu okur, hataya gore planini gunceller ve finalde kanitla cevap verir. Bu yuzden agent tasariminda tool izinleri, context kalitesi, hook/CI kontrolleri ve review sureci kritik hale gelir.
+Agent, LLM'in tool use ve feedback loop ile hedefe ilerledigi çalışma modelidir. Sadece metin uretmez; context toplar, plan yapar, MCP/tool çağırır, dosya degistirir, test sonucunu okur, hataya göre planını gunceller ve finalde kanıtla cevap verir. Bu yüzden agent tasariminda tool izinleri, context kalitesi, hook/CI kontrolleri ve review süreci kritik hale gelir.
 
 ### Dikkat
 
-- Agent "koda mudahale eden program" olabilir ama asil fark otonom dongu ve tool kullanimi.
+- Agent "koda mudahale eden program" olabilir ama asıl fark otonom döngü ve tool kullanımı.
 
-## 10. 50 musteri maili senaryosu
+## 10. 50 müşteri maili senaryosu
 
 ### Soru
 
-50 farkli musteri mailini okuyup her birine uygun cevap taslagi hazirlaman gerekiyor. AI ile nasil yaparsin?
+50 farklı müşteri mailini okuyup her birine uygun cevap taslağı hazirlaman gerekiyor. AI ile nasıl yaparsin?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Tek seferlik mi, duzenli mi? Cevap taslagi mi, otomatik gonderim mi? Hassas veri var mi?
+Tek seferlik mi, duzenli mi? Cevap taslağı mi, otomatik gonderim mi? Hassas veri var mi?
 
 ### Orta cevap
 
-Once isin tek seferlik mi duzenli mi oldugunu anlarim. Tek seferlikse mailleri export edip modele topluca kategorilendirip cevap taslagi hazirlatirim. Duzenliyse Gmail/Outlook API veya MCP ile mail sistemine baglanan bir workflow kurarim. Cevaplari otomatik gondermek yerine once insan review'undan geciririm.
+Önce isin tek seferlik mi duzenli mi oldugunu anlarim. Tek seferlikse mailleri export edip modele topluca kategorilendirip cevap taslağı hazırlatırım. Duzenliyse Gmail/Outlook API veya MCP ile mail sistemine baglanan bir workflow kurarim. Cevaplari otomatik gondermek yerine önce insan review'undan geciririm.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Once kapsam ve riskleri netlestiririm: mailler hangi sistemde, hassas veri var mi, sadece taslak mi isteniyor, duzenli workflow mu tek seferlik mi? Tek seferlikse mailleri CSV/JSON olarak alip modelden kategori, oncelik, duygu ve cevap taslagi urettiririm. Duzenli ise Gmail/Outlook API veya MCP connector ile read-only mail cekme, template secme, draft olusturma pipeline'i kurarim. Kritik veya negatif sentiment iceren mailleri insan review'una ayiririm. Otomatik gonderim icin onay mekanizmasi ve audit log olmadan ilerlemem.
+Önce kapsam ve riskleri netlestiririm: mailler hangi sistemde, hassas veri var mi, sadece taslak mi isteniyor, duzenli workflow mu tek seferlik mi? Tek seferlikse mailleri CSV/JSON olarak alip modelden kategori, öncelik, duygu ve cevap taslağı urettiririm. Duzenli ise Gmail/Outlook API veya MCP connector ile read-only mail cekme, template secme, draft olusturma pipeline'i kurarim. Kritik veya negatif sentiment iceren mailleri insan review'una ayiririm. Otomatik gonderim için onay mekanizmasi ve audit log olmadan ilerlemem.
 
 ### Dikkat
 
 - "Direkt hepsini gonderirim" zayif cevap.
-- Burada Claude Code sart degil; API, MCP, spreadsheet, script veya app workflow olabilir.
+- Burada Claude Code sart değil; API, MCP, spreadsheet, script veya app workflow olabilir.
 
 ## 11. PR review senaryosu
 
 ### Soru
 
-Junior developer 200 satirlik PR acti. AI ile review'u nasil hizlandirirsin?
+Junior developer 200 satirlik PR acti. AI ile review'u nasıl hizlandirirsin?
 
-### Dusunme noktasi
+### Düşünme noktası
 
 AI'a "hata var mi?" diye genel sormak yerine spesifik review boyutlari ver.
 
 ### Orta cevap
 
-AI'a diff'i verip correctness, missing test, edge case, security ve proje pattern'lerine uyum acisindan review ettiririm. AI'in bulgularini kendim filtrelerim; kritik karar ve final review bende kalir.
+AI'a diff'i verip correctness, missing test, edge case, security ve proje pattern'lerine uyum açısından review ettiririm. AI'in bulgularini kendim filtrelerim; kritik karar ve final review bende kalir.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Once PR'in amacini ve ilgili testleri anlarim. AI'a diff'i verip "stil yorumu yapma; correctness, security, backward compatibility, missing test ve existing wrapper/pattern kullanimi acisindan somut bulgu listele" derim. Sonra AI bulgularini dosya/satir ve davranis riskiyle kontrol ederim. Testler gecmis mi, yeni davranis testlenmis mi, alakasiz refactor var mi bakarim. AI review'u hizlandirir ama junior'a gidecek feedback'i ben sade ve ogretici hale getiririm.
+Önce PR'in amacini ve ilgili testleri anlarim. AI'a diff'i verip "stil yorumu yapma; correctness, security, backward compatibility, missing test ve existing wrapper/pattern kullanımı açısından somut bulgu listele" derim. Sonra AI bulgularini dosya/satir ve davranış riskiyle kontrol ederim. Testler gecmis mi, yeni davranış testlenmis mi, alakasız refactor var mi bakarim. AI review'u hizlandirir ama junior'a gidecek feedback'i ben sade ve öğretici hale getiririm.
 
 ### Dikkat
 
-- AI reviewer stil/naming'e cok takilabilir; onceligi davranis ve risk olarak sinirla.
+- AI reviewer stil/naming'e çok takilabilir; onceligi davranış ve risk olarak sinirla.
 - "Testler gecti" review'un bittigi anlamina gelmez.
 
 ## 12. Production bug + demo senaryosu
@@ -267,43 +267,43 @@ Once PR'in amacini ve ilgili testleri anlarim. AI'a diff'i verip "stil yorumu ya
 
 Sabah demo var, gece production bug cikmis. Loglar var. Ne yaparsin?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Zaman baskisi var: once etki ve mitigation, sonra kalici fix.
+Zaman baskisi var: önce etki ve mitigation, sonra kalici fix.
 
 ### Orta cevap
 
-Loglari AI ile ozetletir, root cause hipotezlerini cikaririm. Hatayi reproduce etmeye calisirim. Demo yakinsa ve kalici fix uzun surecekse feature flag ile kapatir veya guvenli bir workaround uygularim. Sonra kalici fix ve regression test yazarim.
+Loglari AI ile ozetletir, root cause hipotezlerini cikaririm. Hatayi reproduce etmeye calisirim. Demo yakinsa ve kalici fix uzun surecekse feature flag ile kapatir veya güvenli bir workaround uygularim. Sonra kalici fix ve regression test yazarim.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Once incident moduna gecerim: etkilenen kullanici/endpoint, baslama zamani, severity ve demo etkisini belirlerim. Loglari modele veriyorsam secret/PII temizlerim ve "timeline, root cause hipotezleri, reproduce path, mitigation secenekleri" isterim. Zaman azsa kalici refactor'a girmem; feature flag, rollback, config degisikligi veya minimal hotfix ile demoyu kurtaririm. Demo sonrasi bug'i regression test ile sabitler, root cause'u kalici olarak cozer ve postmortem/monitoring notu eklerim.
+Önce incident moduna gecerim: etkilenen kullanıcı/endpoint, baslama zamani, severity ve demo etkisini belirlerim. Loglari modele veriyorsam secret/PII temizlerim ve "timeline, root cause hipotezleri, reproduce path, mitigation secenekleri" isterim. Zaman azsa kalici refactor'a girmem; feature flag, rollback, config değişikliği veya minimal hotfix ile demoyu kurtaririm. Demo sonrasi bug'i regression test ile sabitler, root cause'u kalici olarak cozer ve postmortem/monitoring notu eklerim.
 
 ### Dikkat
 
-- Demo icin hardcode/workaround gercek hayatta olabilir ama cevapta "gecici, kontrollu, rollback'li" diye anlat.
+- Demo için hardcode/workaround gerçek hayatta olabilir ama cevapta "gecici, kontrollü, rollback'li" diye anlat.
 
 ## 13. Claude Code ile yeni projeye baslama
 
 ### Soru
 
-Yeni projeye basliyorsunuz ve Claude Code kullanacaksin. Nereden baslarsin?
+Yeni projeye başlıyorsunuz ve Claude Code kullanacaksın. Nereden baslarsin?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Ilk is kod yazdirmak degil, proje kurallari ve kalite workflow'u kurmak.
+Ilk iş kod yazdırmak değil, proje kuralları ve kalite workflow'u kurmak.
 
 ### Orta cevap
 
-Once stack, use case ve fazlari belirlerim. `CLAUDE.md` ile proje kurallarini, build/test komutlarini ve coding conventions'i yazarim. Sonra kucuk parcalarla implementasyon yaptirip her fazda test ederim.
+Önce stack, use case ve fazlari belirlerim. `CLAUDE.md` ile proje kurallarini, build/test komutlarini ve coding conventions'i yazarim. Sonra küçük parcalarla implementasyon yaptirip her fazda test ederim.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Once projenin hedefini, stack'ini, kabul kriterlerini ve kalite komutlarini netlestiririm. Claude Code icin `CLAUDE.md` olusturur; build, lint, typecheck, test komutlari, dosya yapisi, style ve "finalden once calistirilacak kontroller"i yazarim. Gerekirse proje skill'i eklerim. Kaliteyi sadece prompt'a birakmamak icin hook/CI planlarim. Ilk task'i kucuk tutar, Claude'dan once read-only plan ister, sonra diff + test kanitiyle ilerlerim.
+Önce projenin hedefini, stack'ini, kabul kriterlerini ve kalite komutlarini netlestiririm. Claude Code için `CLAUDE.md` oluşturur; build, lint, typecheck, test komutlari, dosya yapısı, style ve "finalden önce çalıştırılacak kontroller"i yazarim. Gerekirse proje skill'i eklerim. Kaliteyi sadece prompt'a birakmamak için hook/CI planlarim. Ilk task'i küçük tutar, Claude'dan önce read-only plan ister, sonra diff + test kanitiyle ilerlerim.
 
 ### Dikkat
 
-- `CLAUDE.md` detayli prompt gibi dusunulebilir ama repo-ozel ve kisa olmalidir.
+- `CLAUDE.md` detaylı prompt gibi dusunulebilir ama repo-özel ve kısa olmalidir.
 
 ## 14. AI kodu production'a alinir mi?
 
@@ -311,40 +311,40 @@ Once projenin hedefini, stack'ini, kabul kriterlerini ve kalite komutlarini netl
 
 AI kod yazdi, testler geciyor. Direkt production'a alir misin?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Test gecmesi gerekli ama yeterli degildir.
+Test gecmesi gerekli ama yeterli değildir.
 
 ### Orta cevap
 
-Direkt almam. Kodu review ederim, security, edge case, okunabilirlik ve proje standartlarina bakarim. Testler gectiyse bile AI yanlis abstraction veya guvenlik riski uretmis olabilir.
+Direkt almam. Kodu review ederim, security, edge case, okunabilirlik ve proje standartlarina bakarim. Testler gectiyse bile AI yanlışış abstraction veya güvenlik riski uretmis olabilir.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Hayir, sadece "AI yazdi ve testler gecti" production icin yeterli kanit degil. Once diff kapsamına bakarim: alakasiz refactor var mi, mevcut pattern'e uyuyor mu, edge case ve backward compatibility korunmus mu? Security/auth/data etkisi varsa daha detayli review yaparim. Testlerin dogru davranisi kilitledigini kontrol ederim. Gerekirse staging/canary/feature flag ve rollback planı ile alirim. AI hizlandirir ama production karari muhendislik kararidir.
+Hayır, sadece "AI yazdi ve testler gecti" production için yeterli kanıt değil. Önce diff kapsamına bakarim: alakasız refactor var mi, mevcut pattern'e uyuyor mu, edge case ve backward compatibility korunmus mu? Security/auth/data etkisi varsa daha detaylı review yaparim. Testlerin doğru davranışı kilitledigini kontrol ederim. Gerekirse staging/canary/feature flag ve rollback planı ile alirim. AI hizlandirir ama production karari mühendislik kararidir.
 
 ### Dikkat
 
 - "Test geciyor = tamam" zayif cevap.
-- "AI koduna guvenilmez" de tek basina zayif; dogrulama sistemiyle kullanilir.
+- "AI koduna guvenilmez" de tek başına zayif; doğrulama sistemiyle kullanılır.
 
 ## 15. MCP mi API mi?
 
 ### Soru
 
-Bir dis sisteme baglanacaksin. MCP mi yazarsin, direkt API entegrasyonu mu?
+Bir dış sisteme baglanacaksin. MCP mi yazarsın, direkt API entegrasyonu mu?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-AI agent'in kullanacagi tekrar kullanilabilir tool ise MCP mantikli. Uygulamanin kendi business flow'u ise direkt API daha mantikli olabilir.
+AI agent'in kullanacağı tekrar kullanılabilir tool ise MCP mantikli. Uygulamanin kendi business flow'u ise direkt API daha mantikli olabilir.
 
 ### Orta cevap
 
-Eger bu entegrasyonu AI agent'larin tool olarak kullanmasi gerekiyorsa MCP yazarim. Sadece uygulamanin runtime business logic'i icinse direkt API entegrasyonu daha uygun olabilir.
+Eğer bu entegrasyonu AI agent'larin tool olarak kullanmasi gerekiyorsa MCP yazarim. Sadece uygulamanin runtime business logic'i icinse direkt API entegrasyonu daha uygun olabilir.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Karari kullanim yerine gore veririm. GitHub issue okuma, docs search, DB read-only analiz gibi agent'in farkli ortamlarda kullanacagi tool ise MCP iyi secimdir. Ama uygulamanin kendi checkout/payment/email akisi gibi production runtime logic'i ise normal API integration ve backend service daha dogru olur. MCP server yazarsam tool schema, permission, dry-run, audit log ve output redaction tasarlarim.
+Karari kullanım yerine göre veririm. GitHub issue okuma, docs search, DB read-only analiz gibi agent'in farklı ortamlarda kullanacağı tool ise MCP iyi secimdir. Ama uygulamanin kendi checkout/payment/email akışı gibi production runtime logic'i ise normal API integration ve backend service daha doğru olur. MCP server yazarsam tool schema, permission, dry-run, audit log ve output redaction tasarlarim.
 
 ### Dikkat
 
@@ -356,90 +356,90 @@ Karari kullanim yerine gore veririm. GitHub issue okuma, docs search, DB read-on
 
 Claude Code'da quality guard kuracaksin. Skill mi hook mu kullanirsin?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Ikisi farkli sorumluluk tasir, beraber kullanilabilir.
+Ikisi farklı sorumluluk tasir, beraber kullanılabilir.
 
 ### Orta cevap
 
-Skill ile Claude'a kalite kurallarini ogretirim. Hook ile lint/test gibi kontrolleri otomatik ve zorunlu calistiririm.
+Skill ile Claude'a kalite kurallarini öğretirim. Hook ile lint/test gibi kontrolleri otomatik ve zorunlu calistiririm.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Skill ve hook'u beraber kullanirim. Skill, agent'a Express API kalite politikasini ogretir: validation, error handling, test beklentisi, proje pattern'i. Hook ise bunu deterministik hale getirir: `PostToolUse` veya `Stop` event'inde lint/test/typecheck script'i calisir. Fail olursa exit code `2` ile Claude'a bloklayici feedback doner. Boylece kalite sadece prompt'a degil otomatik kapiya baglanir.
+Skill ve hook'u beraber kullanirim. Skill, agent'a Express API kalite politikasini öğretir: validation, error handling, test beklentisi, proje pattern'i. Hook ise bunu deterministik hale getirir: `PostToolUse` veya `Stop` event'inde lint/test/typecheck script'i çalışır. Fail olursa exit code `2` ile Claude'a bloklayici feedback doner. Boylece kalite sadece prompt'a değil otomatik kapiya bağlanır.
 
 ### Dikkat
 
-- Skill "bilgi/prosedur"; hook "zorunlu calisan mekanizma".
+- Skill "bilgi/prosedur"; hook "zorunlu çalışan mekanizma".
 
-## 17. Devam eden projede AI kullanimi
+## 17. Devam eden projede AI kullanımı
 
 ### Soru
 
-Devam eden buyuk bir projede LLM ile feature gelistirirken nelere dikkat edersin?
+Devam eden büyük bir projede LLM ile feature geliştirirken nelere dikkat edersin?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Once impact analysis, sonra kucuk diff, sonra test/review.
+Önce impact analysis, sonra küçük diff, sonra test/review.
 
 ### Orta cevap
 
-Once mevcut kodu ve ilgili testleri AI'a inceletirim. Feature'i kucuk parcalara bolerim. Mevcut pattern'e uyacak sekilde implementasyon yaptirir, test/lint/typecheck calistirir, AI'in diff'ini kendim review ederim.
+Önce mevcut kodu ve ilgili testleri AI'a inceletirim. Feature'i küçük parçalara bolerim. Mevcut pattern'e uyacak şekilde implementasyon yaptirir, test/lint/typecheck çalıştırır, AI'in diff'ini kendim review ederim.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Devam eden projede ilk is kod yazdirmak degil etki alanini bulmaktir. Agent'a read-only discovery yaptirir; route, service, test, schema, auth ve error handling etkisini listelerim. Sonra en kucuk diff planini isterim. Gereksiz refactor'u yasaklar, mevcut wrapper/pattern'i kullandiririm. Degisiklikten sonra hedefli test, lint, typecheck ve gerekirse integration test calistiririm. Son olarak AI'a self-review yaptirir ama final davranis ve risk review'unu kendim yaparim.
+Devam eden projede ilk iş kod yazdırmak değil etki alanini bulmaktir. Agent'a read-only discovery yaptirir; route, service, test, schema, auth ve error handling etkisini listelerim. Sonra en küçük diff planını isterim. Gereksiz refactor'u yasaklar, mevcut wrapper/pattern'i kullandiririm. Degisiklikten sonra hedefli test, lint, typecheck ve gerekirse integration test calistiririm. Son olarak AI'a self-review yaptirir ama final davranış ve risk review'unu kendim yaparim.
 
 ### Dikkat
 
-- Devam eden projede buyuk refactor + feature ayni PR'a konmaz.
+- Devam eden projede büyük refactor + feature aynı PR'a konmaz.
 
-## 18. Hazir MCP kullanma
+## 18. Hazır MCP kullanma
 
 ### Soru
 
-Hazir bir MCP server buldun. Direkt kurar misin?
+Hazır bir MCP server buldun. Direkt kurar misin?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-MCP server yeni yazilim ve yeni izin katmani demektir.
+MCP server yeni yazılım ve yeni izin katmani demektir.
 
 ### Orta cevap
 
-Direkt kurmam. Kaynagina, maintainer'ina, istedigi izinlere, env var'lara ve tool listesine bakarim. Once read-only scope ile denerim.
+Direkt kurmam. Kaynagina, maintainer'ina, istedigi izinlere, env var'lara ve tool listesine bakarim. Önce read-only scope ile denerim.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Once resmi MCP Registry veya vendor docs'ta olup olmadigina bakarim. Package kaynagi, maintainer, release tarihi, required permissions, env vars ve tool davranisini incelerim. DB/GitHub/email gibi sistemlerde read-only token ile baslarim. Tool output secret sizdiriyor mu, write aksiyonlarda dry-run var mi, audit log var mi kontrol ederim. Production'a almadan version pinler, least privilege ve isolation uygularim.
+Önce resmi MCP Registry veya vendor docs'ta olup olmadigina bakarim. Package kaynagi, maintainer, release tarihi, required permissions, env vars ve tool davranışını incelerim. DB/GitHub/email gibi sistemlerde read-only token ile baslarim. Tool output secret sizdiriyor mu, write aksiyonlarda dry-run var mi, audit log var mi kontrol ederim. Production'a almadan version pinler, least privilege ve isolation uygularim.
 
 ### Dikkat
 
-- Community kataloglar keşif icin iyidir ama guven icin yeterli degildir.
+- Community kataloglar keşif için iyidir ama güven için yeterli değildir.
 
-## 19. Model secimi
+## 19. Model seçimi
 
 ### Soru
 
-Haiku/Sonnet/Opus veya GPT mini/frontier/Codex gibi modeller arasinda nasil secim yaparsin?
+Haiku/Sonnet/Opus veya GPT mini/frontier/Codex gibi modeller arasinda nasıl secim yaparsin?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Gorev tipi, maliyet, latency, reasoning ve tool/coding ihtiyaci.
+Görev tipi, maliyet, latency, reasoning ve tool/coding ihtiyaci.
 
 ### Orta cevap
 
-Basit ve yuksek hacimli islerde ucuz/hizli modeli, kodlama ve analizde orta/guclu modeli, cok zor reasoning ve refactor islerinde en guclu modeli kullanirim.
+Basit ve yüksek hacimli islerde ucuz/hızlı modeli, kodlama ve analizde orta/güçlü modeli, çok zor reasoning ve refactor islerinde en güçlü modeli kullanirim.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-Model secimini gorev sinifina gore yaparim. Extraction, routing, basit siniflandirma gibi islerde mini/haiku/flash sinifi yeterli olabilir. Repo icinde kod degistirme, test failure analizi ve agent workflow icin Codex/Sonnet/Devstral gibi coding guclu modelleri secerim. Cok belirsiz mimari karar veya zor incident analizinde frontier reasoning model kullanirim. RAG icin sadece chat modeli degil embedding + rerank pipeline dusunurum. Son karari kendi eval setim, latency ve maliyetle dogrularim.
+Model secimini görev sinifina göre yaparim. Extraction, routing, basit siniflandirma gibi islerde mini/haiku/flash sinifi yeterli olabilir. Repo içinde kod degistirme, test failure analizi ve agent workflow için Codex/Sonnet/Devstral gibi coding güçlü modelleri secerim. Çok belirsiz mimari karar veya zor incident analizinde frontier reasoning model kullanirim. RAG için sadece chat modeli değil embedding + rerank pipeline dusunurum. Son karari kendi eval setim, latency ve maliyetle doğrularım.
 
 ### Dikkat
 
-- "En guclu model her zaman en iyi" degil.
-- "Ucuz model her seyi cozer" de degil.
+- "En güçlü model her zaman en iyi" değil.
+- "Ucuz model her şeyi cozer" de değil.
 
-## 20. Kapanis cevabi formulu
+## 20. Kapanis cevabı formulu
 
 Bir senaryo cevabini bilmiyorsan su iskeleti kullan:
 
@@ -460,19 +460,25 @@ Finalde degisen dosyalar, test kaniti ve kalan riskleri soylerim.
 
 Multi-agent system veya LLM orchestration nedir? Planner, worker, reviewer gibi roller ne ise yarar?
 
-### Dusunme noktasi
+### Düşünme noktası
 
-Birden fazla agent kullanmak, ayni modele uc kere soru sormak degil; rol, context, tool ve cikti sorumluluklarini ayirmaktir.
+Birden fazla agent kullanmak, aynı modele üç kere soru sormak değil; rol, context, tool ve çıktı sorumluluklarini ayirmaktir.
 
 ### Orta cevap
 
-Multi-agent sistemde birden fazla agent farkli rollerle calisir. Planner gorevi parcalara ayirir, worker implementasyon yapar, reviewer ciktiyi kontrol eder. Orchestrator bu adimlari siralar ve sonuclari birlestirir.
+Multi-agent sistemde birden fazla agent farklı rollerle çalışır. Planner görevi parçalara ayırır, worker implementasyon yapar, reviewer ciktiyi kontrol eder. Orchestrator bu adimlari siralar ve sonuclari birlestirir.
 
-### Daha guclu cevap
+### Daha güçlü cevap
 
-LLM orchestration, model/tool/agent adimlarini kontrollu bir workflow olarak yonetmektir. Tek agent yerine planner, researcher, coder, reviewer ve tester gibi roller ayirabilirim. Planner kod yazmaz; scope, risk ve plan cikarir. Worker dar kapsamli isi yapar. Reviewer sadece diff'i correctness, security, missing test ve backward compatibility acisindan inceler. Orchestrator ara sonuclari birlestirir, max iteration ve step limit koyar, son kaliteyi test/hook/CI ile dogrular. Multi-agent her zaman gerekli degildir; basit islerde koordinasyon maliyeti faydayi asabilir.
+LLM orchestration, model/tool/agent adimlarini kontrollü bir workflow olarak yonetmektir. Tek agent yerine planner, researcher, coder, reviewer ve tester gibi roller ayirabilirim. Planner kod yazmaz; scope, risk ve plan cikarir. Worker dar kapsamlı işi yapar. Reviewer sadece diff'i correctness, security, missing test ve backward compatibility açısından inceler. Orchestrator ara sonuclari birlestirir, max iteration ve step limit koyar, son kaliteyi test/hook/CI ile doğrular. Multi-agent her zaman gerekli değildir; basit islerde koordinasyon maliyeti faydayi asabilir.
 
 ### Dikkat
 
-- Multi-agent kalite garantisi degil; hook/CI/test olmadan agent'lar topluca yanlis karar verebilir.
-- Detayli konu icin [Multi-Agent ve Orchestration](./16-multi-agent-orchestration/) sayfasina bak.
+- Multi-agent kalite garantisi değil; hook/CI/test olmadan agent'lar topluca yanlışış karar verebilir.
+- Detaylı konu için [Multi-Agent ve Orchestration](./16-multi-agent-orchestration/) sayfasına bak.
+
+## İlgili pratik
+
+- [Mülakat Simülasyonu](./36-mulakat-simulasyonu/)
+- [Senaryo Cevap Şablonları](./06-senaryo-cevap-sablonlari/)
+- [Framework Haritası](./35-framework-haritasi/)

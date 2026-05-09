@@ -1,44 +1,44 @@
 ---
-title: 04 - MCP Tool Yazma
-description: MCP server ve tool yazma mantigi, TypeScript iskeleti ve kalite tool tasarimi.
+title: "04 - MCP Tool Yazma"
+description: "MCP server ve tool yazma mantığı, TypeScript iskeleti ve kalite tool tasarımı."
 ---
 
-Bu sayfa "MCP tool nasil yazilir?" sorusunun pratik cevabidir.
+Bu sayfa "MCP tool nasıl yazilir?" sorusunun pratik cevabidir.
 
-Hazir MCP server bulma, kurma ve degerlendirme icin once [Hazir MCP ve Skills Ekosistemi](./14-hazir-mcp-skills-ekosistemi/) sayfasina bak.
+Hazır MCP server bulma, kurma ve değerlendirme için önce [Hazır MCP ve Skills Ekosistemi](./14-hazir-mcp-skills-ekosistemi/) sayfasına bak. Kendi server'ını deploy etmek istiyorsan [MCP Server Host Etme](./22-mcp-server-hosting/) sayfasına geç.
 
 ## MCP server ne expose eder?
 
-Bir MCP server uc ana sey sunabilir:
+Bir MCP server üç ana sey sunabilir:
 
 - `tools`: Modelin cagirabilecegi aksiyonlar.
 - `resources`: Modelin okuyabilecegi veri/kaynak.
-- `prompts`: Client tarafinda slash command veya hazir prompt gibi kullanilabilecek sablonlar.
+- `prompts`: Client tarafında slash command veya hazır prompt gibi kullanilabilecek sablonlar.
 
-Tool en riskli parcadir cunku dis dunyada is yapar. Bu yuzden input schema, hata yonetimi ve permission tasarimi kritik.
+Tool en riskli parcadir çünkü dış dunyada iş yapar. Bu yüzden input schema, hata yonetimi ve permission tasarımı kritik.
 
-## Iyi MCP tool tasarimi
+## Iyi MCP tool tasarımı
 
 Iyi tool:
 
-- Tek bir isi yapar.
+- Tek bir işi yapar.
 - Adi aksiyonu net anlatir: `get_issue`, `run_quality_checks`, `create_pull_request`.
 - Input schema dar ve validasyonludur.
-- Side effect varsa acikca belirtilir.
+- Side effect varsa açıkça belirtilir.
 - Hata mesajlari modelin duzeltebilecegi kadar bilgi verir ama secret sizdirmaz.
 - Gerekirse dry-run destekler.
-- Idempotent olmaya calisir.
+- Idempotent olmaya çalışır.
 
-Kotu tool:
+Kötü tool:
 
 - `execute_anything(command: string)` gibi sinirsiz yetki verir.
-- Cok genel input alir.
-- Secret/log tumunu modele basar.
-- Dosya sistemi veya DB uzerinde kontrolsuz write yapar.
+- Çok genel input alir.
+- Secret/log tümünü modele basar.
+- Dosya sistemi veya DB üzerinde kontrolsuz write yapar.
 
-## Minimal TypeScript MCP tool ornegi
+## Minimal TypeScript MCP tool örneği
 
-Not: MCP TypeScript SDK surumleri degisebildigi icin bunu kavramsal iskelet gibi dusun. Uygulamada resmi SDK ornegine gore package ve import isimlerini kontrol et.
+Not: MCP TypeScript SDK surumleri değişebildiği için bunu kavramsal iskelet gibi düşün. Uygulamada resmi SDK ornegine göre package ve import isimlerini kontrol et.
 
 ```ts
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -76,10 +76,10 @@ const transport = new StdioServerTransport();
 await server.connect(transport);
 ```
 
-Gercek kalite tool'unda komut calistiracaksan dikkat:
+Gerçek kalite tool'unda komut çalıştıracaksan dikkat:
 
-- Komutu allowlist'ten sec.
-- Kullanici input'unu shell string icine gommekten kacin.
+- Komutu allowlist'ten seç.
+- Kullanıcı input'unu shell string içine gommekten kacin.
 - Timeout koy.
 - stdout/stderr'i kisalt.
 - Secret pattern'lerini maskele.
@@ -87,7 +87,7 @@ Gercek kalite tool'unda komut calistiracaksan dikkat:
 
 ## Tool sonuc formatlama
 
-Tool sonucu modelin aksiyon alabilecegi sekilde olmali:
+Tool sonucu modelin aksiyon alabilecegi şekilde olmali:
 
 ```json
 {
@@ -109,34 +109,34 @@ Tool sonucu modelin aksiyon alabilecegi sekilde olmali:
 
 Bu, sadece raw log dondurmekten daha iyidir.
 
-## Express API icin ornek tool listesi
+## Express API için örnek tool listesi
 
 Bir kalite MCP server'i sunlari expose edebilir:
 
 - `run_quality_checks`: lint/test/typecheck kosar.
 - `check_openapi_contract`: route ile OpenAPI spec uyumunu kontrol eder.
 - `scan_env_usage`: `.env` ve secret sizintisi risklerini arar.
-- `list_changed_api_files`: API ile ilgili degisen dosyalari listeler.
-- `summarize_failures`: test/lint sonucunu kisa aksiyon listesine cevirir.
+- `list_changed_api_files`: API ile ilgili değişen dosyaları listeler.
+- `summarize_failures`: test/lint sonucunu kısa aksiyon listesine cevirir.
 
 ## Tool mu hook mu?
 
 Karar:
 
 - Model ihtiyac olunca cagiracaksa: MCP tool.
-- Her edit sonrasi kesin calissin istiyorsan: hook.
+- Her edit sonrasi kesin çalışsın istiyorsan: hook.
 - Tekrarlanan prosedur ogretilecekse: skill.
-- Kullanici elle baslatacaksa: slash command.
+- Kullanıcı elle baslatacaksa: slash command.
 
-Quality Guard gorevinde genelde ucunu beraber kurarsin:
+Quality Guard görevinde genelde ucunu beraber kurarsin:
 
 - Skill: "Kalite politikasi budur."
-- Hook: "Edit/stop aninda kontrolu zorunlu calistir."
-- Tool/script: "Gercek kontrolu calistiran kod budur."
+- Hook: "Edit/stop aninda kontrolü zorunlu çalıştır."
+- Tool/script: "Gerçek kontrolü çalıştıran kod budur."
 
 ## Claude Code'a MCP server ekleme
 
-Ornek mantik:
+Örnek mantık:
 
 ```bash
 claude mcp add quality-guard -- node ./mcp-server/dist/index.js
@@ -149,18 +149,18 @@ Project scope istiyorsan:
 claude mcp add quality-guard --scope project -- node ./mcp-server/dist/index.js
 ```
 
-Bu durumda repo icinde `.mcp.json` gibi paylasilabilir konfigurasyon olusabilir.
+Bu durumda repo içinde `.mcp.json` gibi paylasilabilir konfigurasyon olusabilir.
 
 ## Test ve debug
 
 MCP server yazinca mutlaka:
 
-- Tool schema dogru mu?
-- Eksik input'ta nasil hata veriyor?
+- Tool schema doğru mu?
+- Eksik input'ta nasıl hata veriyor?
 - Timeout oluyor mu?
-- Cok uzun output kisaltiliyor mu?
+- Çok uzun output kisaltiliyor mu?
 - Secret maskeleme var mi?
-- Write operasyonlari icin onay/dry-run var mi?
+- Write operasyonlari için onay/dry-run var mi?
 
 ## Kaynaklar
 

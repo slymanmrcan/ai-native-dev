@@ -1,55 +1,55 @@
 ---
-title: 12 - Devam Eden Projede LLM ile Calisma
-description: Mevcut ve yasayan projelerde LLM/agent kullanimi, context, review, refactor, test, migration ve ekip standardi.
+title: "12 - Devam Eden Projede LLM ile Çalışma"
+description: "Mevcut ve yaşayan projelerde LLM/agent kullanımı, context, review, refactor, test, migration ve ekip standardı."
 ---
 
-Devam eden projede LLM kullanmak, sifirdan proje baslatmaktan daha zordur. Cunku burada sadece "kod calissin" yetmez; mevcut mimari, ekip aliskanliklari, production davranisi, testler, eski borclar ve kullanici beklentileri vardir.
+Devam eden projede LLM kullanmak, sifirdan proje baslatmaktan daha zordur. Çünkü burada sadece "kod çalışsın" yetmez; mevcut mimari, ekip aliskanliklari, production davranışı, testler, eski borclar ve kullanıcı beklentileri vardir.
 
 Ana fikir:
 
-> Devam eden projede LLM'i hizlandirici olarak kullanirsin, ama proje hafizasini, kalite kapilarini ve karar kontrolunu sistemlestirmezsen model hizli sekilde borc ve risk uretir.
+> Devam eden projede LLM'i hizlandirici olarak kullanirsin, ama proje hafizasini, kalite kapilarini ve karar kontrolunu sistemlestirmezsen model hızlı şekilde borc ve risk üretir.
 
-## En onemli fark
+## En önemli fark
 
-Sifir projede agent'a "kur" dersin. Devam eden projede once "anla" demen gerekir.
+Sifir projede agent'a "kur" dersin. Devam eden projede önce "anla" demen gerekir.
 
-Kotu baslangic:
+Kötü başlangıç:
 
 ```text
 Bu feature'i ekle.
 ```
 
-Iyi baslangic:
+Iyi başlangıç:
 
 ```text
 Bu feature'in etkiledigi mevcut akislari bul. Kod yazma. Ilgili route, service, test, validation, auth ve error handling pattern'lerini ozetle. Sonra en kucuk degisiklik planini ver.
 ```
 
-Devam eden projede ilk hedef implementasyon degil, etki alanini dogru bulmaktir.
+Devam eden projede ilk hedef implementasyon değil, etki alanini doğru bulmaktir.
 
 ## Devam eden projede temel riskler
 
 | Risk | Ne olur? | Onlem |
 | --- | --- | --- |
-| Alakasiz refactor | Diff buyur, review zorlasir, bug riski artar. | "Gereksiz refactor yok" siniri koy. |
-| Pattern bozma | Kod calisir ama ekip stilinden kopar. | Once mevcut pattern'i agent'a buldur. |
-| Test yanilsamasi | Test geciyor ama davranis bozuluyor. | Regression ve edge case testleri iste. |
-| Context kirliligi | Model yanlis dosya/logdan karar verir. | Context'i hedefe gore sec. |
-| Production etkisi | Auth, payment, data migration gibi alanlarda risk buyur. | Kucuk adim, dry-run, rollback. |
-| Gizli dependency | Bir modul baska yerde kullaniliyordur. | Call site, import, route, schema aramasi yaptir. |
-| Overconfidence | Model emin dille yanlis yorum yapar. | Kanit, test, dosya referansi iste. |
+| Alakasız refactor | Diff buyur, review zorlasir, bug riski artar. | "Gereksiz refactor yok" siniri koy. |
+| Pattern bozma | Kod çalışır ama ekip stilinden kopar. | Önce mevcut pattern'i agent'a buldur. |
+| Test yanilsamasi | Test geciyor ama davranış bozuluyor. | Regression ve edge case testleri işte. |
+| Context kirliligi | Model yanlışış dosya/logdan karar verir. | Context'i hedefe göre seç. |
+| Production etkisi | Auth, payment, data migration gibi alanlarda risk buyur. | Küçük adim, dry-run, rollback. |
+| Gizli dependency | Bir modul başka yerde kullaniliyordur. | Call site, import, route, schema aramasi yaptır. |
+| Overconfidence | Model emin dille yanlışış yorum yapar. | Kanıt, test, dosya referansi işte. |
 
-## Ilk adim: proje hafizasini olustur
+## Ilk adim: proje hafizasini oluştur
 
 Devam eden projede agent'in her seferinde sifirdan ogrenmesi zaman kaybidir. Proje hafizasi dosyasi tut:
 
-- Codex icin `AGENTS.md`
-- Claude Code icin `CLAUDE.md`
-- Ekip dokumani icin `docs/engineering/ai-workflow.md`
+- Codex için `AGENTS.md`
+- Claude Code için `CLAUDE.md`
+- Ekip dokümanı için `docs/engineering/ai-workflow.md`
 
-Bu dosyada sadece dogrulanmis bilgiler olmali.
+Bu dosyada sadece doğrulanmış bilgiler olmali.
 
-Ornek:
+Örnek:
 
 ```markdown
 # Project Agent Notes
@@ -74,21 +74,21 @@ Ornek:
 - Calistirilamayan kontrol varsa nedenini belirt.
 ```
 
-Kotu proje hafizasi:
+Kötü proje hafizasi:
 
 ```markdown
 Clean code yaz. Best practice uygula.
 ```
 
-Bu kullanissizdir. Agent genel laf degil, repo-ozel kural ister.
+Bu kullanissizdir. Agent genel laf değil, repo-özel kural ister.
 
 ## Context stratejisi
 
-LLM'e fazla context vermek her zaman iyi degil. Devam eden projede iyi context secimi kritik.
+LLM'e fazla context vermek her zaman iyi değil. Devam eden projede iyi context seçimi kritik.
 
 ### Minimum context paketi
 
-Her task icin:
+Her task için:
 
 ```text
 Hedef:
@@ -126,18 +126,18 @@ Finalde istenen kanit:
 
 ### Context'e koyulmamalilar
 
-- Alakasiz uzun loglar
-- Tum repo dump'i
-- Eski ve guncel olmayan dokuman
+- Alakasız uzun loglar
+- Tüm repo dump'i
+- Eski ve güncel olmayan doküman
 - Birbiriyle celisen talimatlar
 - Secret, token, credential
 - Modele karar verdirmemesi gereken business kararlar
 
-## Task slicing: isi nasil bolmeli?
+## Task slicing: işi nasıl bolmeli?
 
-Devam eden projede LLM'e buyuk is vermek risklidir. Isi kucuk, dogrulanabilir parcalara bol.
+Devam eden projede LLM'e büyük iş vermek risklidir. İşi küçük, doğrulanabilir parçalara böl.
 
-Kotu:
+Kötü:
 
 ```text
 Billing sistemini yeniden yaz.
@@ -161,7 +161,7 @@ Sonraki adim:
 Sadece invoice amount rounding bug'ini duzelt. Public API davranisini degistirme. Ilgili regression test ekle.
 ```
 
-## Devam eden proje icin standart workflow
+## Devam eden proje için standart workflow
 
 ```text
 1. Read-only discovery
@@ -175,7 +175,7 @@ Sadece invoice amount rounding bug'ini duzelt. Public API davranisini degistirme
 9. PR summary with evidence
 ```
 
-Her adimda agent'in output'u farkli olmalı.
+Her adimda agent'in output'u farklı olmalı.
 
 ### 1. Read-only discovery
 
@@ -183,10 +183,10 @@ Her adimda agent'in output'u farkli olmalı.
 Bu task icin ilgili dosyalari bul. Kod yazma. Route, service, model, test ve docs baglantilarini listele.
 ```
 
-Beklenen cikti:
+Beklenen çıktı:
 
 - Dosya listesi
-- Mevcut davranis
+- Mevcut davranış
 - Test komutlari
 - Bilinmeyenler
 
@@ -196,7 +196,7 @@ Beklenen cikti:
 Bu degisiklik hangi call site'lari, API response'lari, auth kontrollerini ve testleri etkiler? Riskleri P0/P1/P2 gibi sirala.
 ```
 
-Beklenen cikti:
+Beklenen çıktı:
 
 - Risk listesi
 - Backward compatibility notu
@@ -209,7 +209,7 @@ Beklenen cikti:
 En kucuk diff ile uygulama planini ver. Gereksiz refactor yapma. Her adim icin hangi dosyanin degisecegini yaz.
 ```
 
-Beklenen cikti:
+Beklenen çıktı:
 
 - 3-6 adim
 - Dosya bazli plan
@@ -221,9 +221,9 @@ Beklenen cikti:
 Plani uygula. Sadece planlanan dosyalari degistir. Yeni abstraction eklemeden once gerekcesini yaz.
 ```
 
-Beklenen cikti:
+Beklenen çıktı:
 
-- Kucuk diff
+- Küçük diff
 - Mevcut pattern'e uygun kod
 
 ### 5. Targeted tests
@@ -232,11 +232,11 @@ Beklenen cikti:
 Ilgili testleri calistir. Fail olursa once root cause'u acikla, sonra en kucuk fix'i yap.
 ```
 
-Beklenen cikti:
+Beklenen çıktı:
 
 - Komut
 - Sonuc
-- Hata varsa ozet
+- Hata varsa özet
 
 ### 6. Agent self-review
 
@@ -244,19 +244,19 @@ Beklenen cikti:
 Kendi diff'ini review et. Bug, missing test, security, backward compatibility ve alakasiz degisiklik acisindan bulgu ara.
 ```
 
-Beklenen cikti:
+Beklenen çıktı:
 
 - Bulgu listesi
 - Test eksigi
 - Risk notu
 
-## Feature gelistirme
+## Feature geliştirme
 
-Yeni feature'da LLM'i uc yerde kullan:
+Yeni feature'da LLM'i üç yerde kullan:
 
 1. Mevcut pattern'i bulma
 2. Implementasyon ve test
-3. PR dokumani ve edge case review
+3. PR dokümanı ve edge case review
 
 Prompt:
 
@@ -275,11 +275,11 @@ Dikkat:
 
 ## Bug fix
 
-Bug fix'te LLM'i en iyi kullanim:
+Bug fix'te LLM'i en iyi kullanım:
 
 - Log ve stack trace ozetletme
 - Reproduction path bulma
-- Ilgili test yazdirma
+- Ilgili test yazdırma
 - Root cause alternatiflerini siralatma
 
 Prompt:
@@ -296,13 +296,13 @@ Once failing regression test ekle. Testin mevcut kodda fail olmasi gerekir. Sonr
 
 Bug fix'te altin kural:
 
-> Once bug'i yakalayan test, sonra fix.
+> Önce bug'i yakalayan test, sonra fix.
 
 ## Refactor
 
-Refactor, LLM'le en riskli ama en faydali alanlardan biri.
+Refactor, LLM'le en riskli ama en faydalı alanlardan biri.
 
-Kotu refactor prompt'u:
+Kötü refactor prompt'u:
 
 ```text
 Bu kodu temizle.
@@ -314,27 +314,27 @@ Iyi refactor prompt'u:
 Bu service icin davranis degistirmeden refactor plani ver. Public API, response formatlari ve test davranisi degismeyecek. Once characterization test eksigi var mi soyle.
 ```
 
-Refactor akisi:
+Refactor akışı:
 
-1. Mevcut davranisi testle sabitle.
-2. Kucuk refactor yap.
-3. Testleri calistir.
-4. Diff'i davranis degisimi acisindan review et.
+1. Mevcut davranışı testle sabitle.
+2. Küçük refactor yap.
+3. Testleri çalıştır.
+4. Diff'i davranış degisimi açısından review et.
 5. Gereksiz abstraction'i geri al.
 
 LLM refactor'da su hatalari yapabilir:
 
-- Davranisi "temizlerken" degistirir.
+- Davranışışı "temizlerken" degistirir.
 - Edge case'i siler.
 - Error handling'i normalize ederken contract bozar.
 - Performans hassasiyetini fark etmez.
 - Dependency direction'i bozar.
 
-Bu yuzden refactor'da test kapsami daha kritik.
+Bu yüzden refactor'da test kapsami daha kritik.
 
 ## Legacy kod
 
-Legacy kodda model "bu kotu, modernlestirelim" egiliminde olabilir. Bu tehlikelidir.
+Legacy kodda model "bu kötü, modernlestirelim" egiliminde olabilir. Bu tehlikelidir.
 
 Legacy yaklasimi:
 
@@ -344,15 +344,15 @@ Bu modulu modernlestirme. Once mevcut davranisi ve neden boyle yazilmis olabilec
 
 Legacy'de dikkat:
 
-- Test yoksa once characterization test.
-- Bir anda mimari degisim yapma.
+- Test yoksa önce characterization test.
+- Bir anda mimari değişim yapma.
 - Eski edge case'leri dokumanla.
 - Behavior-preserving refactor disina cikma.
 - Kullanilmiyor sandigin kodu import/call graph ile kontrol et.
 
 ## Migration
 
-Migration isleri LLM'le hizlanir ama production riski yuksektir.
+Migration işleri LLM'le hizlanir ama production riski yuksektir.
 
 Migration turleri:
 
@@ -387,19 +387,19 @@ Migration'da agent'a tek seferde "upgrade et" deme.
 
 Incident sirasinda LLM yararli olabilir ama kontrolsuz agent tehlikelidir.
 
-Iyi kullanim:
+Iyi kullanım:
 
-- Log ozetleme
+- Log özetleme
 - Timeline cikarma
 - Olası root cause listesi
 - Rollback/mitigation secenekleri
-- Postmortem taslagi
+- Postmortem taslağı
 
-Kotu kullanim:
+Kötü kullanım:
 
 - Panikle production config degistirtmek
-- DB'ye write yaptirmak
-- Log icindeki secret'lari modele vermek
+- DB'ye write yaptırmak
+- Log içindeki secret'lari modele vermek
 - Test edilmemis fix'i direkt deploy ettirmek
 
 Prompt:
@@ -408,11 +408,11 @@ Prompt:
 Bu incident loglarini ozetle. Timeline, etkilenen endpoint'ler, olasi root cause'lar ve dogrulanmasi gereken hipotezleri listele. Degisiklik onermeden once hangi ek kanita ihtiyac oldugunu soyle.
 ```
 
-## PR review sureci
+## PR review süreci
 
-Devam eden projede AI hem PR yazarken hem review ederken kullanilir.
+Devam eden projede AI hem PR yazarken hem review ederken kullanılır.
 
-### PR hazirlama
+### PR hazırlama
 
 ```text
 Bu diff icin PR aciklamasi hazirla:
@@ -432,22 +432,22 @@ Bu diff'i review et. Oncelik: correctness, security, backward compatibility, mis
 Review'da agent'in bulgularini direkt kabul etme. Her bulgu:
 
 - Dosya/satir ile desteklenmeli
-- Gercek davranis riski tasimali
-- Test veya kod kaniti olmali
+- Gerçek davranış riski tasimali
+- Test veya kod kanıtı olmali
 
 ## Test stratejisi
 
-LLM ile devam eden projede test stratejisi daha onemli hale gelir.
+LLM ile devam eden projede test stratejisi daha önemli hale gelir.
 
 Test seviyeleri:
 
-| Seviye | Ne icin? |
+| Seviye | Ne için? |
 | --- | --- |
 | Unit | Saf fonksiyon, service logic, validator. |
 | Integration | API route + DB/mock provider. |
-| E2E | Kritik kullanici akisi. |
+| E2E | Kritik kullanıcı akışı. |
 | Contract | API response, event schema, provider payload. |
-| Characterization | Legacy davranisi degistirmeden once sabitleme. |
+| Characterization | Legacy davranışı degistirmeden önce sabitleme. |
 
 LLM'e test yazdirirken:
 
@@ -455,12 +455,12 @@ LLM'e test yazdirirken:
 Implementation detail'a baglanmayan, davranisi test eden regression test yaz. Test mevcut bug'i fix oncesi yakalamali.
 ```
 
-Kotu test:
+Kötü test:
 
 - Sadece mock cagrildi mi diye bakar.
-- Gercek davranisi kilitlemez.
+- Gerçek davranışı kilitlemez.
 - Snapshot'i anlamsiz buyutur.
-- Test adinda davranis yazmaz.
+- Test adinda davranış yazmaz.
 
 ## Security ve privacy
 
@@ -469,9 +469,9 @@ Devam eden projede LLM'e verilen context bazen hassastir.
 Dikkat:
 
 - Secret, token, API key verme.
-- Kullanici PII loglarini maskele.
+- Kullanıcı PII loglarini maskele.
 - Auth/permission kodunda agent diff'ini daha sert review et.
-- SQL/query degisikliklerinde injection ve data leak dusun.
+- SQL/query değişikliklerinde injection ve data leak düşün.
 - Error response'larda stack trace veya internal bilgi sizmasin.
 - MCP tool'larini least privilege ayarla.
 
@@ -489,14 +489,14 @@ Olmasi gerekenler:
 
 - Ortak `AGENTS.md` / `CLAUDE.md`
 - AI ile PR acma standardi
-- Test kaniti zorunlulugu
-- Alakasiz refactor yasagi
-- Sensitive data kurallari
+- Test kanıtı zorunlulugu
+- Alakasız refactor yasagi
+- Sensitive data kuralları
 - Agent review checklist
 - CI required checks
 - Migration ve incident protokolu
 
-Ornek ekip kuralı:
+Örnek ekip kuralı:
 
 ```markdown
 AI ile uretilen her PR:
@@ -510,15 +510,15 @@ AI ile uretilen her PR:
 
 ## Anti-pattern'ler
 
-| Anti-pattern | Neden kotu? |
+| Anti-pattern | Neden kötü? |
 | --- | --- |
-| "Tum projeyi modernlestir" | Kapsam patlar, review imkansiz olur. |
-| Test fail iken devam etmek | Agent yanlis varsayimla ustune kod yazar. |
-| AI diff'ini okumadan merge | Hata hizli production'a gider. |
-| Her seyi prompt ile cozmek | Deterministik kalite kapisi yoktur. |
-| Context'e tum loglari atmak | Gizlilik ve dikkat problemi. |
-| Buyuk refactor + feature ayni PR | Davranis degisimi saklanir. |
-| "Calisti" deyip komut gostermemek | Kanit yoktur. |
+| "Tüm projeyi modernlestir" | Kapsam patlar, review imkansiz olur. |
+| Test fail iken devam etmek | Agent yanlışış varsayimla ustune kod yazar. |
+| AI diff'ini okumadan merge | Hata hızlı production'a gider. |
+| Her şeyi prompt ile çözmek | Deterministik kalite kapisi yoktur. |
+| Context'e tüm loglari atmak | Gizlilik ve dikkat problemi. |
+| Büyük refactor + feature aynı PR | Davranışış degisimi saklanir. |
+| "Çalıştı" deyip komut gostermemek | Kanıt yoktur. |
 
 ## Iyi prompt kutuphanesi
 
@@ -534,7 +534,7 @@ Bu task icin ilgili modulleri haritala. Kod yazma. Dosya, sorumluluk, test ve ri
 Bu degisiklik hangi API contract, DB schema, auth rule ve testleri etkileyebilir? Bilmedigin yerleri varsayma, "kontrol edilmeli" diye ayir.
 ```
 
-### Kucuk diff
+### Küçük diff
 
 ```text
 En kucuk davranis degisikligiyle uygula. Alakasiz refactor yapma. Yeni helper/abstraction eklemeden once neden gerekli oldugunu acikla.
@@ -585,19 +585,19 @@ Human review
   -> davranis, mimari, urun ve risk karari
 ```
 
-Bu sistemde LLM hiz verir, kaliteyi ise workflow tutar.
+Bu sistemde LLM hız verir, kaliteyi ise workflow tutar.
 
-## Kisa oz
+## Kısa oz
 
 Devam eden projede LLM kullanirken:
 
-- Once anla, sonra degistir.
-- Buyuk isi kucuk diff'lere bol.
+- Önce anla, sonra değiştir.
+- Büyük işi küçük diff'lere böl.
 - Mevcut pattern'i koru.
-- Test yoksa once davranisi sabitle.
+- Test yoksa önce davranışı sabitle.
 - Kanitsiz final kabul etme.
-- Agent review faydali ama tek basina yeterli degil.
-- Refactor ve feature'i ayni PR'a karistirma.
+- Agent review faydalı ama tek başına yeterli değil.
+- Refactor ve feature'i aynı PR'a karistirma.
 - Security/auth/data alanlarinda daha sert kontrol uygula.
-- Proje hafizasi ve ekip standardi olustur.
+- Proje hafizasi ve ekip standardi oluştur.
 

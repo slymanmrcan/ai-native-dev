@@ -1,21 +1,21 @@
 ---
-title: 11 - Agent ile Projeye Baslama
-description: Codex, Claude Code ve diger AI coding agent'lariyla yeni veya mevcut bir projeye baslama workflow'u.
+title: "11 - Agent ile Projeye Başlama"
+description: "Codex, Claude Code ve diğer AI coding agent'larıyla yeni veya mevcut bir projeye başlama workflow'u."
 ---
 
-Bu sayfa "AI agent'i actim, projeye nasil girerim?" sorusunun pratik cevabi. Arac Codex, Claude Code, Cursor, Windsurf veya baska bir agent olabilir; temel muhendislik akisi ayni kalir.
+Bu sayfa "AI agent'i actim, projeye nasıl girerim?" sorusunun pratik cevabı. Arac Codex, Claude Code, Cursor, Windsurf veya başka bir agent olabilir; temel mühendislik akışı aynı kalir.
 
 ## Temel prensip
 
-Agent'a ilk mesajda kod yazdirmaya calisma. Once projeyi tanit, kurallari netlestir, mevcut pattern'i okuttur, sonra kucuk bir hedef ver.
+Agent'a ilk mesajda kod yazdirmaya çalışma. Önce projeyi tanit, kuralları netlestir, mevcut pattern'i okuttur, sonra küçük bir hedef ver.
 
-Kotu baslangic:
+Kötü başlangıç:
 
 ```text
 Bu projeyi yap.
 ```
 
-Iyi baslangic:
+Iyi başlangıç:
 
 ```text
 Bu repoyu read-only incele. Framework'u, klasor yapisini, test komutlarini, lint/typecheck durumunu ve ana domain modellerini ozetle. Kod yazma. Sonra ilk degisiklik icin plan onerecegim.
@@ -23,25 +23,25 @@ Bu repoyu read-only incele. Framework'u, klasor yapisini, test komutlarini, lint
 
 ## Sifir proje vs mevcut proje
 
-| Durum | Oncelik |
+| Durum | Öncelik |
 | --- | --- |
-| Sifir proje | Stack, dosya yapisi, kalite komutlari ve coding conventions bastan kurulur. |
-| Mevcut proje | Var olan pattern'i bozmayacak sekilde analiz, kucuk diff ve test odakli ilerlenir. |
+| Sifir proje | Stack, dosya yapısı, kalite komutlari ve coding conventions bastan kurulur. |
+| Mevcut proje | Var olan pattern'i bozmayacak şekilde analiz, küçük diff ve test odakli ilerlenir. |
 
-Sifir projede agent'a daha cok mimari kurdurursun. Mevcut projede agent'a daha cok mevcut yapıya uyum saglatirsin.
+Sifir projede agent'a daha çok mimari kurdurursun. Mevcut projede agent'a daha çok mevcut yapıya uyum saglatirsin.
 
 ## Codex ile projeye baslama
 
-Codex tarafinda iyi workflow:
+Codex tarafında iyi workflow:
 
 1. Repoyu tarat.
-2. `AGENTS.md` veya proje talimatlarini olustur.
+2. `AGENTS.md` veya proje talimatlarini oluştur.
 3. Build/test/lint komutlarini netlestir.
-4. Ilk gorevi dar kapsamli ver.
-5. Degisiklikten sonra test calistir.
-6. Final cevapta dosya ve test kaniti iste.
+4. Ilk görevi dar kapsamlı ver.
+5. Degisiklikten sonra test çalıştır.
+6. Final cevapta dosya ve test kanıtı işte.
 
-Baslangic prompt'u:
+Başlangıç prompt'u:
 
 ```text
 Bu projeyi read-only incele. Bana su basliklarla ozet ver:
@@ -56,7 +56,7 @@ Bu projeyi read-only incele. Bana su basliklarla ozet ver:
 Kod degistirme. Sadece analiz yap.
 ```
 
-Sonra proje kurali yazdir:
+Sonra proje kurali yazdır:
 
 ```text
 Bu repo icin kisa bir AGENTS.md taslagi olustur. Icindeki bilgiler sadece bu repoda dogruladigin seyler olsun: build, test, lint, stil, dikkat edilecek alanlar. Genel tavsiye yazma.
@@ -78,15 +78,15 @@ Notlar:
 
 ## Claude Code ile projeye baslama
 
-Claude Code tarafinda benzer akış var ama Claude ekosistemindeki dosyalar farkli:
+Claude Code tarafında benzer akış var ama Claude ekosistemindeki dosyalar farklı:
 
 - `CLAUDE.md`: Proje talimatlari.
-- `.claude/skills/`: Ozel skill'ler.
+- `.claude/skills/`: Özel skill'ler.
 - `.claude/hooks/`: Hook script'leri.
-- `.claude/settings.json`: Hook ve bazi davranis ayarlari.
+- `.claude/settings.json`: Hook ve bazi davranış ayarlari.
 - `.claude/agents/`: Subagent tanimlari.
 
-Baslangic prompt'u:
+Başlangıç prompt'u:
 
 ```text
 Bu repoyu incele ve CLAUDE.md icin dogrulanmis proje talimatlari taslagi hazirla. Kod yazma. Build/test/lint komutlarini package.json ve repo dosyalarindan cikar. Varsayim yapma.
@@ -98,7 +98,7 @@ Sonra:
 CLAUDE.md taslagini uygula. Kisa tut. Sadece repo icin gerekli komutlar, stil kurallari ve dikkat edilmesi gereken alanlar olsun.
 ```
 
-Eger proje AI-native quality guard istiyorsa:
+Eğer proje AI-native quality guard istiyorsa:
 
 ```text
 .claude/skills/express-quality-guard/SKILL.md ve .claude/hooks/quality-gate.sh tasarla. Hook, lint/test/typecheck komutlarini calistirsin. Kod degisikliklerinden sonra kalite gecmeden final verme.
@@ -106,18 +106,18 @@ Eger proje AI-native quality guard istiyorsa:
 
 ## Cursor / Windsurf / IDE agent'lariyla baslama
 
-IDE agent'larinda agent dosya agacini ve acik editor context'ini daha kolay gorur. Bu avantaj ama ayni zamanda dikkat dagitabilir.
+IDE agent'larinda agent dosya agacini ve açık editor context'ini daha kolay görür. Bu avantaj ama aynı zamanda dikkat dagitabilir.
 
 Iyi akış:
 
-1. Ilgili dosyalari ac.
-2. Agent'a "tum projeyi degil, su dosyalari incele" de.
-3. Plan iste.
-4. Apply degisikliklerini kucuk tut.
+1. Ilgili dosyaları ac.
+2. Agent'a "tüm projeyi değil, su dosyaları incele" de.
+3. Plan işte.
+4. Apply degisikliklerini küçük tut.
 5. IDE diff view'da kontrol et.
-6. Terminal testlerini sen veya agent calistir.
+6. Terminal testlerini sen veya agent çalıştır.
 
-Baslangic prompt'u:
+Başlangıç prompt'u:
 
 ```text
 Acik dosyalari ve ilgili testleri incele. Mevcut pattern'i ozetle. Kod yazmadan once bu degisikligi en kucuk diff ile nasil yapacagini anlat.
@@ -125,7 +125,7 @@ Acik dosyalari ve ilgili testleri incele. Mevcut pattern'i ozetle. Kod yazmadan 
 
 ## Yeni proje baslatma workflow'u
 
-Sifirdan proje icin agent'a once urun degil iskelet kurdur:
+Sifirdan proje için agent'a önce urun değil iskelet kurdur:
 
 ```text
 Yeni bir Express TypeScript API iskeleti kuracagiz. Once dosya yapisi, package script'leri, test stratejisi ve kalite komutlari icin plan ver. Kod yazma.
@@ -158,7 +158,7 @@ Yeni projede ilk gun olmasi gerekenler:
 
 ## Mevcut projeye girme workflow'u
 
-Mevcut projede ilk is kod yazmak degil, harita cikarmak:
+Mevcut projede ilk iş kod yazmak değil, harita cikarmak:
 
 ```text
 Bu repoda authentication akisini haritala. Ilgili dosyalari, middleware'leri, testleri ve riskleri listele. Kod yazma.
@@ -174,8 +174,8 @@ Mevcut projede dikkat:
 
 - Var olan style korunur.
 - Gereksiz refactor yapilmaz.
-- Kucuk diff tercih edilir.
-- Test yoksa once characterization test dusunulur.
+- Küçük diff tercih edilir.
+- Test yoksa önce characterization test dusunulur.
 - Agent'in degistirdigi her dosya gerekcelendirilir.
 
 ## Ilk context paketi
@@ -203,9 +203,9 @@ Output:
   Degisen dosyalar ve calisan kontrollerle final ozet ver.
 ```
 
-Bu format aractan bagimsiz calisir.
+Bu format aractan bağımsız çalışır.
 
-## Proje talimat dosyasi nasil yazilir?
+## Proje talimat dosyasi nasıl yazilir?
 
 Iyi `AGENTS.md` / `CLAUDE.md`:
 
@@ -233,52 +233,52 @@ Iyi `AGENTS.md` / `CLAUDE.md`:
 - Degisen dosyalari listele.
 ```
 
-Kotu talimat dosyasi:
+Kötü talimat dosyasi:
 
 ```markdown
 Her zaman en iyi kodu yaz. Temiz ve guvenli olsun.
 ```
 
-Bu fazla genel; agent'a is yaptirmaz.
+Bu fazla genel; agent'a iş yaptirmaz.
 
-## Ilk gorev nasil verilir?
+## Ilk görev nasıl verilir?
 
-Ilk gorev kucuk olmali:
+Ilk görev küçük olmali:
 
 ```text
 Health endpoint'e response body olarak version alanini ekle. Mevcut pattern'e uy. Ilgili test varsa guncelle, yoksa minimal test ekle. Sonunda lint ve ilgili testi calistir.
 ```
 
-Ilk gorev icin kotu hedef:
+Ilk görev için kötü hedef:
 
 ```text
 Auth sistemini komple modernize et.
 ```
 
-Once agent'in repo ile nasil calistigini, testlerin nasil kostugunu ve diff kalitesini gormek gerekir.
+Önce agent'in repo ile nasıl çalıştığını, testlerin nasıl kostugunu ve diff kalitesini görmek gerekir.
 
-## Agent ile calisirken kontrol noktaları
+## Agent ile çalışırken kontrol noktaları
 
-Her ciddi is icin su noktalarda dur:
+Her ciddi iş için su noktalarda dur:
 
-1. Analiz dogru mu?
+1. Analiz doğru mu?
 2. Plan fazla genis mi?
 3. Diff gereksiz dosya degistirdi mi?
-4. Test davranisi kilitliyor mu?
+4. Test davranışı kilitliyor mu?
 5. Lint/typecheck gecti mi?
-6. Final cevap kanit iceriyor mu?
+6. Final cevap kanıt iceriyor mu?
 
-## Hangi araci secmeli?
+## Hangi aracı seçmeli?
 
-| Arac tipi | Daha iyi oldugu yer |
+| Arac tipi | Daha iyi olduğu yer |
 | --- | --- |
-| Codex | Repo icinde kod degisikligi, test/debug, uzun sureli coding agent workflow'u. |
+| Codex | Repo içinde kod değişikliği, test/debug, uzun sureli coding agent workflow'u. |
 | Claude Code | Terminal tabanli agent, Claude ekosistemi, hooks/skills/subagents ile kalite guard. |
-| Cursor/Windsurf | IDE icinde hizli iterasyon, acik dosya context'i, lokal edit deneyimi. |
-| ChatGPT/Claude web | Mimari dusunme, alternatif cozum, dokuman taslagi, kod parcasi analizi. |
-| MCP server | Agent'i GitHub, DB, docs, Figma, internal API gibi kaynaklara standart baglama. |
+| Cursor/Windsurf | IDE içinde hızlı iterasyon, açık dosya context'i, lokal edit deneyimi. |
+| ChatGPT/Claude web | Mimari düşünme, alternatif çözüm, doküman taslağı, kod parçası analizi. |
+| MCP server | Agent'i GitHub, DB, docs, Figma, internal API gibi kaynaklara standart bağlama. |
 
-En iyi yaklasim genelde tek arac degil, workflow:
+En iyi yaklasim genelde tek arac değil, workflow:
 
 ```text
 Planlama: chat veya agent read-only analiz
@@ -287,14 +287,14 @@ Kalite: test/lint/typecheck/hook/CI
 Review: agent review + insan davranis review'u
 ```
 
-## Kisa oz
+## Kısa oz
 
-Bir projeye agent ile baslarken:
+Bir projeye agent ile başlarken:
 
-- Ilk is kod yazmak degil, repo haritasi cikarmak.
-- Proje talimat dosyasi olustur.
-- Ilk gorevi kucuk tut.
+- Ilk iş kod yazmak değil, repo haritasi cikarmak.
+- Proje talimat dosyasi oluştur.
+- Ilk görevi küçük tut.
 - Context'i temiz ve sinirli ver.
-- Her diff icin test/lint/typecheck kaniti iste.
-- Claude tarafinda skills/hooks, Codex tarafinda AGENTS.md ve repo workflow'u ile kaliteyi sistemlestir.
+- Her diff için test/lint/typecheck kanıtı işte.
+- Claude tarafında skills/hooks, Codex tarafında AGENTS.md ve repo workflow'u ile kaliteyi sistemleştir.
 

@@ -1,21 +1,21 @@
 ---
-title: "18 - Prompting: Claude, Codex ve Diger Modeller"
-description: Claude, Codex, Qwen, DeepSeek, Gemini ve diger LLM/agent sistemlerinde etkili prompt yazma, task framing ve dogrulama yaklasimi.
+title: "18 - Prompting: Claude, Codex ve Diğer Modeller"
+description: "Claude, Codex, Qwen, DeepSeek, Gemini ve diğer LLM/agent sistemlerinde etkili prompt yazma, task framing ve doğrulama yaklaşımı."
 ---
 
-Prompt, modele "ne istedigini" soylemekten ibaret degil. AI-native gelistirmede prompt; hedef, baglam, sinir, cikti formati, tool kullanim beklentisi ve dogrulama kriterini birlikte vermektir.
+Prompt, modele "ne istedigini" soylemekten ibaret değil. AI-native geliştirmede prompt; hedef, bağlam, sinir, çıktı formati, tool kullanım beklentisi ve doğrulama kriterini birlikte vermektir.
 
-Prompt'u sisirmeden context'i verimli kullanmak icin [Context Hijyeni ve Maliyet](./19-context-hijyeni-maliyet/) sayfasini da oku.
+Prompt'u sisirmeden context'i verimli kullanmak için [Context Hijyeni ve Maliyet](./19-context-hijyeni-maliyet/) sayfasını da oku.
 
-Kisa formul:
+Kısa formul:
 
 ```text
 Hedef + Context + Sinirlar + Beklenen cikti + Dogrulama
 ```
 
-## Kotu prompt vs iyi prompt
+## Kötü prompt vs iyi prompt
 
-Kotu:
+Kötü:
 
 ```text
 Bu kodu duzelt.
@@ -31,12 +31,12 @@ Fark:
 
 - Hedef belli.
 - Etki alani belli.
-- Once analiz isteniyor.
+- Önce analiz isteniyor.
 - Gereksiz refactor yasak.
 - Test bekleniyor.
-- Final kanit bekleniyor.
+- Final kanıt bekleniyor.
 
-## Prompt'un 5 parcasi
+## Prompt'un 5 parçası
 
 ### 1. Hedef
 
@@ -67,7 +67,7 @@ Ne yapmamali?
 Gereksiz refactor yapma. Public response shape'i degistirme. Sadece auth route ve ilgili testlere dokun.
 ```
 
-### 4. Cikti formati
+### 4. Çıktı formati
 
 Ne dondursun?
 
@@ -75,9 +75,9 @@ Ne dondursun?
 Once 5 maddelik plan ver. Implementasyondan sonra finalde degisen dosyalari, calisan komutlari ve kalan riski listele.
 ```
 
-### 5. Dogrulama
+### 5. Doğrulama
 
-Nasil kanitlayacak?
+Nasıl kanitlayacak?
 
 ```text
 npm run lint --if-present
@@ -109,7 +109,7 @@ Cikti:
 4. Kalici fix icin test onerisi
 ```
 
-Burada modelden implementasyon degil dusunce ve plan aliyoruz.
+Burada modelden implementasyon değil dusunce ve plan aliyoruz.
 
 ## Coding agent prompt'u
 
@@ -143,9 +143,9 @@ Plani uygula. Sadece planladigin dosyalari degistir. Var olan money helper'i kul
 
 ## Claude / Claude Code prompting
 
-Claude genelde uzun talimatlari ve yazili gerekcelendirmeyi iyi takip eder. Claude Code'da prompt, `CLAUDE.md`, skills ve hooks ile birlikte dusunulur.
+Claude genelde uzun talimatlari ve yazılı gerekcelendirmeyi iyi takip eder. Claude Code'da prompt, `CLAUDE.md`, skills ve hooks ile birlikte dusunulur.
 
-Claude Code icin iyi prompt:
+Claude Code için iyi prompt:
 
 ```text
 Bu Express API degisikligini uygula. Once mevcut validation ve error handling pattern'ini oku. Kod yazmadan once plan ver.
@@ -172,7 +172,7 @@ Claude Code'da daha iyi seviye:
 - Hook ile test/lint zorunlulugu.
 - Subagent ile review/debug ayrimi.
 
-Yani her seyi tek prompt'a yigmak yerine:
+Yani her şeyi tek prompt'a yigmak yerine:
 
 ```text
 CLAUDE.md = repo kurallari
@@ -183,7 +183,7 @@ Prompt = bu task'in hedefi
 
 ## Codex prompting
 
-Codex tarafinda prompt daha cok "muhendislik gorevi + dosya/scope + verification" formatinda calismali.
+Codex tarafında prompt daha çok "mühendislik görevi + dosya/scope + verification" formatinda calismali.
 
 Iyi Codex prompt:
 
@@ -211,7 +211,7 @@ Finalde:
 - kalan risk
 ```
 
-Codex icin `AGENTS.md` varsa prompt daha kisa olabilir:
+Codex için `AGENTS.md` varsa prompt daha kısa olabilir:
 
 ```text
 AGENTS.md kurallarina uyarak users email validation bug'ini en kucuk diff ile duzelt. Once plan ver, sonra test kanitiyla finalle.
@@ -225,18 +225,18 @@ Use $express-api-quality-guard to review this Express API change and run the rel
 
 ## Qwen / DeepSeek / open-weight modellerde prompting
 
-Qwen, DeepSeek, Llama, Mistral gibi open veya API-compatible modellerde prompt daha explicit olmali. Bazi modeller tool use veya instruction takipte frontier modellere gore daha hassas olabilir.
+Qwen, DeepSeek, Llama, Mistral gibi open veya API-compatible modellerde prompt daha explicit olmali. Bazi modeller tool use veya instruction takipte frontier modellere göre daha hassas olabilir.
 
 Iyi pratik:
 
-- Cikti formatini net ver.
+- Çıktı formatini net ver.
 - Uzun belirsiz talimat yerine maddeler kullan.
-- "Bilmiyorsan varsayim diye ayir" de.
+- "Bilmiyorsan varsayim diye ayır" de.
 - Tool schema ve JSON formatini net ver.
-- Multi-step islerde once plan, sonra uygulama iste.
-- Daha kucuk context ver, alakasiz dosya/log yigma.
+- Multi-step islerde önce plan, sonra uygulama işte.
+- Daha küçük context ver, alakasız dosya/log yigma.
 
-Ornek:
+Örnek:
 
 ```text
 Task: Review this API diff.
@@ -265,18 +265,18 @@ Output JSON:
 }
 ```
 
-Open-weight modellerde ozellikle:
+Open-weight modellerde özellikle:
 
-- Prompt template runtime'a gore degisebilir.
-- Thinking/non-thinking mod varsa task'a uygun sec.
-- JSON cikti istiyorsan schema basit tut.
+- Prompt template runtime'a göre değişebilir.
+- Thinking/non-thinking mod varsa task'a uygun seç.
+- JSON çıktı istiyorsan schema basit tut.
 - Tool call'u uygulama katmaninda validasyondan gecir.
 
 ## Gemini prompting
 
-Gemini tarafinda uzun context ve multimodal input guclu olabilir. Ama uzun context verirken gorev odakli isaretleme yap.
+Gemini tarafında uzun context ve multimodal input güçlü olabilir. Ama uzun context verirken görev odakli isaretleme yap.
 
-Ornek:
+Örnek:
 
 ```text
 Bu tasarim screenshot'i ve component kodunu karsilastir.
@@ -291,7 +291,7 @@ Kod yazmadan once bulgulari tablo halinde ver.
 Sonra sadece component CSS'inde gerekli minimal degisikligi oner.
 ```
 
-Uzun dokuman verirken:
+Uzun doküman verirken:
 
 ```text
 Sadece "API authentication" ve "rate limits" bolumlerini kullan. Diger bolumleri karar verirken kullanma.
@@ -319,7 +319,7 @@ Once 5 maddelik plan ver. Ben onaylamadan kod degistirme.
 
 Ne zaman?
 
-- Buyuk refactor
+- Büyük refactor
 - Migration
 - Production etkisi
 
@@ -366,7 +366,7 @@ Ne zaman?
 - Mimari karar
 - Teknik borc
 
-## Tool/function calling icin prompt
+## Tool/function calling için prompt
 
 Tool kullanan agent'a:
 
@@ -399,27 +399,27 @@ Bu cevabi kaynaklara gore denetle. Her iddia icin kaynak var mi yok mu isaretle.
 
 ## Prompt debug checklist
 
-Model kotu cevap veriyorsa once sunlara bak:
+Model kötü cevap veriyorsa önce sunlara bak:
 
-| Problem | Muhtemel sebep | Cozum |
+| Problem | Muhtemel sebep | Çözüm |
 | --- | --- | --- |
-| Alakasiz kod degistirdi | Scope belirsiz | Dosya/modul siniri ver. |
-| Test calistirmadi | Verification istenmedi | Finalden once komutlari zorunlu yaz. |
-| Uydurdu | Kaynak/context eksik | Read-only analiz ve kaynak iste. |
-| Cok genel cevap verdi | Output formati yok | Basliklar veya JSON schema ver. |
+| Alakasız kod degistirdi | Scope belirsiz | Dosya/modul siniri ver. |
+| Test calistirmadi | Verification istenmedi | Finalden önce komutlari zorunlu yaz. |
+| Uydurdu | Kaynak/context eksik | Read-only analiz ve kaynak işte. |
+| Çok genel cevap verdi | Output formati yok | Basliklar veya JSON schema ver. |
 | Fazla refactor yapti | "Clean code" gibi belirsiz hedef | "Gereksiz refactor yok, smallest diff" de. |
-| Tool'u yanlis kullandi | Tool amaci belirsiz | Tool selection kriteri ve parametre kurali yaz. |
+| Tool'u yanlışış kullandi | Tool amaci belirsiz | Tool selection kriteri ve parametre kurali yaz. |
 
-## Provider'a gore kisa notlar
+## Provider'a göre kısa notlar
 
 | Sistem | Prompt tarzi |
 | --- | --- |
 | Claude / Claude Code | Uzun talimat, plan, reasoning ve proje kurallarini iyi takip eder; `CLAUDE.md`, skill, hook ile tamamla. |
-| Codex | Repo task'i, dosya kapsamı, diff, test ve final kanit formatini net ver; `AGENTS.md` ve skills ile destekle. |
+| Codex | Repo task'i, dosya kapsamı, diff, test ve final kanıt formatini net ver; `AGENTS.md` ve skills ile destekle. |
 | Qwen / DeepSeek | Daha explicit, maddeli ve schema odakli prompt yaz; output formatini netlestir. |
-| Gemini | Uzun/multimodal context'te ilgili bolumleri isaretle; cok context veriyorsan gorev odagini koru. |
+| Gemini | Uzun/multimodal context'te ilgili bolumleri isaretle; çok context veriyorsan görev odagini koru. |
 | Mistral / Codestral | Coding/FIM ve agent task'inda dosya kapsamı ve beklenen patch formatini net ver. |
-| Llama/open-weight | Runtime prompt template ve model varyantina dikkat et; daha kucuk, net, validate edilebilir promptlar kullan. |
+| Llama/open-weight | Runtime prompt template ve model varyantina dikkat et; daha küçük, net, validate edilebilir promptlar kullan. |
 
 ## Kopyalanabilir coding prompt template
 
@@ -453,11 +453,11 @@ Final:
   - Kalan riskler veya calistirilamayan kontroller
 ```
 
-## Kisa oz
+## Kısa oz
 
-- Prompt = hedef + context + sinir + output + dogrulama.
+- Prompt = hedef + context + sinir + output + doğrulama.
 - Coding agent'a "hata var mi" deme; spesifik risk alanlari ver.
-- Mevcut projede once read-only analiz, sonra plan, sonra small diff.
+- Mevcut projede önce read-only analiz, sonra plan, sonra small diff.
 - Claude/Codex gibi agent araclarinda prompt'u repo talimati, skill ve hook ile destekle.
 - Qwen/DeepSeek/open-weight modellerde daha explicit ve schema odakli ol.
-- Finalde her zaman kanit iste: dosya, komut, test, risk.
+- Finalde her zaman kanıt işte: dosya, komut, test, risk.
