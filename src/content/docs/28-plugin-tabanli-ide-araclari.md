@@ -129,8 +129,8 @@ Bu sadece kurulum önerisidir; güvenlik ve veri politikası yine org seviyesind
 
 ## Bağlantılar
 
-- [IDE-First Araçlar](./24-ide-first-araclari/)
-- [Vendor IDE Araçları](./27-vendor-ide-araclari/)
-- [Gemini ve Gemma Ekosistemi](./21-gemini-gemma-ekosistemi/)
-- [Tool Rulesets ve Config Folderları](./20-tool-rulesets-config-folders/)
-- [CI/CD & Git Entegrasyonu](./33-ci-cd-git-entegrasyonu/)
+- [IDE-First Araçlar](/24-ide-first-araclari/)
+- [Vendor IDE Araçları](/27-vendor-ide-araclari/)
+- [Gemini ve Gemma Ekosistemi](/21-gemini-gemma-ekosistemi/)
+- [Tool Rulesets ve Config Folderları](/20-tool-rulesets-config-folders/)
+- [CI/CD & Git Entegrasyonu](/33-ci-cd-git-entegrasyonu/)

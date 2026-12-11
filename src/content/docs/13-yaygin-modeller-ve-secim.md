@@ -120,7 +120,7 @@ Yuksek hacimli basit agent task:
 
 Gemini tarafında güçlü taraflar genelde multimodalite, uzun context ve Google Cloud/Vertex AI entegrasyonudur.
 
-Google ekosisteminin tam haritasi için [Gemini ve Gemma Ekosistemi](./21-gemini-gemma-ekosistemi/) sayfasına bak.
+Google ekosisteminin tam haritasi için [Gemini ve Gemma Ekosistemi](/21-gemini-gemma-ekosistemi/) sayfasına bak.
 
 Resmi Google docs snapshot'ina göre:
 

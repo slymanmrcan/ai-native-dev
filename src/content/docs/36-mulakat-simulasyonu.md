@@ -3,7 +3,7 @@ title: "36 - Mülakat Simülasyonu"
 description: "30 dakikada 5 AI-native geliştirme senaryosu, süreli cevap akışı ve puanlama rubric'i."
 ---
 
-Bu sayfa, [Soru Cevap Pratik Seti](./15-soru-cevap-pratik-seti/) içeriğini süreli bir mülakat provası haline getirir. Amaç ezber cevap üretmek değil; kısa sürede kapsam, risk, workflow ve doğrulama konuşabilmektir.
+Bu sayfa, [Soru Cevap Pratik Seti](/15-soru-cevap-pratik-seti/) içeriğini süreli bir mülakat provası haline getirir. Amaç ezber cevap üretmek değil; kısa sürede kapsam, risk, workflow ve doğrulama konuşabilmektir.
 
 ## 30 dakikalık akış
 
@@ -150,8 +150,8 @@ Her cevabı şu sırayla kur:
 
 ## İlgili pratik
 
-- [Soru Cevap Pratik Seti](./15-soru-cevap-pratik-seti/)
-- [Senaryo Cevap Şablonları](./06-senaryo-cevap-sablonlari/)
-- [LLM Eval & Testing Pipeline](./29-llm-eval-testing/)
-- [Production Guardrails](./31-production-guardrails/)
+- [Soru Cevap Pratik Seti](/15-soru-cevap-pratik-seti/)
+- [Senaryo Cevap Şablonları](/06-senaryo-cevap-sablonlari/)
+- [LLM Eval & Testing Pipeline](/29-llm-eval-testing/)
+- [Production Guardrails](/31-production-guardrails/)
 

@@ -253,7 +253,7 @@ Routing sonrası kalite düşüyorsa ucuzlamış ama kötüleşmiş sistem üret
 
 ## Bağlantılar
 
-- [Production Guardrails](./31-production-guardrails/)
-- [Observability & Tracing](./32-observability-tracing/)
-- [LLM Eval & Testing Pipeline](./29-llm-eval-testing/)
-- [Context Hijyeni ve Maliyet](./19-context-hijyeni-maliyet/)
+- [Production Guardrails](/31-production-guardrails/)
+- [Observability & Tracing](/32-observability-tracing/)
+- [LLM Eval & Testing Pipeline](/29-llm-eval-testing/)
+- [Context Hijyeni ve Maliyet](/19-context-hijyeni-maliyet/)

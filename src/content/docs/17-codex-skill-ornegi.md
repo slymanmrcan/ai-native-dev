@@ -9,7 +9,7 @@ Bu sayfa Codex tarafında skill'in pratikte nasıl göründüğünü gösterir. 
 examples/codex-skills/express-api-quality-guard/
 ```
 
-Skill'i hangi prompt'la cagiracagini ve diğer modellerde prompt farklarini görmek için [Prompting: Claude, Codex ve Diğer Modeller](./18-prompting-agent-ai/) sayfasına bak.
+Skill'i hangi prompt'la cagiracagini ve diğer modellerde prompt farklarini görmek için [Prompting: Claude, Codex ve Diğer Modeller](/18-prompting-agent-ai/) sayfasına bak.
 
 ## Skill nedir?
 

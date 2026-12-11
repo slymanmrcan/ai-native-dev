@@ -193,5 +193,5 @@ Kısa ve güçlü açıklama:
 
 ## Bağlantılar
 
-- [CI/CD & Git Entegrasyonu](./33-ci-cd-git-entegrasyonu/)
-- [LLM Eval & Testing Pipeline](./29-llm-eval-testing/)
+- [CI/CD & Git Entegrasyonu](/33-ci-cd-git-entegrasyonu/)
+- [LLM Eval & Testing Pipeline](/29-llm-eval-testing/)

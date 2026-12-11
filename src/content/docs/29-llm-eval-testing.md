@@ -5,7 +5,7 @@ description: "LLM davranışını golden set, metrik, CI ve dashboard ile ölçm
 
 Bu sayfa, "prompt daha iyi hissettiriyor mu?" yerine "gerçekten daha iyi mi?" sorusunu ölçmek için yazıldı. Eval yoksa model, prompt ve tool değişimi çoğu zaman hissiyata kalır.
 
-Eval ve güvenlik birlikte düşünülürse daha iyi çalışır. Güvenlik için [LLM Güvenliği & OWASP Top 10](./30-llm-guvenlik-owasp/) sayfasına da bak.
+Eval ve güvenlik birlikte düşünülürse daha iyi çalışır. Güvenlik için [LLM Güvenliği & OWASP Top 10](/30-llm-guvenlik-owasp/) sayfasına da bak.
 
 ## Neden eval gerekir?
 
@@ -212,8 +212,8 @@ Judge tek başına kapı olmamalı. Deterministik test, schema validation ve ins
 
 ## Bağlantılar
 
-- [LLM Nasıl Çalışır ve Eğitilir?](./09-llm-calisma-egitim/)
-- [Quality Guard Playbook](./05-quality-guard-playbook/)
-- [LLM Güvenliği & OWASP Top 10](./30-llm-guvenlik-owasp/)
-- [Production Guardrails](./31-production-guardrails/)
+- [LLM Nasıl Çalışır ve Eğitilir?](/09-llm-calisma-egitim/)
+- [Quality Guard Playbook](/05-quality-guard-playbook/)
+- [LLM Güvenliği & OWASP Top 10](/30-llm-guvenlik-owasp/)
+- [Production Guardrails](/31-production-guardrails/)
 - Boilerplate eval örneği: `examples/ai-native-boilerplate/evals/golden-set.json`

@@ -5,7 +5,7 @@ description: "Token, transformer, pretraining, post-training, inference, context
 
 Bu sayfa LLM'leri "sihirli cevap makinesi" gibi değil, eğitilen ve cagrilirken belirli mekaniklerle çalışan sistemler gibi anlamak için.
 
-Context window, token maliyeti ve sohbetin sismemesi pratikleri için ayrıca [Context Hijyeni ve Maliyet](./19-context-hijyeni-maliyet/) sayfasına bak.
+Context window, token maliyeti ve sohbetin sismemesi pratikleri için ayrıca [Context Hijyeni ve Maliyet](/19-context-hijyeni-maliyet/) sayfasına bak.
 
 Iki seviye var:
 
@@ -819,6 +819,6 @@ Kritik cumle:
 
 ## İlgili pratik
 
-- [LLM Eval & Testing Pipeline](./29-llm-eval-testing/)
-- [Framework Haritası](./35-framework-haritasi/)
-- [Mülakat Simülasyonu](./36-mulakat-simulasyonu/)
+- [LLM Eval & Testing Pipeline](/29-llm-eval-testing/)
+- [Framework Haritası](/35-framework-haritasi/)
+- [Mülakat Simülasyonu](/36-mulakat-simulasyonu/)

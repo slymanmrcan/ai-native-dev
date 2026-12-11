@@ -5,7 +5,7 @@ description: "Claude, Codex, Qwen, DeepSeek, Gemini ve diğer LLM/agent sistemle
 
 Prompt, modele "ne istedigini" soylemekten ibaret değil. AI-native geliştirmede prompt; hedef, bağlam, sinir, çıktı formati, tool kullanım beklentisi ve doğrulama kriterini birlikte vermektir.
 
-Prompt'u sisirmeden context'i verimli kullanmak için [Context Hijyeni ve Maliyet](./19-context-hijyeni-maliyet/) sayfasını da oku.
+Prompt'u sisirmeden context'i verimli kullanmak için [Context Hijyeni ve Maliyet](/19-context-hijyeni-maliyet/) sayfasını da oku.
 
 Kısa formul:
 

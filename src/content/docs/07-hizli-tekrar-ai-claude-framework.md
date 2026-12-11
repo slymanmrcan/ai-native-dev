@@ -7,7 +7,7 @@ Bu sayfa çoktan seçmeli test öncesi hızlı kavram tekrari icindir.
 
 ## AI temelleri
 
-Detaylı mekanik için önce [LLM Nasıl Çalışır ve Eğitilir?](./09-llm-calisma-egitim/) sayfasını oku. Burasi sadece hızlı tekrar.
+Detaylı mekanik için önce [LLM Nasıl Çalışır ve Eğitilir?](/09-llm-calisma-egitim/) sayfasını oku. Burasi sadece hızlı tekrar.
 
 ### LLM
 
@@ -57,7 +57,7 @@ AI sisteminin performansini ölçmek için test seti ve kriterler. AI-native eki
 
 ## Claude model ailesi
 
-OpenAI, Claude, Gemini, Mistral, Cohere, DeepSeek ve Llama tarafını daha genis karşılaştırmak için [Yaygin Modeller ve Model Seçimi](./13-yaygin-modeller-ve-secim/) sayfasına bak.
+OpenAI, Claude, Gemini, Mistral, Cohere, DeepSeek ve Llama tarafını daha genis karşılaştırmak için [Yaygin Modeller ve Model Seçimi](/13-yaygin-modeller-ve-secim/) sayfasına bak.
 
 Claude model isimleri zamanla değişebilir; resmi dokümanda model seçimi genel olarak kapasite, hız ve maliyet dengesiyle anlatilir.
 
@@ -134,7 +134,7 @@ Yaniti:
 
 ## Agent mimarisi hızlı tekrar
 
-AI-native developer iş akışı için detaylı sayfa: [AI-Native Developer Nedir?](./10-ai-native-developer/)
+AI-native developer iş akışı için detaylı sayfa: [AI-Native Developer Nedir?](/10-ai-native-developer/)
 
 Basit agent loop:
 

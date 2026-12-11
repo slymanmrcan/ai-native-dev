@@ -191,7 +191,7 @@ Claude için pratik ayrım:
 
 Gemini CLI context dosyasi:
 
-Gemini CLI, Code Assist, AI Studio ve Gemma ayrimi için [Gemini ve Gemma Ekosistemi](./21-gemini-gemma-ekosistemi/) sayfasına bak.
+Gemini CLI, Code Assist, AI Studio ve Gemma ayrimi için [Gemini ve Gemma Ekosistemi](/21-gemini-gemma-ekosistemi/) sayfasına bak.
 
 ```text
 GEMINI.md
@@ -419,6 +419,6 @@ Commit edilmez:
 
 ## İlgili pratik
 
-- [AI-Native Developer](./10-ai-native-developer/)
-- [CI/CD & Git Entegrasyonu](./33-ci-cd-git-entegrasyonu/)
+- [AI-Native Developer](/10-ai-native-developer/)
+- [CI/CD & Git Entegrasyonu](/33-ci-cd-git-entegrasyonu/)
 - Boilerplate başlangıç klasörü: `examples/ai-native-boilerplate/`

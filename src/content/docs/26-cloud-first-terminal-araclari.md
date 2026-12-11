@@ -134,8 +134,8 @@ Yani local ve cloud rakip değil; doğru bölündüğünde birbirini tamamlar.
 
 ## Bağlantılar
 
-- [Terminal Agent Araçları](./23-terminal-agent-araclari/)
-- [Local Terminal Araçları](./25-local-terminal-araclari/)
-- [OpenAI/Codex Karşılıkları](./03-openai-codex-karsiliklari/)
-- [CI/CD & Git Entegrasyonu](./33-ci-cd-git-entegrasyonu/)
-- [Production Guardrails](./31-production-guardrails/)
+- [Terminal Agent Araçları](/23-terminal-agent-araclari/)
+- [Local Terminal Araçları](/25-local-terminal-araclari/)
+- [OpenAI/Codex Karşılıkları](/03-openai-codex-karsiliklari/)
+- [CI/CD & Git Entegrasyonu](/33-ci-cd-git-entegrasyonu/)
+- [Production Guardrails](/31-production-guardrails/)

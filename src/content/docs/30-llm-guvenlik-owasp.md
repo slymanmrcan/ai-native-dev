@@ -5,7 +5,7 @@ description: "Prompt injection, data leakage, tool abuse, sandbox, least privile
 
 Bu sayfa AI-native sistemlerde güvenlik risklerini, OWASP LLM Top 10 çerçevesini ve bunlara karşı kurabileceğin savunma katmanlarını toplar. Eval ile birlikte düşünmek gerekir; kalite ve güvenlik ayrı değil, aynı akışın parçalarıdır.
 
-Eval tarafı için [LLM Eval & Testing Pipeline](./29-llm-eval-testing/) sayfasına da bak.
+Eval tarafı için [LLM Eval & Testing Pipeline](/29-llm-eval-testing/) sayfasına da bak.
 
 ## Neden farklı?
 
@@ -187,8 +187,8 @@ export async function safeTool(input: unknown) {
 
 ## Bağlantılar
 
-- [Hazır MCP ve Skills Ekosistemi](./14-hazir-mcp-skills-ekosistemi/)
-- [Context Hijyeni ve Maliyet](./19-context-hijyeni-maliyet/)
-- [LLM Eval & Testing Pipeline](./29-llm-eval-testing/)
-- [MCP Tool Yazma](./04-mcp-tool-yazma/)
-- [Production Guardrails](./31-production-guardrails/)
+- [Hazır MCP ve Skills Ekosistemi](/14-hazir-mcp-skills-ekosistemi/)
+- [Context Hijyeni ve Maliyet](/19-context-hijyeni-maliyet/)
+- [LLM Eval & Testing Pipeline](/29-llm-eval-testing/)
+- [MCP Tool Yazma](/04-mcp-tool-yazma/)
+- [Production Guardrails](/31-production-guardrails/)

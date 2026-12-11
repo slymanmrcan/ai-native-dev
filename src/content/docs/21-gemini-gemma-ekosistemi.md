@@ -445,9 +445,9 @@ Gemini 3 Pro ve sonrasi için Google migration docs temperature default degerini
 - Gemma: open-weight model ailesi, local/self-host/fine-tune.
 - Gemini Nano: Android/on-device Gemini yolu.
 
-Eğer Gemini CLI veya benzer bir agent aracı için local MCP kullanıyorsan, bir sonraki adım çoğu zaman bu tool'u remote erişime açmak olur. O noktada [MCP Server Host Etme](./22-mcp-server-hosting/) sayfasındaki Streamable HTTP ve deploy notları devreye girer.
+Eğer Gemini CLI veya benzer bir agent aracı için local MCP kullanıyorsan, bir sonraki adım çoğu zaman bu tool'u remote erişime açmak olur. O noktada [MCP Server Host Etme](/22-mcp-server-hosting/) sayfasındaki Streamable HTTP ve deploy notları devreye girer.
 
-Terminalde çalışan agent araçlarının daha geniş kıyasını istiyorsan [Terminal Agent Araçları](./23-terminal-agent-araclari/) sayfasına geç. Editör merkezli araçlar için ise [IDE-First Araçlar](./24-ide-first-araclari/) sayfasına bak.
+Terminalde çalışan agent araçlarının daha geniş kıyasını istiyorsan [Terminal Agent Araçları](/23-terminal-agent-araclari/) sayfasına geç. Editör merkezli araçlar için ise [IDE-First Araçlar](/24-ide-first-araclari/) sayfasına bak.
 
 ## Kaynaklar
 

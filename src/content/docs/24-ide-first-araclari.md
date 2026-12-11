@@ -7,8 +7,8 @@ IDE-first araçlarda ana yüzey editördür. Agent chat, autocomplete, diff view
 
 Bu sayfa iki alt sınıfa giriş yapar:
 
-- [Vendor IDE araçları](./27-vendor-ide-araclari/)
-- [Plugin tabanlı IDE araçları](./28-plugin-tabanli-ide-araclari/)
+- [Vendor IDE araçları](/27-vendor-ide-araclari/)
+- [Plugin tabanlı IDE araçları](/28-plugin-tabanli-ide-araclari/)
 
 ## Zihinsel model
 
@@ -60,7 +60,7 @@ IDE agent'larda en kritik konu hangi dosyanın context'e girdiğidir. İyi kurul
 - Kural dosyaları repo içinde tutulur.
 - Agent'a "bu dosyaları oku, şunlara dokunma" net söylenir.
 
-Bu konu [Context Hijyeni ve Maliyet](./19-context-hijyeni-maliyet/) ve [Tool Rulesets ve Config Folderları](./20-tool-rulesets-config-folders/) sayfalarıyla birlikte okunmalı.
+Bu konu [Context Hijyeni ve Maliyet](/19-context-hijyeni-maliyet/) ve [Tool Rulesets ve Config Folderları](/20-tool-rulesets-config-folders/) sayfalarıyla birlikte okunmalı.
 
 ## IDE-first prompt örneği
 
@@ -92,14 +92,14 @@ IDE agent için prompt kısa olabilir ama sınırlar kısa olmamalı. En çok ha
 
 ## Okuma sırası
 
-1. Editörün kendisini değiştirmeyi göze alıyorsan [Vendor IDE Araçları](./27-vendor-ide-araclari/) sayfasına geç.
-2. Mevcut IDE üzerinde kalmak istiyorsan [Plugin Tabanlı IDE Araçları](./28-plugin-tabanli-ide-araclari/) sayfasını oku.
-3. Repo kuralları ve tool-specific dosyalar için [Tool Rulesets ve Config Folderları](./20-tool-rulesets-config-folders/) sayfasına dön.
+1. Editörün kendisini değiştirmeyi göze alıyorsan [Vendor IDE Araçları](/27-vendor-ide-araclari/) sayfasına geç.
+2. Mevcut IDE üzerinde kalmak istiyorsan [Plugin Tabanlı IDE Araçları](/28-plugin-tabanli-ide-araclari/) sayfasını oku.
+3. Repo kuralları ve tool-specific dosyalar için [Tool Rulesets ve Config Folderları](/20-tool-rulesets-config-folders/) sayfasına dön.
 
 ## Bağlantılar
 
-- [Terminal Agent Araçları](./23-terminal-agent-araclari/)
-- [Vendor IDE Araçları](./27-vendor-ide-araclari/)
-- [Plugin Tabanlı IDE Araçları](./28-plugin-tabanli-ide-araclari/)
-- [Gemini ve Gemma Ekosistemi](./21-gemini-gemma-ekosistemi/)
-- [Prompting: Claude, Codex ve Diğer Modeller](./18-prompting-agent-ai/)
+- [Terminal Agent Araçları](/23-terminal-agent-araclari/)
+- [Vendor IDE Araçları](/27-vendor-ide-araclari/)
+- [Plugin Tabanlı IDE Araçları](/28-plugin-tabanli-ide-araclari/)
+- [Gemini ve Gemma Ekosistemi](/21-gemini-gemma-ekosistemi/)
+- [Prompting: Claude, Codex ve Diğer Modeller](/18-prompting-agent-ai/)

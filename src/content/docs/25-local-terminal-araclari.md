@@ -192,8 +192,8 @@ Bu yapı modelden bağımsızdır. Claude, Gemini, OpenCode veya Aider fark etme
 
 ## Bağlantılar
 
-- [Terminal Agent Araçları](./23-terminal-agent-araclari/)
-- [Cloud-First Terminal Akışları](./26-cloud-first-terminal-araclari/)
-- [Tool Rulesets ve Config Folderları](./20-tool-rulesets-config-folders/)
-- [Context Hijyeni ve Maliyet](./19-context-hijyeni-maliyet/)
-- [Gemini ve Gemma Ekosistemi](./21-gemini-gemma-ekosistemi/)
+- [Terminal Agent Araçları](/23-terminal-agent-araclari/)
+- [Cloud-First Terminal Akışları](/26-cloud-first-terminal-araclari/)
+- [Tool Rulesets ve Config Folderları](/20-tool-rulesets-config-folders/)
+- [Context Hijyeni ve Maliyet](/19-context-hijyeni-maliyet/)
+- [Gemini ve Gemma Ekosistemi](/21-gemini-gemma-ekosistemi/)

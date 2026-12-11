@@ -7,8 +7,8 @@ Terminal-first araçlarda ana yüzey editör değil terminaldir. Bu ayrım önem
 
 Bu sayfa iki alt sınıfa giriş yapar:
 
-- [Local terminal araçları](./25-local-terminal-araclari/)
-- [Cloud-first terminal akışları](./26-cloud-first-terminal-araclari/)
+- [Local terminal araçları](/25-local-terminal-araclari/)
+- [Cloud-first terminal akışları](/26-cloud-first-terminal-araclari/)
 
 ## Zihinsel model
 
@@ -81,7 +81,7 @@ Sınırlar:
 - çalıştırılacak testler
 ```
 
-Terminal agent ile iyi sonuç almak için prompt'un içinde görev, sınır, doğrulama ve çıktı formatı net olmalı. Bu konu [Prompting: Claude, Codex ve Diğer Modeller](./18-prompting-agent-ai/) sayfasında daha detaylı işlenir.
+Terminal agent ile iyi sonuç almak için prompt'un içinde görev, sınır, doğrulama ve çıktı formatı net olmalı. Bu konu [Prompting: Claude, Codex ve Diğer Modeller](/18-prompting-agent-ai/) sayfasında daha detaylı işlenir.
 
 ## Minimum güvenlik ayarı
 
@@ -107,14 +107,14 @@ Bu kurallar local agent için de cloud task için de geçerli. Fark sadece yetki
 
 ## Okuma sırası
 
-1. Lokal ve shell ağırlıklı çalışacaksan [Local Terminal Araçları](./25-local-terminal-araclari/) ile devam et.
-2. Uzak sandbox, background task veya PR tabanlı akış istiyorsan [Cloud-First Terminal Akışları](./26-cloud-first-terminal-araclari/) sayfasına geç.
-3. Editör merkezli deneyim istiyorsan [IDE-First Araçlar](./24-ide-first-araclari/) tarafına bak.
+1. Lokal ve shell ağırlıklı çalışacaksan [Local Terminal Araçları](/25-local-terminal-araclari/) ile devam et.
+2. Uzak sandbox, background task veya PR tabanlı akış istiyorsan [Cloud-First Terminal Akışları](/26-cloud-first-terminal-araclari/) sayfasına geç.
+3. Editör merkezli deneyim istiyorsan [IDE-First Araçlar](/24-ide-first-araclari/) tarafına bak.
 
 ## Bağlantılar
 
-- [IDE-First Araçlar](./24-ide-first-araclari/)
-- [Context Hijyeni ve Maliyet](./19-context-hijyeni-maliyet/)
-- [Tool Rulesets ve Config Folderları](./20-tool-rulesets-config-folders/)
-- [Claude Code](./02-claude-code-mcp-skills-hooks-agents/)
-- [OpenAI/Codex Karşılıkları](./03-openai-codex-karsiliklari/)
+- [IDE-First Araçlar](/24-ide-first-araclari/)
+- [Context Hijyeni ve Maliyet](/19-context-hijyeni-maliyet/)
+- [Tool Rulesets ve Config Folderları](/20-tool-rulesets-config-folders/)
+- [Claude Code](/02-claude-code-mcp-skills-hooks-agents/)
+- [OpenAI/Codex Karşılıkları](/03-openai-codex-karsiliklari/)

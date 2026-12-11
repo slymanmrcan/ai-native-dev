@@ -5,7 +5,7 @@ description: "Senaryo bazlı mülakatta cevap kurmak için kısa karar ve risk �
 
 Bu sayfa senaryo bazli dusunmeyi hizlandirmak için. Amaç her durumda aynı omurgayi kurmak: risk, aksiyon, doğrulama, rollback.
 
-Gerçek soru varyasyonlari ve örnek cevaplar için [Soru Cevap Pratik Seti](./15-soru-cevap-pratik-seti/) sayfasına bak.
+Gerçek soru varyasyonlari ve örnek cevaplar için [Soru Cevap Pratik Seti](/15-soru-cevap-pratik-seti/) sayfasına bak.
 
 ## Genel cevap formati
 

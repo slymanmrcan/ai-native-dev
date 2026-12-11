@@ -350,7 +350,7 @@ AI-native developer:
 
 ## İlgili pratik
 
-- [Quality Guard Playbook](./05-quality-guard-playbook/)
-- [CI/CD & Git Entegrasyonu](./33-ci-cd-git-entegrasyonu/)
-- [Tool Rulesets ve Config Folderları](./20-tool-rulesets-config-folders/)
+- [Quality Guard Playbook](/05-quality-guard-playbook/)
+- [CI/CD & Git Entegrasyonu](/33-ci-cd-git-entegrasyonu/)
+- [Tool Rulesets ve Config Folderları](/20-tool-rulesets-config-folders/)
 - Boilerplate başlangıç klasörü: `examples/ai-native-boilerplate/`

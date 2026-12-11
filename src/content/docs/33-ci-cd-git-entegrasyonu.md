@@ -181,8 +181,8 @@ Agent sadece kod değil, config ve prompt da değiştirebilir. Bu yüzden scan k
 
 ## Bağlantılar
 
-- [Production Guardrails](./31-production-guardrails/)
-- [LLM Eval & Testing Pipeline](./29-llm-eval-testing/)
-- [Quality Guard Playbook](./05-quality-guard-playbook/)
-- [LLM Güvenliği & OWASP Top 10](./30-llm-guvenlik-owasp/)
-- [Observability & Tracing](./32-observability-tracing/)
+- [Production Guardrails](/31-production-guardrails/)
+- [LLM Eval & Testing Pipeline](/29-llm-eval-testing/)
+- [Quality Guard Playbook](/05-quality-guard-playbook/)
+- [LLM Güvenliği & OWASP Top 10](/30-llm-guvenlik-owasp/)
+- [Observability & Tracing](/32-observability-tracing/)

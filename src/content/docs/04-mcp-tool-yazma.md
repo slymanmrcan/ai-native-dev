@@ -5,7 +5,7 @@ description: "MCP server ve tool yazma mantığı, TypeScript iskeleti ve kalite
 
 Bu sayfa "MCP tool nasıl yazilir?" sorusunun pratik cevabidir.
 
-Hazır MCP server bulma, kurma ve değerlendirme için önce [Hazır MCP ve Skills Ekosistemi](./14-hazir-mcp-skills-ekosistemi/) sayfasına bak. Kendi server'ını deploy etmek istiyorsan [MCP Server Host Etme](./22-mcp-server-hosting/) sayfasına geç.
+Hazır MCP server bulma, kurma ve değerlendirme için önce [Hazır MCP ve Skills Ekosistemi](/14-hazir-mcp-skills-ekosistemi/) sayfasına bak. Kendi server'ını deploy etmek istiyorsan [MCP Server Host Etme](/22-mcp-server-hosting/) sayfasına geç.
 
 ## MCP server ne expose eder?
 

@@ -5,7 +5,7 @@ description: "Hazır MCP server ve skill nereden bulunur, nasıl kurulur, nasıl
 
 Bu sayfa "MCP kullanmayi anladim, peki hazır olanlari nereden bulacagim?" sorusunun cevabı.
 
-Somut bir Codex skill klasoru görmek için [Codex Skill Örneği](./17-codex-skill-ornegi/) sayfasına bak. Kendi server'ını barındırmak istiyorsan [MCP Server Host Etme](./22-mcp-server-hosting/) sayfasına da bak.
+Somut bir Codex skill klasoru görmek için [Codex Skill Örneği](/17-codex-skill-ornegi/) sayfasına bak. Kendi server'ını barındırmak istiyorsan [MCP Server Host Etme](/22-mcp-server-hosting/) sayfasına da bak.
 
 Kısa cevap:
 

@@ -11,9 +11,9 @@ Ne yaptı, neden yaptı, kaça mal oldu, güvenli mi, geri alınabilir mi?
 
 Bu sayfa production guardrail katmanını toplar. Alt sayfalar:
 
-- [Observability & Tracing](./32-observability-tracing/)
-- [CI/CD & Git Entegrasyonu](./33-ci-cd-git-entegrasyonu/)
-- [Model Routing & Cost Optimization](./34-model-routing-cost-optimization/)
+- [Observability & Tracing](/32-observability-tracing/)
+- [CI/CD & Git Entegrasyonu](/33-ci-cd-git-entegrasyonu/)
+- [Model Routing & Cost Optimization](/34-model-routing-cost-optimization/)
 - Boilerplate başlangıç klasörü: `examples/ai-native-boilerplate/`
 
 ## Guardrail ne demek?
@@ -171,9 +171,9 @@ Bu sorulara cevap yoksa sistem production değil, sadece çalışan demodur.
 
 ## Bağlantılar
 
-- [Context Hijyeni ve Maliyet](./19-context-hijyeni-maliyet/)
-- [LLM Eval & Testing Pipeline](./29-llm-eval-testing/)
-- [LLM Güvenliği & OWASP Top 10](./30-llm-guvenlik-owasp/)
-- [Observability & Tracing](./32-observability-tracing/)
-- [CI/CD & Git Entegrasyonu](./33-ci-cd-git-entegrasyonu/)
-- [Model Routing & Cost Optimization](./34-model-routing-cost-optimization/)
+- [Context Hijyeni ve Maliyet](/19-context-hijyeni-maliyet/)
+- [LLM Eval & Testing Pipeline](/29-llm-eval-testing/)
+- [LLM Güvenliği & OWASP Top 10](/30-llm-guvenlik-owasp/)
+- [Observability & Tracing](/32-observability-tracing/)
+- [CI/CD & Git Entegrasyonu](/33-ci-cd-git-entegrasyonu/)
+- [Model Routing & Cost Optimization](/34-model-routing-cost-optimization/)

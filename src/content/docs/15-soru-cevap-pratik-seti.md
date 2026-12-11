@@ -475,10 +475,10 @@ LLM orchestration, model/tool/agent adimlarini kontrollü bir workflow olarak yo
 ### Dikkat
 
 - Multi-agent kalite garantisi değil; hook/CI/test olmadan agent'lar topluca yanlışış karar verebilir.
-- Detaylı konu için [Multi-Agent ve Orchestration](./16-multi-agent-orchestration/) sayfasına bak.
+- Detaylı konu için [Multi-Agent ve Orchestration](/16-multi-agent-orchestration/) sayfasına bak.
 
 ## İlgili pratik
 
-- [Mülakat Simülasyonu](./36-mulakat-simulasyonu/)
-- [Senaryo Cevap Şablonları](./06-senaryo-cevap-sablonlari/)
-- [Framework Haritası](./35-framework-haritasi/)
+- [Mülakat Simülasyonu](/36-mulakat-simulasyonu/)
+- [Senaryo Cevap Şablonları](/06-senaryo-cevap-sablonlari/)
+- [Framework Haritası](/35-framework-haritasi/)

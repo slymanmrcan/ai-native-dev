@@ -186,7 +186,7 @@ Bunun yerine:
 
 ## Bağlantılar
 
-- [Production Guardrails](./31-production-guardrails/)
-- [LLM Eval & Testing Pipeline](./29-llm-eval-testing/)
-- [LLM Güvenliği & OWASP Top 10](./30-llm-guvenlik-owasp/)
-- [Model Routing & Cost Optimization](./34-model-routing-cost-optimization/)
+- [Production Guardrails](/31-production-guardrails/)
+- [LLM Eval & Testing Pipeline](/29-llm-eval-testing/)
+- [LLM Güvenliği & OWASP Top 10](/30-llm-guvenlik-owasp/)
+- [Model Routing & Cost Optimization](/34-model-routing-cost-optimization/)

@@ -112,7 +112,7 @@ Subagent kullanımının amacı ana context'i kirletmeden uzman işleri ayrı bi
 | Subagent | Uzman alt işleri ayırır | Review, debug, test, security |
 | Slash command | Tekrarlanan prompt'u paketler | `/review`, `/fix-issue`, `/release-notes` |
 
-Birden fazla agent'in birlikte çalışması için detaylı sayfa: [Multi-Agent ve Orchestration](./16-multi-agent-orchestration/)
+Birden fazla agent'in birlikte çalışması için detaylı sayfa: [Multi-Agent ve Orchestration](/16-multi-agent-orchestration/)
 
 ## Testte beklenen dusunce
 

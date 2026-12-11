@@ -7,23 +7,23 @@ Bu sayfa 5 dakikalik son tekrar için. Ayrintiya girmeden kavramlari yerine otur
 
 ## Okuma rotasi
 
-- Kavramlari karistiriyorsan önce [Kavram Haritasi](./01-kavram-haritasi/).
-- LLM'lerin nasıl çalıştığını bilmiyorsan [LLM Nasıl Çalışır ve Eğitilir?](./09-llm-calisma-egitim/).
-- Context sismesini ve maliyeti anlamak istiyorsan [Context Hijyeni](./19-context-hijyeni-maliyet/).
-- AI-native developer ne demek diyorsan [AI-Native Developer](./10-ai-native-developer/).
-- Prompt nasıl yazilir diyorsan [Prompting](./18-prompting-agent-ai/).
-- Multi-agent, orchestration, ReAct diyorsan [Multi-Agent ve Orchestration](./16-multi-agent-orchestration/).
-- Hangi model neye uygun diyorsan [Yaygin Modeller ve Model Seçimi](./13-yaygin-modeller-ve-secim/).
-- Gemini, Gemma, AI Studio, Vertex, Code Assist diyorsan [Gemini ve Gemma](./21-gemini-gemma-ekosistemi/).
-- Codex/Claude ile projeye nasıl baslanir diyorsan [Agent ile Projeye Başlama](./11-agent-ile-projeye-baslama/).
-- Mevcut projede AI nasıl kullanılır diyorsan [Devam Eden Projede LLM](./12-devam-eden-projede-llm/).
-- `.claude`, `.gemini`, `.cursor`, `AGENTS.md` ne diyorsan [Tool Rulesets](./20-tool-rulesets-config-folders/).
-- Hazır MCP/skill nereden bulunur diyorsan [Hazır MCP ve Skills](./14-hazir-mcp-skills-ekosistemi/).
-- Skill klasoru nasıl görünür diyorsan [Codex Skill Örneği](./17-codex-skill-ornegi/).
-- Claude Code tarafını öğreniyorsan [Claude Code](./02-claude-code-mcp-skills-hooks-agents/).
-- Soru-cevap pratiği yapmak istiyorsan [Soru Cevap Pratik Seti](./15-soru-cevap-pratik-seti/).
-- Pratik implementasyon istiyorsan [Quality Guard Playbook](./05-quality-guard-playbook/).
-- "Bu GPT/Codex'te nasıl?" diyorsan [OpenAI/Codex Karşılıkları](./03-openai-codex-karsiliklari/).
+- Kavramlari karistiriyorsan önce [Kavram Haritasi](/01-kavram-haritasi/).
+- LLM'lerin nasıl çalıştığını bilmiyorsan [LLM Nasıl Çalışır ve Eğitilir?](/09-llm-calisma-egitim/).
+- Context sismesini ve maliyeti anlamak istiyorsan [Context Hijyeni](/19-context-hijyeni-maliyet/).
+- AI-native developer ne demek diyorsan [AI-Native Developer](/10-ai-native-developer/).
+- Prompt nasıl yazilir diyorsan [Prompting](/18-prompting-agent-ai/).
+- Multi-agent, orchestration, ReAct diyorsan [Multi-Agent ve Orchestration](/16-multi-agent-orchestration/).
+- Hangi model neye uygun diyorsan [Yaygin Modeller ve Model Seçimi](/13-yaygin-modeller-ve-secim/).
+- Gemini, Gemma, AI Studio, Vertex, Code Assist diyorsan [Gemini ve Gemma](/21-gemini-gemma-ekosistemi/).
+- Codex/Claude ile projeye nasıl baslanir diyorsan [Agent ile Projeye Başlama](/11-agent-ile-projeye-baslama/).
+- Mevcut projede AI nasıl kullanılır diyorsan [Devam Eden Projede LLM](/12-devam-eden-projede-llm/).
+- `.claude`, `.gemini`, `.cursor`, `AGENTS.md` ne diyorsan [Tool Rulesets](/20-tool-rulesets-config-folders/).
+- Hazır MCP/skill nereden bulunur diyorsan [Hazır MCP ve Skills](/14-hazir-mcp-skills-ekosistemi/).
+- Skill klasoru nasıl görünür diyorsan [Codex Skill Örneği](/17-codex-skill-ornegi/).
+- Claude Code tarafını öğreniyorsan [Claude Code](/02-claude-code-mcp-skills-hooks-agents/).
+- Soru-cevap pratiği yapmak istiyorsan [Soru Cevap Pratik Seti](/15-soru-cevap-pratik-seti/).
+- Pratik implementasyon istiyorsan [Quality Guard Playbook](/05-quality-guard-playbook/).
+- "Bu GPT/Codex'te nasıl?" diyorsan [OpenAI/Codex Karşılıkları](/03-openai-codex-karsiliklari/).
 
 ## Akilda kalacak ayrimlar
 

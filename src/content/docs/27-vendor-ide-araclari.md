@@ -111,7 +111,7 @@ Dikkat edilmesi gerekenler:
 - Vendor lock-in istemiyorsan.
 - Sadece autocomplete/chat desteği arıyorsan.
 
-Bu durumda [Plugin Tabanlı IDE Araçları](./28-plugin-tabanli-ide-araclari/) daha doğru sayfadır.
+Bu durumda [Plugin Tabanlı IDE Araçları](/28-plugin-tabanli-ide-araclari/) daha doğru sayfadır.
 
 ## Sık yapılan hatalar
 
@@ -125,7 +125,7 @@ Bu durumda [Plugin Tabanlı IDE Araçları](./28-plugin-tabanli-ide-araclari/) d
 
 ## Bağlantılar
 
-- [IDE-First Araçlar](./24-ide-first-araclari/)
-- [Plugin Tabanlı IDE Araçları](./28-plugin-tabanli-ide-araclari/)
-- [Tool Rulesets ve Config Folderları](./20-tool-rulesets-config-folders/)
-- [CI/CD & Git Entegrasyonu](./33-ci-cd-git-entegrasyonu/)
+- [IDE-First Araçlar](/24-ide-first-araclari/)
+- [Plugin Tabanlı IDE Araçları](/28-plugin-tabanli-ide-araclari/)
+- [Tool Rulesets ve Config Folderları](/20-tool-rulesets-config-folders/)
+- [CI/CD & Git Entegrasyonu](/33-ci-cd-git-entegrasyonu/)

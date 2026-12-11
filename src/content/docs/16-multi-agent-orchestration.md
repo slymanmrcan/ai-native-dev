@@ -726,6 +726,6 @@ Once tek agent yeterli mi bakarim. Kapsam buyukse orchestrator/planner ile isi p
 
 ## İlgili pratik
 
-- [Framework Haritası](./35-framework-haritasi/)
-- [Cloud-First Terminal Akışları](./26-cloud-first-terminal-araclari/)
-- [Mülakat Simülasyonu](./36-mulakat-simulasyonu/)
+- [Framework Haritası](/35-framework-haritasi/)
+- [Cloud-First Terminal Akışları](/26-cloud-first-terminal-araclari/)
+- [Mülakat Simülasyonu](/36-mulakat-simulasyonu/)

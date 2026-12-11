@@ -78,9 +78,9 @@ Framework seçimini önce problem tipine göre yaparım. Basit tool calling veya
 
 ## İlgili pratik
 
-- [AI-Native Developer](./10-ai-native-developer/)
-- [Multi-Agent ve Orchestration](./16-multi-agent-orchestration/)
-- [Production Guardrails](./31-production-guardrails/)
+- [AI-Native Developer](/10-ai-native-developer/)
+- [Multi-Agent ve Orchestration](/16-multi-agent-orchestration/)
+- [Production Guardrails](/31-production-guardrails/)
 - Boilerplate örneği: `examples/ai-native-boilerplate/`
 
 ## Kaynaklar

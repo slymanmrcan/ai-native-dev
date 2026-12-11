@@ -3,7 +3,7 @@ title: "22 - MCP Server Host Etme"
 description: "MCP server'ı Streamable HTTP ile deploy etme, Docker ile çalıştırma ve uzaktan bağlanma."
 ---
 
-Bu sayfa local stdio server yazmayı bildiğini varsayar. Temel için önce [MCP Tool Yazma](./04-mcp-tool-yazma/) sayfasına bak. Hazır server keşfi için [Hazır MCP ve Skills Ekosistemi](./14-hazir-mcp-skills-ekosistemi/) sayfası da iyi eşlik eder. Gemini CLI tarafında MCP kullanıyorsan, bu sayfa o yerel entegrasyonu remote server'a çevirmenin pratik devamıdır.
+Bu sayfa local stdio server yazmayı bildiğini varsayar. Temel için önce [MCP Tool Yazma](/04-mcp-tool-yazma/) sayfasına bak. Hazır server keşfi için [Hazır MCP ve Skills Ekosistemi](/14-hazir-mcp-skills-ekosistemi/) sayfası da iyi eşlik eder. Gemini CLI tarafında MCP kullanıyorsan, bu sayfa o yerel entegrasyonu remote server'a çevirmenin pratik devamıdır.
 
 ## Ne zaman kullanılır?
 
@@ -22,7 +22,7 @@ Bu sayfa sana şunlar lazımsa relevant:
 - Server process'i client ile birlikte spawn ediliyorsa.
 - Remote erişim, auth veya paylaşılan kullanım gerekmiyorsa.
 
-Bu durumda [MCP Tool Yazma](./04-mcp-tool-yazma/) sayfasındaki stdio örneği daha doğru başlangıçtır.
+Bu durumda [MCP Tool Yazma](/04-mcp-tool-yazma/) sayfasındaki stdio örneği daha doğru başlangıçtır.
 
 ## stdio vs Streamable HTTP farkı
 
