@@ -1,9 +1,0 @@
-interface:
-  display_name: "Express API Quality Guard"
-  short_description: "Review Express API changes with tests and lint"
-  brand_color: "#14766F"
-  default_prompt: "Use $express-api-quality-guard to review this Express API change and run the relevant quality checks."
-
-policy:
-  allow_implicit_invocation: true
-

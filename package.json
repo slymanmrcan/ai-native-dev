@@ -1,12 +1,16 @@
 {
-  "name": "ai-native-dev-docs",
-  "version": "0.1.0",
+  "name": "ai-native-dev-harness",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test examples/cookbook/cookbook.test.mjs tools/harness-sync/cli.test.mjs examples/legacy-app/after/checkout.characterization.test.mjs",
+    "harness:sync": "node tools/harness-sync/cli.mjs --root examples/multi-tool-harness",
+    "harness:check": "node tools/harness-sync/cli.mjs --root examples/multi-tool-harness --check",
+    "audit:context": "node examples/cookbook/scripts/context-audit.mjs ."
   },
   "dependencies": {
     "@astrojs/starlight": "^0.38.4",

@@ -1,0 +1,30 @@
+{
+  "project": "checkout-api",
+  "summary": "Ödeme ve kupon hesaplama servisi. Tüm AI coding agent'ları aynı kurallara ve doğrulama komutlarına uymalıdır.",
+  "commands": {
+    "lint": "npm run lint --if-present",
+    "typecheck": "npm run typecheck --if-present",
+    "test": "npm test",
+    "build": "npm run build --if-present"
+  },
+  "guardrails": [
+    "Değişiklik yapmadan önce ilgili dosyaları read-only incele ve küçük plan çıkar.",
+    "Diff'i sadece istenen görevle sınırlı tut; ilgisiz refactor yapma.",
+    "Testleri geçirmek için assertion silme, .skip() veya @ts-ignore ekleme.",
+    "Final raporda değişen dosyaları, çalıştırılan komutları ve kalan riskleri yaz."
+  ],
+  "protectedPaths": [
+    ".env*",
+    "secrets/**",
+    "infra/production/**",
+    "migrations/**"
+  ],
+  "ignore": [
+    "package-lock.json",
+    "*.log"
+  ],
+  "hooks": {
+    "preToolUse": "node ../../examples/cookbook/hooks/pre-tool-guard.mjs",
+    "stop": "node ../../examples/cookbook/hooks/stop-quality-gate.mjs"
+  }
+}

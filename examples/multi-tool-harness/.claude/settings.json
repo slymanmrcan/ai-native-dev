@@ -1,0 +1,36 @@
+{
+  "_generatedBy": "harness-sync from .agent-harness/harness.json",
+  "permissions": {
+    "deny": [
+      ".env*",
+      "secrets/**",
+      "infra/production/**",
+      "migrations/**"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../../examples/cookbook/hooks/pre-tool-guard.mjs",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../../examples/cookbook/hooks/stop-quality-gate.mjs",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
